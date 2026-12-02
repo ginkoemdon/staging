@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">Rough concepts cover, option B Frame: sprout mark top left on a sage to lime gradient, with one framed dashboard holding six tiles, one mini UI per rough prototype</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c9c972"/>
+    <stop offset="1" stop-color="#afa477"/>
+  </linearGradient>
+</defs>
+<style>
+  .mock { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: 50% 60%; }
+  svg:hover .mock { transform: translateY(-8px) rotate(-1deg); }
+  .chip { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: center; }
+  svg:hover .chip { transform: rotate(-5deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mock, .chip { transition: none; } }
+</style>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="720" cy="50" r="110" fill="#ffffff" opacity="0.25"/>
+<circle cx="70" cy="410" r="130" fill="#184b44" opacity="0.08"/>
+<!-- Mark top left: the rough-concepts sprout in light colours, on a forest chip -->
+<g transform="translate(36 32)">
+<g class="chip">
+  <rect width="64" height="64" rx="14" fill="#184b44"/>
+  <circle cx="32" cy="33" r="17" fill="none" stroke="#fdfbf7" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.5 4.5"/>
+  <path d="M32 44 C32 39 32 35 32 30" fill="none" stroke="#fdfbf7" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 35 C26 34 22 29 23 23 C28 24 32 29 32 35 Z" fill="#fdfbf7"/>
+  <path d="M32 31 C38 30 42 25 41 19 C36 20 32 25 32 31 Z" fill="#f8c05e"/>
+  <circle cx="48" cy="22" r="2.2" fill="#c9c972"/>
+</g>
+</g>
+<text x="116" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#372c1f">Rough concepts</text>
+<!-- One framed dashboard with six tiles -->
+<g class="mock">
+  <ellipse cx="400" cy="388" rx="230" ry="10" fill="#000000" opacity="0.12"/>
+  <g transform="translate(140 88)">
+    <rect width="520" height="280" rx="14" fill="#fdfbf7"/>
+    <rect width="520" height="36" rx="14" fill="#e8e6e1"/>
+    <rect y="22" width="520" height="14" fill="#e8e6e1"/>
+    <circle cx="20" cy="18" r="5" fill="#e26c00"/>
+    <circle cx="38" cy="18" r="5" fill="#f8c05e"/>
+    <circle cx="56" cy="18" r="5" fill="#184b44"/>
+    <rect x="76" y="9" width="180" height="18" rx="9" fill="#ffffff"/>
+    <text x="86" y="22" font-family="Inter, Arial, sans-serif" font-size="10" fill="#372c1f">rough-concepts · six ideas</text>
+    <!-- Tile 1: Alt-Text -->
+    <rect x="24" y="52" width="150" height="100" rx="8" fill="#f8c05e"/>
+    <circle cx="62" cy="82" r="9" fill="none" stroke="#372c1f" stroke-width="3"/>
+    <circle cx="88" cy="82" r="9" fill="none" stroke="#372c1f" stroke-width="3"/>
+    <path d="M71 82 h8" stroke="#372c1f" stroke-width="3" stroke-linecap="round"/>
+    <rect x="36" y="104" width="126" height="6" rx="3" fill="#372c1f" opacity="0.55"/>
+    <rect x="36" y="116" width="90" height="6" rx="3" fill="#372c1f" opacity="0.55"/>
+    <text x="36" y="144" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Alt text</text>
+    <!-- Tile 2: Plain language -->
+    <rect x="186" y="52" width="150" height="100" rx="8" fill="#e3e0d8"/>
+    <rect x="198" y="64" width="126" height="6" rx="3" fill="#afa477"/>
+    <rect x="198" y="78" width="126" height="6" rx="3" fill="#afa477"/>
+    <path d="M198 100 h28 M218 92 l8 8 -8 8" fill="none" stroke="#e26c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="238" y="96" width="86" height="8" rx="4" fill="#184b44"/>
+    <rect x="238" y="112" width="60" height="8" rx="4" fill="#f8c05e"/>
+    <text x="198" y="144" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Plain language</text>
+    <!-- Tile 3: Co-design -->
+    <rect x="348" y="52" width="150" height="100" rx="8" fill="#f2c14e"/>
+    <rect x="360" y="64" width="34" height="34" rx="3" fill="#f8c05e"/>
+    <rect x="402" y="64" width="34" height="34" rx="3" fill="#c9c972"/>
+    <rect x="444" y="64" width="34" height="34" rx="3" fill="#184b44"/>
+    <rect x="360" y="106" width="118" height="8" rx="4" fill="#372c1f"/>
+    <text x="360" y="144" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Co-design</text>
+    <!-- Tile 4: Voice first -->
+    <rect x="24" y="164" width="150" height="100" rx="8" fill="#c9c972"/>
+    <path d="M52 196 h12 l14 -14 v44 l-14 -14 h-12 z" fill="#372c1f"/>
+    <path d="M88 198 Q98 212 88 226" fill="none" stroke="#372c1f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 190 Q114 212 100 234" fill="none" stroke="#e26c00" stroke-width="4" stroke-linecap="round"/>
+    <text x="36" y="256" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Voice first</text>
+    <!-- Tile 5: Auditor -->
+    <rect x="186" y="164" width="150" height="100" rx="8" fill="#e1d8c7"/>
+    <rect x="198" y="176" width="126" height="14" rx="7" fill="#184b44"/>
+    <rect x="198" y="198" width="126" height="14" rx="7" fill="#c9c972"/>
+    <path d="M206 183 l4 4 l7 -7" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M206 205 l4 4 l7 -7" fill="none" stroke="#372c1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="306" cy="228" r="12" fill="none" stroke="#184b44" stroke-width="3"/>
+    <text x="198" y="256" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Auditor</text>
+    <!-- Tile 6: Consent -->
+    <rect x="348" y="164" width="150" height="100" rx="8" fill="#fdfbf7" stroke="#e3e0d8"/>
+    <rect x="360" y="176" width="56" height="44" rx="4" fill="#ffffff" stroke="#e3e0d8"/>
+    <rect x="368" y="186" width="40" height="5" rx="2.5" fill="#afa477"/>
+    <rect x="368" y="196" width="40" height="5" rx="2.5" fill="#afa477"/>
+    <rect x="428" y="176" width="56" height="44" rx="4" fill="#a35f3c"/>
+    <rect x="436" y="186" width="40" height="6" rx="3" fill="#372c1f"/>
+    <rect x="436" y="198" width="40" height="6" rx="3" fill="#372c1f"/>
+    <rect x="360" y="230" width="124" height="8" rx="4" fill="#f8c05e"/>
+    <text x="360" y="256" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#372c1f">Consent</text>
+  </g>
+</g>
+</svg>

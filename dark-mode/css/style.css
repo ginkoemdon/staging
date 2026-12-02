@@ -589,7 +589,16 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .case-study-block { display: grid; grid-template-columns: 2.75fr 1fr; gap: 16px; align-items: center; }
 .img-wrapper { width: 100%; }
 .img-wrapper a { display: block; }
-.cs-thumbnail-img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 20px 24px -4px rgba(0,0,0,.08), 0 8px 8px -4px rgba(0,0,0,.03); }
+.cs-thumbnail-img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: 0 20px 24px -4px rgba(0,0,0,.08), 0 8px 8px -4px rgba(0,0,0,.03); transition: transform .45s cubic-bezier(.2,.7,.3,1.25), filter .45s ease, box-shadow .45s ease; will-change: transform; }
+/* Prototype cover hover — Dec 2 2026, Playground-only (deliberately NOT
+   Webflow's hover). The cover lifts and tilts like a card being picked
+   up in the lab, its gradient warms, and the shadow deepens; inside the
+   SVG the UI mockup lifts a touch more and the logo chip tilts (see the
+   .mock / .chip rules in each cover file). Enhancement only: nothing
+   essential happens on hover, keyboard focus gets the same lift, and
+   the global prefers-reduced-motion rule above already removes the
+   transition then, so no motion is forced on anyone. */
+.img-wrapper a:hover .cs-thumbnail-img, .img-wrapper a:focus-visible .cs-thumbnail-img { transform: perspective(900px) rotateX(3deg) rotate(-1.2deg) translateY(-6px) scale(1.015); filter: saturate(1.18) brightness(1.04); box-shadow: 0 28px 36px -6px rgba(0,0,0,.16), 0 12px 12px -6px rgba(0,0,0,.06); }
 .cs-thumnbail-card { margin-left: -60px; position: relative; }
 .ch_card { background: var(--card-surface); border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 12px 30px var(--shadow); }
 .ch_card:hover { box-shadow: 0 16px 36px var(--shadow-strong); }

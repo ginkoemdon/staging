@@ -313,13 +313,18 @@
     .detail-kv div { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line-soft); padding:8px 0; }
     .detail-kv dt { font-weight:700; } .detail-kv dd { margin:0; text-align:right; }
     /* Menu preview boxes, smaller, Nov 24 2026: tighter padding
-       and gaps, name and price on one line where they fit, and a
+       and gaps, name and price on the top row, "Add to order"
+       pinned to the bottom-right corner of every card, and a
        grid that sizes to its content instead of stretching tall. */
     .menu-cards { display:grid; gap:8px; margin:12px 0; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); align-items:start; }
-    .menu-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 10px; }
-    .menu-card .menu-name { font-weight:700; flex:1 1 auto; min-width:0; }
-    .menu-card .menu-price { color:var(--muted); font-weight:700; white-space:nowrap; }
-    .menu-card .ps-btn { flex:0 0 auto; }
+    /* Menu preview buttons, Dec 2 2026: each card is a two-row
+       grid, so "Add to order" always sits in the bottom-right
+       corner. A long name wraps inside column 1 and can never
+       push the button to a different spot. */
+    .menu-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:10px; row-gap:8px; }
+    .menu-card .menu-name { font-weight:700; grid-column:1; grid-row:1; min-width:0; }
+    .menu-card .menu-price { color:var(--muted); font-weight:700; white-space:nowrap; grid-column:2; grid-row:1; justify-self:end; }
+    .menu-card .ps-btn { grid-column:2; grid-row:2; justify-self:end; align-self:end; }
     /* Slimmer "Add to order" button, Nov 24 2026: less side
        padding, same 44px touch height. */
     #view-app .menu-card .ps-btn { padding:8px 12px; }

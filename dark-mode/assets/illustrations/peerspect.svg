@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">Two peers, two viewpoints meeting in one shared eye</title><rect width="800" height="450" fill="#f8c05e"/><circle cx="270" cy="225" r="130" fill="#e26c00"/><circle cx="530" cy="225" r="130" fill="#184b44"/><circle cx="400" cy="225" r="95" fill="#fafafa"/><circle cx="400" cy="225" r="55" fill="#372c1f"/><circle cx="400" cy="225" r="22" fill="#e26c00"/><path d="M140 225 Q400 90 660 225 Q400 360 140 225Z" fill="none" stroke="#372c1f" stroke-width="10"/><rect x="120" y="80" width="60" height="60" fill="#a35f3c"/><rect x="620" y="310" width="60" height="60" fill="#c9c972"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">PEERSPECT cover: Map + Thread logo top left on a teal gradient, with a phone showing the Discover screen and a Café Pinocchio place card</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#14665a"/>
+    <stop offset="1" stop-color="#2f5d3e"/>
+  </linearGradient>
+</defs>
+<style>
+  .mock { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: 50% 60%; }
+  svg:hover .mock { transform: translateY(-8px) rotate(-1deg); }
+  .chip { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: center; }
+  svg:hover .chip { transform: rotate(-5deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mock, .chip { transition: none; } }
+</style>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="700" cy="60" r="120" fill="#f2c14e" opacity="0.12"/>
+<circle cx="80" cy="400" r="140" fill="#ffffff" opacity="0.06"/>
+<!-- Logo top left: the Map + Thread mark, as in prototypes/peerspect/favicon/logo.svg.
+     The positioning transform lives on the outer group: the .chip hover
+     transform (with transform-box: fill-box) must not share an element
+     with a transform attribute, or the origin math moves the logo. -->
+<g transform="translate(36 32) scale(0.5333)">
+<g class="chip">
+  <rect width="120" height="120" rx="24" fill="#0b5e54"/>
+  <path d="M18 78 C40 82 52 50 60 50 C70 50 84 72 102 42" stroke="#f8c05e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="18" cy="78" r="7" fill="#ffffff"/>
+  <circle cx="102" cy="42" r="7" fill="#f8c05e"/>
+  <circle cx="60" cy="50" r="9" fill="#ffffff"/>
+  <circle cx="60" cy="50" r="4" fill="#1d2b28"/>
+</g>
+</g>
+<text x="116" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="#fdfbf7">PEERSPECT</text>
+<!-- Phone mockup: the Discover screen -->
+<g class="mock">
+  <ellipse cx="410" cy="394" rx="110" ry="10" fill="#000000" opacity="0.15"/>
+  <g transform="translate(310 64)">
+    <rect width="200" height="322" rx="26" fill="#1d2b28"/>
+    <rect x="8" y="8" width="184" height="306" rx="20" fill="#fdfbf7"/>
+    <text x="22" y="36" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#14665a">Discover</text>
+    <rect x="22" y="48" width="92" height="24" rx="12" fill="#14665a"/>
+    <text x="30" y="64" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Needs filters</text>
+    <rect x="120" y="48" width="52" height="24" rx="12" fill="none" stroke="#14665a" stroke-width="1.5"/>
+    <text x="128" y="64" font-family="Inter, Arial, sans-serif" font-size="11" fill="#14665a">Quiet</text>
+    <rect x="16" y="82" width="168" height="104" rx="12" fill="#ffffff" stroke="#e3e0d8"/>
+    <text x="26" y="104" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1d2b28">Café Pinocchio</text>
+    <path d="M27 120 L31 124 L39 114" fill="none" stroke="#14665a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="124" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#14665a">five of five</text>
+    <rect x="26" y="132" width="44" height="18" rx="9" fill="#f8c05e"/>
+    <text x="33" y="145" font-family="Inter, Arial, sans-serif" font-size="10" fill="#372c1f">Quiet</text>
+    <rect x="76" y="132" width="58" height="18" rx="9" fill="#c9c972"/>
+    <text x="83" y="145" font-family="Inter, Arial, sans-serif" font-size="10" fill="#372c1f">Low light</text>
+    <text x="26" y="170" font-family="Inter, Arial, sans-serif" font-size="11" fill="#6b6259">0.7 km · 8 min walk</text>
+    <rect x="16" y="194" width="168" height="64" rx="12" fill="#ffffff" stroke="#e3e0d8"/>
+    <text x="26" y="216" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d2b28">Café Velour</text>
+    <text x="26" y="234" font-family="Inter, Arial, sans-serif" font-size="11" fill="#14665a">four of five</text>
+    <text x="26" y="250" font-family="Inter, Arial, sans-serif" font-size="10" fill="#6b6259">1.2 km · 15 min walk</text>
+    <line x1="16" y1="272" x2="184" y2="272" stroke="#e3e0d8"/>
+    <text x="22" y="292" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#14665a">Discover</text>
+    <text x="72" y="292" font-family="Inter, Arial, sans-serif" font-size="9" fill="#6b6259">Saved</text>
+    <text x="118" y="292" font-family="Inter, Arial, sans-serif" font-size="9" fill="#6b6259">Map</text>
+    <text x="158" y="292" font-family="Inter, Arial, sans-serif" font-size="9" fill="#6b6259">You</text>
+  </g>
+  <!-- Gold sparkle, like Webflow's -->
+  <path d="M548 84 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#f8c05e"/>
+  <circle cx="548" cy="106" r="3" fill="#e26c00"/>
+</g>
+</svg>

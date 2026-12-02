@@ -1,123 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -30 880 510" role="img" aria-labelledby="t">
-<title id="t">A dense form tears apart and a curved arrow carries the pieces into three clear steps</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">Form to Function cover: A1 tight-to-loose logo top left on a navy to teal gradient, with a browser window showing the first plain-language form step</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fdeeda"/>
-    <stop offset=".6" stop-color="#fbd9a8"/>
-    <stop offset="1" stop-color="#f6c177"/>
+    <stop offset="0" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f766e"/>
   </linearGradient>
-  <!-- was a radial teal glow (and an unused radial amberGlow): replaced
-       Dec 2 2026 with a LINEAR wash, bottom to top, teal into dark
-       navy — Form to Function's own palette. The mask fades the wash
-       in from the left so it has no hard edge. -->
-  <linearGradient id="glowLin" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0" stop-color="#14665a" stop-opacity=".55"/>
-    <stop offset=".55" stop-color="#1e293b" stop-opacity=".22"/>
-    <stop offset="1" stop-color="#1e293b" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="glowFade" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-    <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
-    <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
-  </linearGradient>
-  <mask id="glowMask"><rect x="330" y="-30" width="510" height="510" fill="url(#glowFade)"/></mask>
-  <linearGradient id="num" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2f8a76"/>
-    <stop offset="1" stop-color="#14665a"/>
-  </linearGradient>
-  <filter id="soft" x="-30%" y="-40%" width="160%" height="240%">
-    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity=".45"/>
-  </filter>
-  <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M0 0 L10 5 L0 10 z" fill="#e26c00"/>
-  </marker>
-  <!-- tear line, in the panel's own coordinates: left half keeps
-       everything left of it, right half everything right of it -->
-  <clipPath id="tearL"><polygon points="0,0 180,85 205,160 185,230 215,300 195,365 0,450"/></clipPath>
-  <clipPath id="tearR"><polygon points="180,85 205,160 185,230 215,300 195,365 450,450 450,0"/></clipPath>
 </defs>
-<rect x="-40" y="-30" width="880" height="510" fill="url(#bg)"/>
-<rect x="330" y="-30" width="510" height="510" fill="url(#glowLin)" mask="url(#glowMask)"/>
-<!-- faint blueprint grid -->
-<g stroke="#3b342f" stroke-opacity=".05" stroke-width="1">
-  <path d="M-40 90 H840 M-40 180 H840 M-40 270 H840 M-40 360 H840"/>
-  <path d="M200 -30 V480 M400 -30 V480 M600 -30 V480"/>
+<style>
+  .mock { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: 50% 60%; }
+  svg:hover .mock { transform: translateY(-8px) rotate(-1deg); }
+  .chip { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: center; }
+  svg:hover .chip { transform: rotate(-5deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mock, .chip { transition: none; } }
+</style>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="720" cy="50" r="110" fill="#fbbf24" opacity="0.10"/>
+<circle cx="70" cy="410" r="130" fill="#ffffff" opacity="0.05"/>
+<!-- Logo top left: the A1 tight-to-loose mark, on a paper chip so the
+     navy form panel reads against the navy gradient. Positioning
+     transform on the outer group, .chip hover class on the inner one. -->
+<g transform="translate(36 32)">
+<g class="chip">
+  <rect width="64" height="64" rx="14" fill="#f6f5f1"/>
+  <g transform="translate(8 8) scale(0.857)">
+    <rect x="4" y="10" width="16" height="36" rx="3" fill="#1e293b"/>
+    <g fill="#f6f5f1"><rect x="8" y="16" width="8" height="3" rx="1.5"/><rect x="8" y="23" width="8" height="3" rx="1.5"/><rect x="8" y="30" width="8" height="3" rx="1.5"/><rect x="8" y="37" width="8" height="3" rx="1.5"/></g>
+    <path d="M23 28h9m-3.5-3.5L32 28l-3.5 3.5" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#0f766e"><rect x="37" y="15" width="15" height="5" rx="2"/><rect x="37" y="26" width="15" height="5" rx="2"/><rect x="37" y="37" width="15" height="5" rx="2"/></g>
+  </g>
 </g>
-<!-- dense form, left: white panel, tilted, torn into TWO separate
-     pieces with a wide gap between them, like torn paper, so the
-     pale background shows through where it tore. Left half pulls
-     up-left, right half drops down-right, tilted opposite ways. -->
-<g transform="rotate(-4 180 225)" filter="url(#soft)">
-  <g clip-path="url(#tearL)"><g transform="translate(-28,-16) rotate(-4 180 225)">
-    <rect x="60" y="85" width="230" height="280" rx="12" fill="#fdfbf7" stroke="#d9cdb2" stroke-width="1.5"/>
-    <path d="M60 97 a12 12 0 0 1 12 -12 h206 a12 12 0 0 1 12 12 v30 h-230 z" fill="#14665a"/>
-    <rect x="84" y="98" width="110" height="9" rx="4.5" fill="#fdfbf7" opacity=".9"/>
-    <rect x="84" y="146" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="172" width="140" height="9" rx="4.5" fill="#94a3b8"/>
-    <rect x="84" y="198" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="224" width="112" height="9" rx="4.5" fill="#e26c00"/>
-    <rect x="84" y="250" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="276" width="158" height="9" rx="4.5" fill="#94a3b8"/>
-    <rect x="84" y="302" width="92" height="9" rx="4.5" fill="#e26c00"/>
-    <rect x="84" y="328" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <circle cx="272" cy="350" r="13" fill="#f8c05e"/>
-    <text x="272" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#372c1f">?</text>
-  </g></g>
-  <g clip-path="url(#tearR)"><g transform="translate(30,18) rotate(5 200 225)">
-    <rect x="60" y="85" width="230" height="280" rx="12" fill="#fdfbf7" stroke="#d9cdb2" stroke-width="1.5"/>
-    <path d="M60 97 a12 12 0 0 1 12 -12 h206 a12 12 0 0 1 12 12 v30 h-230 z" fill="#14665a"/>
-    <rect x="84" y="98" width="110" height="9" rx="4.5" fill="#fdfbf7" opacity=".9"/>
-    <rect x="84" y="146" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="172" width="140" height="9" rx="4.5" fill="#94a3b8"/>
-    <rect x="84" y="198" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="224" width="112" height="9" rx="4.5" fill="#e26c00"/>
-    <rect x="84" y="250" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <rect x="84" y="276" width="158" height="9" rx="4.5" fill="#94a3b8"/>
-    <rect x="84" y="302" width="92" height="9" rx="4.5" fill="#e26c00"/>
-    <rect x="84" y="328" width="182" height="9" rx="4.5" fill="#1e293b"/>
-    <circle cx="272" cy="350" r="13" fill="#f8c05e"/>
-    <text x="272" y="356" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#372c1f">?</text>
-  </g></g>
-  <!-- small shards caught in the wider gap -->
-  <rect x="196" y="140" width="11" height="7" rx="1.5" fill="#fdfbf7" stroke="#d9cdb2" stroke-width="1" transform="rotate(18 201 143)"/>
-  <rect x="214" y="212" width="10" height="7" rx="1.5" fill="#fdfbf7" stroke="#d9cdb2" stroke-width="1" transform="rotate(32 219 215)"/>
-  <rect x="200" y="290" width="9" height="6" rx="1.5" fill="#fdfbf7" stroke="#d9cdb2" stroke-width="1" transform="rotate(-14 204 293)"/>
 </g>
-<!-- curved arrow: the torn form becomes the clear steps, sweeping
-     from the form's edge up to the first step card, above the
-     checkbox row so it stays clear of it -->
-<path d="M 345 245 C 395 228, 440 175, 486 130" fill="none" stroke="#e26c00" stroke-width="7" stroke-linecap="round" marker-end="url(#arrowHead)"/>
-<!-- fragments flying right, getting cleaner -->
-<g transform="translate(15,0)">
-  <rect x="320" y="150" width="46" height="9" rx="4.5" fill="#14665a" transform="rotate(-18 343 154)"/>
-  <rect x="350" y="205" width="34" height="9" rx="4.5" fill="#2f8a76" transform="rotate(12 367 209)"/>
-  <rect x="330" y="265" width="52" height="9" rx="4.5" fill="#2f8a76" transform="rotate(-8 356 269)"/>
-  <rect x="380" y="160" width="26" height="9" rx="4.5" fill="#e26c00" transform="rotate(24 393 164)"/>
-  <circle cx="410" cy="230" r="6" fill="#372c1f"/>
-  <circle cx="440" cy="185" r="5" fill="#2f8a76"/>
-  <circle cx="455" cy="280" r="5" fill="#e26c00"/>
+<text x="116" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#fdfbf7">Form to Function</text>
+<!-- Browser mockup: step 1 of the SR-LV-129E walkthrough -->
+<g class="mock">
+  <ellipse cx="400" cy="388" rx="200" ry="10" fill="#000000" opacity="0.15"/>
+  <g transform="translate(190 88)">
+    <rect width="420" height="290" rx="14" fill="#f6f5f1"/>
+    <rect width="420" height="36" rx="14" fill="#dfe3e2"/>
+    <rect y="22" width="420" height="14" fill="#dfe3e2"/>
+    <circle cx="20" cy="18" r="5" fill="#e26c00"/>
+    <circle cx="38" cy="18" r="5" fill="#f8c05e"/>
+    <circle cx="56" cy="18" r="5" fill="#184b44"/>
+    <rect x="76" y="9" width="180" height="18" rx="9" fill="#ffffff"/>
+    <text x="86" y="22" font-family="Inter, Arial, sans-serif" font-size="10" fill="#1e293b">SR-LV-129E · Accessible Parking Permit</text>
+    <text x="24" y="66" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Step 1 of 33</text>
+    <rect x="24" y="76" width="372" height="6" rx="3" fill="#dfe3e2"/>
+    <rect x="24" y="76" width="24" height="6" rx="3" fill="#0f766e"/>
+    <text x="24" y="112" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1e293b">Your full name</text>
+    <text x="24" y="134" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">Write your name exactly as it appears on your ID.</text>
+    <rect x="24" y="148" width="372" height="44" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="36" y="176" font-family="Inter, Arial, sans-serif" font-size="14" fill="#94a3b8">e.g. Alex Tremblay</text>
+    <rect x="24" y="208" width="140" height="40" rx="20" fill="#e6f4f1"/>
+    <path d="M36 222 L40 226 L48 217" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="233" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f766e">AI-checked</text>
+    <rect x="296" y="208" width="100" height="40" rx="8" fill="#0f766e"/>
+    <text x="318" y="233" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Next</text>
+    <path d="M360 222 L368 228 L360 234" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M640 66 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#f8c05e"/>
+  <circle cx="640" cy="88" r="3" fill="#e26c00"/>
 </g>
-<!-- reassembled: three clean step cards -->
-<g filter="url(#soft)">
-  <rect x="500" y="90" width="240" height="58" rx="14" fill="#14665a"/>
-  <circle cx="530" cy="119" r="15" fill="#fdfbf7"/>
-  <text x="530" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#14665a">1</text>
-  <rect x="556" y="114" width="150" height="10" rx="5" fill="#fdfbf7" opacity=".9"/>
-</g>
-<g filter="url(#soft)">
-  <rect x="520" y="190" width="240" height="58" rx="14" fill="#f2c14e" stroke="#df9f4e" stroke-width="1.5"/>
-  <circle cx="550" cy="219" r="15" fill="#1e293b"/>
-  <text x="550" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f2c14e">2</text>
-  <rect x="576" y="214" width="150" height="10" rx="5" fill="#1e293b" opacity=".7"/>
-</g>
-<g filter="url(#soft)">
-  <rect x="500" y="290" width="240" height="58" rx="14" fill="#fdfbf7" stroke="#e0d6c0" stroke-width="1.5"/>
-  <circle cx="530" cy="319" r="15" fill="#14665a"/>
-  <text x="530" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fdfbf7">3</text>
-  <rect x="556" y="314" width="130" height="10" rx="5" fill="#1e293b" opacity=".75"/>
-  <circle cx="716" cy="319" r="12" fill="#14665a"/>
-  <path d="M710 319 l4 4 l8 -9" fill="none" stroke="#fdfbf7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<circle cx="620" cy="395" r="4" fill="#e26c00"/>
-<circle cx="660" cy="405" r="4" fill="#2f8a76"/>
 </svg>

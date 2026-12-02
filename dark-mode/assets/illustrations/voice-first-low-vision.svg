@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">A speaker sending out sound waves, with large readable text</title><rect width="800" height="450" fill="#372c1f"/><path d="M180 180 L260 180 L340 100 L340 350 L260 270 L180 270Z" fill="#f8c05e"/><circle cx="300" cy="225" r="28" fill="#184b44"/><path d="M400 150 Q460 225 400 300" fill="none" stroke="#c9c972" stroke-width="16"/><path d="M470 110 Q560 225 470 340" fill="none" stroke="#e26c00" stroke-width="16"/><path d="M540 70 Q660 225 540 380" fill="none" stroke="#e3e0d8" stroke-width="16"/><rect x="180" y="380" width="440" height="18" fill="#fafafa"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">Voice-First AI for Low Vision cover: speaker mark top left on a brown to rust gradient, with a phone showing large text, a speaker and a listen button</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#372c1f"/>
+    <stop offset="1" stop-color="#a35f3c"/>
+  </linearGradient>
+</defs>
+<style>
+  .mock { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: 50% 60%; }
+  svg:hover .mock { transform: translateY(-8px) rotate(-1deg); }
+  .chip { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: center; }
+  svg:hover .chip { transform: rotate(-5deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mock, .chip { transition: none; } }
+</style>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="720" cy="50" r="110" fill="#f8c05e" opacity="0.12"/>
+<circle cx="70" cy="410" r="130" fill="#ffffff" opacity="0.05"/>
+<!-- Mark top left: a speaker with sound waves, on a sun chip -->
+<g transform="translate(36 32)">
+<g class="chip">
+  <rect width="64" height="64" rx="14" fill="#f8c05e"/>
+  <path d="M16 26 h8 l10 -10 v30 l-10 -10 h-8 z" fill="#372c1f"/>
+  <path d="M42 26 Q47 31 42 36" fill="none" stroke="#372c1f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M47 21 Q55 31 47 41" fill="none" stroke="#372c1f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</g>
+<text x="116" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#fdfbf7">Voice-First AI</text>
+<!-- Phone mockup: hear it, then decide -->
+<g class="mock">
+  <ellipse cx="410" cy="394" rx="110" ry="10" fill="#000000" opacity="0.15"/>
+  <g transform="translate(310 70)">
+    <rect width="200" height="320" rx="26" fill="#1d2b28"/>
+    <rect x="8" y="8" width="184" height="304" rx="20" fill="#fdfbf7"/>
+    <text x="22" y="48" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#372c1f">Hear it,</text>
+    <text x="22" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#372c1f">then decide.</text>
+    <path d="M70 110 h22 l26 -26 v110 l-26 -26 h-22 z" fill="#f8c05e"/>
+    <circle cx="104" cy="165" r="12" fill="#184b44"/>
+    <path d="M132 130 Q150 165 132 200" fill="none" stroke="#c9c972" stroke-width="8" stroke-linecap="round"/>
+    <path d="M148 110 Q172 165 148 220" fill="none" stroke="#e26c00" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="100" cy="256" r="26" fill="#e26c00"/>
+    <rect x="94" y="242" width="12" height="20" rx="6" fill="#ffffff"/>
+    <path d="M88 258 q12 12 24 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100" y1="270" x2="100" y2="278" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <text x="100" y="302" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#6b6259">Tap to hear</text>
+  </g>
+</g>
+<!-- Floating chip, bottom right -->
+<rect x="560" y="392" width="204" height="30" rx="15" fill="#fdfbf7"/>
+<text x="574" y="412" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#372c1f">Large text · Voice first</text>
+</svg>

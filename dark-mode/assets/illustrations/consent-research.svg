@@ -1,1 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">One shareable interview note and one private redacted note, feeding a synthesis</title><rect width="800" height="450" fill="#3b342f"/><rect x="80" y="90" width="260" height="220" fill="#fafafa"/><rect x="110" y="130" width="200" height="14" fill="#3b342f"/><rect x="110" y="165" width="200" height="14" fill="#afa477"/><circle cx="320" cy="270" r="28" fill="#184b44"/><path d="M308 270 L318 282 L335 258" fill="none" stroke="#fafafa" stroke-width="8"/><rect x="460" y="90" width="260" height="220" fill="#a35f3c"/><rect x="490" y="130" width="200" height="18" fill="#372c1f"/><rect x="490" y="165" width="200" height="18" fill="#372c1f"/><rect x="490" y="200" width="140" height="18" fill="#372c1f"/><path d="M400 330 L400 380 M375 355 L400 380 L425 355" fill="none" stroke="#e26c00" stroke-width="12"/><rect x="280" y="390" width="240" height="24" fill="#f8c05e"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t"><title id="t">Consent-Aware Research Assistant cover: note and tick mark top left on an earth to rust gradient, with a browser window showing a shareable note, a private redacted note, and the synthesis they feed</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3b342f"/>
+    <stop offset="1" stop-color="#a35f3c"/>
+  </linearGradient>
+</defs>
+<style>
+  .mock { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: 50% 60%; }
+  svg:hover .mock { transform: translateY(-8px) rotate(-1deg); }
+  .chip { transition: transform .5s cubic-bezier(.2,.7,.3,1.2); transform-box: fill-box; transform-origin: center; }
+  svg:hover .chip { transform: rotate(-5deg) scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .mock, .chip { transition: none; } }
+</style>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="720" cy="50" r="110" fill="#f8c05e" opacity="0.12"/>
+<circle cx="70" cy="410" r="130" fill="#ffffff" opacity="0.05"/>
+<!-- Mark top left: a note with a tick, on a sun chip -->
+<g transform="translate(36 32)">
+<g class="chip">
+  <rect width="64" height="64" rx="14" fill="#f8c05e"/>
+  <rect x="14" y="10" width="26" height="36" rx="3" fill="#372c1f"/>
+  <rect x="19" y="19" width="16" height="2.5" fill="#fdfbf7"/>
+  <rect x="19" y="26" width="16" height="2.5" fill="#fdfbf7"/>
+  <rect x="19" y="33" width="16" height="2.5" fill="#fdfbf7"/>
+  <circle cx="44" cy="42" r="9" fill="#184b44"/>
+  <path d="M40 42 l2.5 2.5 l5 -5" fill="none" stroke="#fdfbf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="116" y="74" font-family="Atkinson Hyperlegible, Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#fdfbf7">Consent Research</text>
+<!-- Browser mockup: shareable and private notes feeding a synthesis -->
+<g class="mock">
+  <ellipse cx="400" cy="388" rx="200" ry="10" fill="#000000" opacity="0.15"/>
+  <g transform="translate(180 84)">
+    <rect width="440" height="290" rx="14" fill="#fdfbf7"/>
+    <rect width="440" height="36" rx="14" fill="#e8e6e1"/>
+    <rect y="22" width="440" height="14" fill="#e8e6e1"/>
+    <circle cx="20" cy="18" r="5" fill="#e26c00"/>
+    <circle cx="38" cy="18" r="5" fill="#f8c05e"/>
+    <circle cx="56" cy="18" r="5" fill="#184b44"/>
+    <rect x="76" y="9" width="180" height="18" rx="9" fill="#ffffff"/>
+    <text x="86" y="22" font-family="Inter, Arial, sans-serif" font-size="10" fill="#372c1f">interview-notes · 5 notes</text>
+    <rect x="24" y="52" width="180" height="150" rx="8" fill="#ffffff" stroke="#e3e0d8"/>
+    <text x="36" y="76" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#184b44">Shareable</text>
+    <rect x="36" y="88" width="156" height="8" rx="4" fill="#afa477"/>
+    <rect x="36" y="104" width="156" height="8" rx="4" fill="#afa477"/>
+    <rect x="36" y="120" width="120" height="8" rx="4" fill="#afa477"/>
+    <circle cx="180" cy="180" r="14" fill="#184b44"/>
+    <path d="M174 180 l4 4 l8 -8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="236" y="52" width="180" height="150" rx="8" fill="#a35f3c"/>
+    <text x="248" y="76" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#fdfbf7">Private</text>
+    <rect x="248" y="88" width="156" height="12" rx="6" fill="#372c1f"/>
+    <rect x="248" y="108" width="156" height="12" rx="6" fill="#372c1f"/>
+    <rect x="248" y="128" width="110" height="12" rx="6" fill="#372c1f"/>
+    <path d="M220 214 v24 M208 226 l12 12 12 -12" fill="none" stroke="#e26c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="24" y="244" width="392" height="32" rx="16" fill="#f8c05e"/>
+    <text x="40" y="264" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#372c1f">Synthesis — only what you shared</text>
+  </g>
+</g>
+<!-- Floating chip, top right -->
+<rect x="564" y="36" width="200" height="30" rx="15" fill="#fdfbf7"/>
+<text x="578" y="56" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#372c1f">You choose what is shared</text>
+</svg>

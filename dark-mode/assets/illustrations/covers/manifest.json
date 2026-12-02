@@ -1,0 +1,521 @@
+{
+  "cover_size": [
+    1600,
+    1200
+  ],
+  "covers": {
+    "accessibility-auditor": {
+      "frame": "browser",
+      "gradient": {
+        "blobs": [
+          [
+            1300,
+            160,
+            373,
+            "#fdfbf7",
+            75
+          ],
+          [
+            200,
+            1040,
+            400,
+            "#184b44",
+            35
+          ],
+          [
+            850,
+            600,
+            560,
+            "#e8e0cf",
+            45
+          ]
+        ],
+        "c1": "#e1d8c7",
+        "c2": "#afa477"
+      },
+      "lockup": {
+        "colour": "#372c1f",
+        "font": "poppins-bold",
+        "line_height": 27,
+        "lines": [
+          "Accessibility",
+          "Auditor"
+        ],
+        "mark": "chip:accessibility-auditor.svg",
+        "size": 22
+      },
+      "shot": "auditor.png",
+      "top": 233,
+      "url": "ginkoemdon.github.io/prototypes/accessibility-auditor/",
+      "win_w": 1200
+    },
+    "alt-text-studio": {
+      "frame": "phone",
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f8c05e",
+            55
+          ],
+          [
+            180,
+            1013,
+            400,
+            "#2f5d3e",
+            55
+          ],
+          [
+            900,
+            600,
+            533,
+            "#afa477",
+            35
+          ]
+        ],
+        "c1": "#184b44",
+        "c2": "#c9c972"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "lines": [
+          "Alt-Text Studio"
+        ],
+        "mark": "chip:alt-text-studio.svg",
+        "size": 28
+      },
+      "phone_h": 880,
+      "shot": "alt-text.png",
+      "top": 190
+    },
+    "co-design-synthesis": {
+      "frame": "browser",
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f8c05e",
+            60
+          ],
+          [
+            180,
+            1040,
+            400,
+            "#7a3b12",
+            55
+          ],
+          [
+            900,
+            600,
+            560,
+            "#c96a2e",
+            40
+          ]
+        ],
+        "c1": "#e26c00",
+        "c2": "#a35f3c"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "line_height": 27,
+        "lines": [
+          "Co-Design",
+          "Synthesis"
+        ],
+        "mark": "chip:co-design-synthesis.svg",
+        "size": 22
+      },
+      "shot": "co-design.png",
+      "top": 233,
+      "url": "ginkoemdon.github.io/prototypes/co-design-synthesis/",
+      "win_w": 1200
+    },
+    "consent-research": {
+      "frame": "browser",
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f2c14e",
+            50
+          ],
+          [
+            180,
+            1040,
+            400,
+            "#241f1c",
+            60
+          ],
+          [
+            900,
+            600,
+            533,
+            "#7a4a28",
+            40
+          ]
+        ],
+        "c1": "#3b342f",
+        "c2": "#a35f3c"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "line_height": 27,
+        "lines": [
+          "Consent-Aware",
+          "Research Assistant"
+        ],
+        "mark": "chip:consent-research.svg",
+        "size": 22
+      },
+      "shot": "consent.png",
+      "top": 233,
+      "url": "ginkoemdon.github.io/prototypes/consent-research/",
+      "win_w": 1200
+    },
+    "from-form-to-function": {
+      "frame": "browser",
+      "gradient": {
+        "blobs": [
+          [
+            1300,
+            133,
+            320,
+            "#f8c05e",
+            40
+          ],
+          [
+            200,
+            1040,
+            400,
+            "#155e75",
+            55
+          ],
+          [
+            850,
+            667,
+            533,
+            "#0f766e",
+            40
+          ]
+        ],
+        "c1": "#1e293b",
+        "c2": "#0f766e"
+      },
+      "lockup": {
+        "colour": "#f6f5f1",
+        "font": "sora-semibold",
+        "lines": [
+          "Form to Function"
+        ],
+        "mark": "chip:from-form-to-function.svg",
+        "size": 30
+      },
+      "shot": "f2f-step1.png",
+      "top": 233,
+      "url": "ginkoemdon.github.io/prototypes/from-form-to-function/",
+      "win_w": 1200
+    },
+    "peerspect": {
+      "frame": "phone",
+      "gradient": {
+        "blobs": [
+          [
+            1380,
+            160,
+            347,
+            "#f2c14e",
+            46
+          ],
+          [
+            220,
+            1013,
+            427,
+            "#1e7a6c",
+            60
+          ],
+          [
+            900,
+            600,
+            560,
+            "#2f5d3e",
+            40
+          ]
+        ],
+        "c1": "#14665a",
+        "c2": "#2f5d3e"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "atkinson-bold",
+        "lines": [
+          "PEERSPECT"
+        ],
+        "mark": "prototypes/peerspect/favicon/logo.svg",
+        "size": 34,
+        "tracking": 2
+      },
+      "phone_h": 880,
+      "shot": "peerspect-discover.png",
+      "top": 190
+    },
+    "plain-language-gov": {
+      "frame": "browser",
+      "gradient": {
+        "blobs": [
+          [
+            1300,
+            160,
+            373,
+            "#fdfbf7",
+            70
+          ],
+          [
+            200,
+            1040,
+            400,
+            "#e26c00",
+            40
+          ],
+          [
+            850,
+            600,
+            560,
+            "#f6e7c1",
+            45
+          ]
+        ],
+        "c1": "#f2c14e",
+        "c2": "#f8c05e"
+      },
+      "lockup": {
+        "colour": "#372c1f",
+        "font": "poppins-bold",
+        "line_height": 27,
+        "lines": [
+          "Plain-Language",
+          "Government AI"
+        ],
+        "mark": "chip:plain-language-gov.svg",
+        "size": 22
+      },
+      "shot": "plain-language.png",
+      "top": 233,
+      "url": "ginkoemdon.github.io/prototypes/plain-language-gov/",
+      "win_w": 1200
+    },
+    "rough-concepts-a": {
+      "frame": "fan",
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f8c05e",
+            60
+          ],
+          [
+            180,
+            1040,
+            400,
+            "#7a3b12",
+            55
+          ],
+          [
+            900,
+            600,
+            560,
+            "#c96a2e",
+            40
+          ]
+        ],
+        "c1": "#e26c00",
+        "c2": "#a35f3c"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "lines": [
+          "Rough concepts"
+        ],
+        "mark": "chip:rough-concepts-a.svg",
+        "size": 28
+      },
+      "overlap": 60,
+      "phone_h": 720,
+      "shots": [
+        "alt-text.png",
+        "voice-first.png",
+        "plain-language-phone.png"
+      ],
+      "top": 270
+    },
+    "rough-concepts-b": {
+      "cols": 3,
+      "frame": "tiles",
+      "gap": 24,
+      "gradient": {
+        "blobs": [
+          [
+            1300,
+            160,
+            373,
+            "#fdfbf7",
+            70
+          ],
+          [
+            200,
+            1040,
+            400,
+            "#184b44",
+            35
+          ],
+          [
+            850,
+            600,
+            560,
+            "#e8e0cf",
+            45
+          ]
+        ],
+        "c1": "#c9c972",
+        "c2": "#afa477"
+      },
+      "lockup": {
+        "colour": "#372c1f",
+        "font": "poppins-bold",
+        "lines": [
+          "Rough concepts"
+        ],
+        "mark": "chip:rough-concepts-a.svg",
+        "size": 28
+      },
+      "shots": [
+        "alt-text.png",
+        "plain-language.png",
+        "co-design.png",
+        "voice-first.png",
+        "auditor.png",
+        "consent.png"
+      ],
+      "tile": [
+        420,
+        263
+      ],
+      "top": 340
+    },
+    "rough-concepts-c": {
+      "back_xy": [
+        140,
+        227
+      ],
+      "frame": "depth",
+      "front_xy": [
+        500,
+        360
+      ],
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f2c14e",
+            50
+          ],
+          [
+            180,
+            1040,
+            400,
+            "#5b4632",
+            55
+          ],
+          [
+            900,
+            600,
+            533,
+            "#7a4a28",
+            40
+          ]
+        ],
+        "c1": "#372c1f",
+        "c2": "#a35f3c"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "lines": [
+          "Rough concepts"
+        ],
+        "mark": "chip:rough-concepts-a.svg",
+        "size": 28
+      },
+      "shots": [
+        "co-design.png",
+        "auditor.png"
+      ],
+      "url": "ginkoemdon.github.io/prototypes/co-design-synthesis/",
+      "url2": "ginkoemdon.github.io/prototypes/accessibility-auditor/",
+      "win_w": 960
+    },
+    "voice-first-low-vision": {
+      "frame": "phone",
+      "gradient": {
+        "blobs": [
+          [
+            1350,
+            160,
+            347,
+            "#f2c14e",
+            50
+          ],
+          [
+            180,
+            1040,
+            400,
+            "#5b4632",
+            55
+          ],
+          [
+            900,
+            600,
+            533,
+            "#7a4a28",
+            40
+          ]
+        ],
+        "c1": "#372c1f",
+        "c2": "#a35f3c"
+      },
+      "lockup": {
+        "colour": "#fdfbf7",
+        "font": "poppins-bold",
+        "line_height": 27,
+        "lines": [
+          "Voice-First AI",
+          "for Low Vision"
+        ],
+        "mark": "chip:voice-first-low-vision.svg",
+        "size": 22
+      },
+      "phone_h": 880,
+      "shot": "voice-first.png",
+      "top": 190
+    }
+  },
+  "logo": {
+    "left": 80,
+    "mark_h": 40,
+    "note": "Measured from Ginko's Webflow covers (Clubhouse 20.2% wide / 4.1% tall, Shopify 20.1% / 6.5%, OAG 16.0% / 9.1% with 3-line name). Lockup width <= ~20% of cover width; long names stack into 2 lines (OAG precedent).",
+    "top": 84
+  }
+}

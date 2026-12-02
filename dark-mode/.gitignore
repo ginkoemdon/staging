@@ -3,3 +3,5 @@ assets/illustrations/peerspect-v2.svg
 assets/illustrations/rough-concepts-opt-*.svg
 lab-id-badge-draft.svg
 lab-id-badge-draft.png
+
+__pycache__/
