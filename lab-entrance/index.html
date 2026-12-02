@@ -9,6 +9,14 @@
      data-theme on <html> so the right colours paint first time. */
   (function(){try{var t=localStorage.getItem('playground-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'brown':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=(t==='light')?'light':'dark';}catch(e){}})();
   </script>
+  <style>
+  /* Lab entrance paint fix, Dec 2 2026: the page must never flash white
+     while the entrance loads. Dark #241f1c (the lab interior) paints
+     first; the landing stylesheet still sets the body background once it
+     loads, and the entrance overlay covers the screen while it is open. */
+  html { background: #241f1c; }
+  html.lab-entrance-open body { background: #241f1c; }
+  </style>
   <title>Ginko's Prototype Playground</title>
   <!-- Favicon, from Ginko's previous portfolio site -->
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
@@ -20,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=20261202e" />
-  <link rel="stylesheet" href="./assets/entrance/entrance.css?v=20261202a" />
+  <link rel="stylesheet" href="./css/style.css?v=20261202f" />
+  <link rel="stylesheet" href="./assets/entrance/entrance.css?v=20261202b" />
 </head>
 <body id="top">
   <!-- Gamified lab entrance, Dec 2 2026 — DRAFT, preview only.
@@ -80,10 +88,27 @@
     <div class="lab-entrance__stage">
       <p class="lab-entrance__eyebrow">Ginko's AI Playground</p>
       <h2 class="lab-entrance__title" id="lab-entrance-title">Welcome to the lab</h2>
-      <p class="lab-entrance__lede">Show your lab badge to step inside.</p>
-      <div class="lab-entrance__badge">
-        <img src="assets/entrance/lab-id-badge.png" alt="Ginko's lab access ID badge" width="480" height="700" />
-        <span class="lab-entrance__scanline" aria-hidden="true"></span>
+      <p class="lab-entrance__lede">Tap your badge on the door reader to step inside.</p>
+      <!-- Physical entry, Dec 2 2026: the badge is held up to a
+           wall-mounted card reader beside the double doors. On scan the
+           badge taps the reader, the reader light turns green, and the
+           doors slide open. -->
+      <div class="lab-entrance__entry">
+        <div class="lab-entrance__badge">
+          <img src="assets/entrance/lab-id-badge.svg" alt="Ginko's lab access ID badge" width="480" height="950" />
+          <span class="lab-entrance__scanline" aria-hidden="true"></span>
+        </div>
+        <div class="lab-entrance__reader" aria-hidden="true">
+          <span class="lab-entrance__reader-led" id="lab-reader-led"></span>
+          <span class="lab-entrance__reader-screen" id="lab-reader-screen">Ready</span>
+          <svg class="lab-entrance__reader-waves" width="54" height="40" viewBox="0 0 54 40" fill="none" stroke="#f8c05e" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path d="M14 10 Q26 20 14 30" />
+            <path d="M24 6 Q40 20 24 34" />
+            <path d="M34 2 Q54 20 34 38" />
+            <circle cx="8" cy="20" r="3.5" fill="#f8c05e" stroke="none" />
+          </svg>
+          <span class="lab-entrance__reader-label">Lab access · tap badge here</span>
+        </div>
       </div>
       <p class="lab-entrance__status" id="lab-status" aria-live="polite">Badge ready. One tap to enter.</p>
       <button class="btn btn-primary lab-entrance__scan" id="lab-scan" type="button">Scan badge to enter</button>
@@ -146,34 +171,212 @@
   <div class="wrap">
 
     <main id="main" tabindex="-1">
-      <section class="hero">
-        <p class="eyebrow">AI design lab</p>
-        <h1 class="stylized">AI is the terrain. I map it.</h1>
-        <p class="h1-subline">Directing AI with critical judgment into working prototypes you can test.</p>
-        <!-- Hero adventure, drawn in code (inline SVG + css/style.css) —
-             a mystical path winds from the foreground through a smooth
-             jungle in Ginko's palette, past coloured mountains, to a
-             stepped building that grows and blooms. Light beams
-             through the canopy. Decorative. -->
-        <figure class="hero-art-wrap" aria-hidden="true">
-          <svg class="hero-art" viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Persistent innovation lab, Dec 2 2026 — the hero IS the lab you
+           step into after the entrance doors open. Code-drawn SVG scene
+           (palette only): tech experiments, product design and assistive
+           tech on the benches, AI-agent mascots in lab coats trotting
+           around, and a cartoon Ginko welcoming you and gesturing to
+           scroll down. Decorative (aria-hidden); the hero copy beside it
+           is the text equivalent. Mascots and the guide go still under
+           prefers-reduced-motion (css/style.css). -->
+      <section class="hero hero-lab">
+        <div class="hero-lab__scene" aria-hidden="true">
+          <svg class="hero-lab__art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
-              <linearGradient id="ha-mtn" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#2c8a4c"/><stop offset="1" stop-color="#184b44"/>
+              <linearGradient id="lab-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2e2620" /><stop offset="1" stop-color="#241f1c" />
+              </linearGradient>
+              <linearGradient id="lab-floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a3b30" /><stop offset="1" stop-color="#33291f" />
+              </linearGradient>
+              <linearGradient id="lab-bench" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5a4636" /><stop offset="1" stop-color="#4a3b30" />
+              </linearGradient>
+              <linearGradient id="lab-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8c05e" /><stop offset="1" stop-color="#f3ddab" />
               </linearGradient>
             </defs>
-            <!-- sun, plain disc, no rays or face -->
-            <circle cx="1020" cy="72" r="44" fill="#f8c05e"/>
-            <!-- mountains only, back to front -->
-            <path class="ha-mountain" d="M0 340 L170 210 L310 320 L470 170 L640 340 Z" fill="#afa477" opacity="0.55"/>
-            <path class="ha-mountain" d="M0 340 L170 210 L310 320" fill="none" stroke="#3b342f" stroke-width="1.5" opacity="0.35"/>
-            <path class="ha-mountain ha-m2" d="M120 380 L430 140 L720 380 Z" fill="url(#ha-mtn)"/>
-            <path class="ha-mountain ha-m3" d="M560 380 L870 180 L1140 380 Z" fill="#a35f3c"/>
-            <path class="ha-mountain ha-m3" d="M700 380 L940 210 L1200 380 Z" fill="#3b342f" opacity="0.9"/>
+            <rect width="1200" height="620" fill="url(#lab-wall)" />
+            <!-- string lights -->
+            <path d="M0 46 Q300 86 600 52 Q900 18 1200 58" fill="none" stroke="#171310" stroke-width="2" />
+            <g fill="#f8c05e">
+              <circle class="lab-twinkle" cx="60" cy="55" r="4" />
+              <circle cx="180" cy="66" r="4" />
+              <circle class="lab-twinkle" cx="300" cy="72" r="4" style="animation-delay:.9s" />
+              <circle cx="420" cy="64" r="4" />
+              <circle class="lab-twinkle" cx="540" cy="56" r="4" style="animation-delay:1.8s" />
+              <circle cx="660" cy="50" r="4" />
+              <circle cx="780" cy="42" r="4" />
+              <circle class="lab-twinkle" cx="900" cy="38" r="4" style="animation-delay:.5s" />
+              <circle cx="1020" cy="44" r="4" />
+              <circle cx="1130" cy="52" r="4" />
+            </g>
+            <!-- window: the terrain she maps, seen from the lab -->
+            <g transform="translate(90,108)">
+              <rect x="-8" y="220" width="316" height="12" rx="4" fill="#4a3b30" />
+              <rect width="300" height="220" rx="14" fill="url(#lab-sky)" stroke="#f8c05e" stroke-width="6" />
+              <circle cx="225" cy="52" r="26" fill="#f8c05e" />
+              <polygon points="0,220 60,140 120,180 180,120 240,170 300,140 300,220" fill="#2c8a4c" />
+              <polygon points="0,220 90,160 170,200 240,150 300,190 300,220" fill="#a35f3c" opacity="0.9" />
+              <polygon points="0,220 140,170 220,200 300,165 300,220" fill="#3b342f" />
+              <line x1="150" y1="0" x2="150" y2="220" stroke="#f8c05e" stroke-width="5" />
+              <line x1="0" y1="110" x2="300" y2="110" stroke="#f8c05e" stroke-width="5" />
+            </g>
+            <!-- monitor: live prompt + waveform -->
+            <g transform="translate(80,340)">
+              <rect width="250" height="140" rx="10" fill="#171310" stroke="#4a3b30" stroke-width="3" />
+              <rect x="12" y="14" width="120" height="8" rx="4" fill="#e3e0d8" opacity="0.85" />
+              <rect x="12" y="30" width="170" height="8" rx="4" fill="#2c8a4c" opacity="0.9" />
+              <rect x="12" y="46" width="90" height="8" rx="4" fill="#e3e0d8" opacity="0.5" />
+              <circle cx="222" cy="18" r="5" fill="#4ade80" />
+              <polyline points="12,100 40,100 55,70 70,115 85,80 100,105 115,60 130,110 145,85 160,100 200,100 215,75 238,100" fill="none" stroke="#f8c05e" stroke-width="3" stroke-linejoin="round" />
+              <rect x="105" y="140" width="40" height="20" fill="#4a3b30" />
+            </g>
+            <!-- shelves: flasks, books, a plant -->
+            <rect x="830" y="150" width="310" height="10" rx="3" fill="#4a3b30" />
+            <rect x="830" y="252" width="310" height="10" rx="3" fill="#4a3b30" />
+            <g>
+              <path d="M856 150 L848 122 L872 122 L864 150 Z" fill="#2c8a4c" opacity="0.9" />
+              <rect x="852" y="106" width="16" height="18" fill="#e3e0d8" opacity="0.85" />
+              <circle cx="910" cy="136" r="14" fill="#f8c05e" />
+              <rect x="905" y="108" width="10" height="16" fill="#e3e0d8" opacity="0.85" />
+              <rect x="950" y="118" width="9" height="32" rx="4" fill="#a35f3c" />
+              <rect x="963" y="124" width="9" height="26" rx="4" fill="#afa477" />
+              <rect x="976" y="112" width="9" height="38" rx="4" fill="#2c8a4c" />
+              <path d="M1075 150 L1083 118 L1105 118 L1113 150 Z" fill="#a35f3c" />
+              <ellipse cx="1080" cy="108" rx="8" ry="16" fill="#2c8a4c" transform="rotate(-24 1080 108)" />
+              <ellipse cx="1094" cy="100" rx="8" ry="18" fill="#2c8a4c" />
+              <ellipse cx="1108" cy="108" rx="8" ry="16" fill="#2c8a4c" transform="rotate(24 1108 108)" />
+              <rect x="850" y="216" width="14" height="36" fill="#a35f3c" />
+              <rect x="866" y="222" width="14" height="30" fill="#2c8a4c" />
+              <rect x="882" y="212" width="14" height="40" fill="#f8c05e" />
+              <path d="M1000 252 L992 224 L1016 224 L1008 252 Z" fill="#afa477" opacity="0.9" />
+              <rect x="996" y="210" width="16" height="16" fill="#e3e0d8" opacity="0.85" />
+            </g>
+            <!-- bench -->
+            <rect x="0" y="470" width="1200" height="56" fill="url(#lab-bench)" />
+            <rect x="0" y="470" width="1200" height="5" fill="#6b5744" />
+            <!-- laptop with a prompt on screen -->
+            <g transform="translate(430,428)">
+              <rect width="92" height="42" rx="5" fill="#171310" stroke="#4a3b30" stroke-width="2" />
+              <rect x="7" y="7" width="56" height="5" rx="2.5" fill="#e3e0d8" opacity="0.85" />
+              <rect x="7" y="17" width="78" height="5" rx="2.5" fill="#2c8a4c" />
+              <rect x="7" y="27" width="40" height="5" rx="2.5" fill="#e3e0d8" opacity="0.5" />
+              <rect x="-10" y="42" width="112" height="7" rx="3" fill="#4a3b30" />
+            </g>
+            <!-- papers -->
+            <rect x="560" y="440" width="56" height="30" rx="2" fill="#e3e0d8" opacity="0.9" transform="rotate(-4 560 440)" />
+            <rect x="622" y="446" width="48" height="26" rx="2" fill="#f3ddab" opacity="0.9" transform="rotate(3 622 446)" />
+            <!-- bubbling flask on the bench -->
+            <g transform="translate(1110,470)">
+              <path d="M-14 0 L-20 -34 L-8 -34 L-8 -44 L8 -44 L8 -34 L20 -34 L14 0 Z" fill="#e3e0d8" opacity="0.9" />
+              <path d="M-12 -4 L-16 -26 L16 -26 L12 -4 Z" fill="#2c8a4c" opacity="0.85" />
+              <circle class="lab-bubble" cx="-5" cy="-10" r="3" fill="#e3e0d8" />
+              <circle class="lab-bubble b2" cx="4" cy="-8" r="2.5" fill="#e3e0d8" />
+              <circle class="lab-bubble b3" cx="0" cy="-14" r="2" fill="#e3e0d8" />
+            </g>
+            <!-- floor -->
+            <rect x="0" y="526" width="1200" height="94" fill="url(#lab-floor)" />
+            <g stroke="#e3e0d8" stroke-opacity="0.12" stroke-width="3">
+              <line x1="150" y1="620" x2="560" y2="526" />
+              <line x1="600" y1="620" x2="600" y2="526" />
+              <line x1="1050" y1="620" x2="640" y2="526" />
+            </g>
+            <!-- AI-agent mascots in lab coats, trotting around (ambient) -->
+            <g class="lab-mascot" transform="translate(430,592)" style="--trot:13s; --trot-range:240px">
+              <g class="lab-mascot__bob">
+                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <circle cx="0" cy="-28" r="26" fill="#2c8a4c" />
+                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
+                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
+                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
+                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+            <g class="lab-mascot" transform="translate(560,592)" style="--trot:17s; --trot-range:150px; animation-direction:reverse">
+              <g class="lab-mascot__bob">
+                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <circle cx="0" cy="-28" r="26" fill="#f8c05e" />
+                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
+                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
+                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
+                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <g transform="translate(26,-22)">
+                  <rect x="-4" y="-12" width="8" height="10" fill="#e3e0d8" />
+                  <path d="M-7 -2 L-10 10 L10 10 L7 -2 Z" fill="#2c8a4c" />
+                </g>
+              </g>
+            </g>
+            <g class="lab-mascot" transform="translate(1010,592)" style="--trot:15s; --trot-range:150px">
+              <g class="lab-mascot__bob">
+                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                <circle cx="0" cy="-28" r="26" fill="#a35f3c" />
+                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
+                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
+                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
+                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+            <!-- bench mascot, running a bubbling experiment -->
+            <g transform="translate(1050,468) scale(.8)">
+              <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+              <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <circle cx="0" cy="-28" r="26" fill="#afa477" />
+              <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
+              <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
+              <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
+              <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <!-- Cartoon Ginko, welcoming you in and gesturing to scroll down -->
+            <g transform="translate(700,592)">
+              <ellipse cx="0" cy="4" rx="46" ry="8" fill="rgba(0,0,0,.35)" />
+              <rect x="-17" y="-72" width="12" height="72" fill="#2a2320" />
+              <rect x="5" y="-72" width="12" height="72" fill="#2a2320" />
+              <ellipse cx="-11" cy="2" rx="10" ry="5" fill="#171310" />
+              <ellipse cx="11" cy="2" rx="10" ry="5" fill="#171310" />
+              <path d="M-32 -152 L-40 -64 Q-40 -56 -32 -56 L32 -56 Q40 -56 40 -64 L32 -152 Q0 -162 -32 -152 Z" fill="#fafafa" />
+              <path d="M-12 -152 L0 -128 L12 -152 L8 -158 L-8 -158 Z" fill="#184b44" />
+              <circle cx="0" cy="-130" r="2" fill="#372c1f" />
+              <circle cx="0" cy="-110" r="2" fill="#372c1f" />
+              <circle cx="0" cy="-90" r="2" fill="#372c1f" />
+              <rect x="-7" y="-162" width="14" height="12" fill="#d9a06b" />
+              <g transform="translate(30,-148)"><g class="lab-guide__point">
+                <path d="M0 0 L14 44" stroke="#fafafa" stroke-width="11" stroke-linecap="round" />
+                <circle cx="14" cy="44" r="7" fill="#d9a06b" />
+              </g></g>
+              <g transform="translate(-30,-148)"><g class="lab-guide__wave">
+                <path d="M0 0 L-20 -36" stroke="#fafafa" stroke-width="11" stroke-linecap="round" />
+                <circle cx="-20" cy="-36" r="7" fill="#d9a06b" />
+              </g></g>
+              <circle cx="0" cy="-178" r="26" fill="#d9a06b" />
+              <g fill="#3b2a1e">
+                <circle cx="-24" cy="-182" r="13" /><circle cx="-16" cy="-196" r="14" />
+                <circle cx="0" cy="-200" r="15" /><circle cx="16" cy="-196" r="14" />
+                <circle cx="24" cy="-182" r="13" /><circle cx="-28" cy="-166" r="11" />
+                <circle cx="28" cy="-166" r="11" /><circle cx="-8" cy="-202" r="12" />
+                <circle cx="8" cy="-202" r="12" />
+              </g>
+              <circle cx="-9" cy="-180" r="2.5" fill="#241f1c" />
+              <circle cx="9" cy="-180" r="2.5" fill="#241f1c" />
+              <path d="M-7 -168 Q0 -162 7 -168" fill="none" stroke="#241f1c" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <g transform="translate(744,518)"><path class="lab-guide__chevron" d="M-11 -7 L0 5 L11 -7" fill="none" stroke="#f8c05e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
           </svg>
-        </figure>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#featured-work">See the experiments ↓</a>
+        </div>
+        <div class="hero-lab__copy">
+          <p class="eyebrow">AI design lab</p>
+          <h1 class="stylized">AI is the terrain. I map it.</h1>
+          <p class="h1-subline">Directing AI with critical judgment into working prototypes you can test.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#featured-work">See the experiments ↓</a>
+          </div>
         </div>
       </section>
 
@@ -260,6 +463,6 @@
   })();
   </script>
   <script src="assets/js/theme.js?v=20261202e"></script>
-  <script src="assets/js/entrance.js?v=20261202a"></script>
+  <script src="assets/js/entrance.js?v=20261202b"></script>
 </body>
 </html>

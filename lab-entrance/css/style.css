@@ -903,6 +903,86 @@ footer a { color: var(--text); }
   .hero-art .ha-shimmer, .hero-art .ha-leaf { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
+/* Persistent innovation lab hero, Dec 2 2026 — the hero IS the lab you
+   step into after the entrance doors open. The lab room is a code-drawn
+   SVG (inline in index.html): tech experiments, product design and
+   assistive tech on the benches, AI-agent mascots in lab coats trotting
+   around, and a cartoon Ginko welcoming you in and gesturing to scroll
+   down. Decorative (aria-hidden); the hero copy is the text equivalent.
+   The copy sits over a soft wash of the page background so the headline
+   keeps its contrast in every theme: dark brown H1 on the egg wash in
+   light mode, hollow gold H1 on the dark wash in the dark themes. */
+.hero-lab { position: relative; overflow: hidden; border-radius: 20px; padding: 0; margin-top: 6.5rem; margin-bottom: 3rem; }
+@media (min-width: 1200px) { .hero-lab { margin-top: 9rem; margin-bottom: 4rem; } }
+.hero-lab__scene { position: absolute; inset: 0; background: #241f1c; }
+.hero-lab__scene svg { display: block; width: 100%; height: 100%; }
+.hero-lab__copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3.5rem 1.5rem 16rem;
+  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(227, 224, 216, 0.95), rgba(227, 224, 216, 0.78) 52%, rgba(227, 224, 216, 0) 78%);
+}
+html[data-theme="brown"] .hero-lab__copy {
+  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(42, 35, 32, 0.95), rgba(42, 35, 32, 0.78) 52%, rgba(42, 35, 32, 0) 78%);
+}
+html[data-theme="graphite"] .hero-lab__copy {
+  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(26, 29, 33, 0.95), rgba(26, 29, 33, 0.78) 52%, rgba(26, 29, 33, 0) 78%);
+}
+.hero-lab__copy h1 { margin-left: auto; margin-right: auto; }
+.hero-lab__copy .h1-subline { margin-left: auto; margin-right: auto; }
+
+/* Mascots: trot there and back, flipping at each end; inner bob is the
+   trotting step. Each mascot sets --trot (duration) and --trot-range. */
+.lab-mascot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-trot var(--trot, 13s) ease-in-out infinite;
+}
+@keyframes lab-trot {
+  0% { transform: translateX(calc(var(--trot-range, 240px) * -1)); }
+  45% { transform: translateX(var(--trot-range, 240px)); }
+  50% { transform: translateX(var(--trot-range, 240px)) scaleX(-1); }
+  95% { transform: translateX(calc(var(--trot-range, 240px) * -1)) scaleX(-1); }
+  100% { transform: translateX(calc(var(--trot-range, 240px) * -1)) scaleX(1); }
+}
+.lab-mascot__bob { animation: lab-bob 0.45s ease-in-out infinite alternate; }
+@keyframes lab-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Cartoon Ginko: waving hello, pointing down to scroll. */
+.lab-guide__wave {
+  transform-box: fill-box;
+  transform-origin: 80% 86%;
+  animation: lab-wave 1.5s ease-in-out infinite alternate;
+}
+@keyframes lab-wave { from { transform: rotate(-16deg); } to { transform: rotate(26deg); } }
+.lab-guide__point { animation: lab-point 2.2s ease-in-out infinite alternate; }
+@keyframes lab-point { from { transform: translateY(0); } to { transform: translateY(3px); } }
+.lab-guide__chevron { animation: lab-chevron 1.6s ease-in-out infinite; }
+@keyframes lab-chevron { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(7px); opacity: 0.5; } }
+
+/* Flask bubbles and string-light twinkle. */
+.lab-bubble { animation: lab-bubble 2.6s ease-in infinite; opacity: 0; }
+.lab-bubble.b2 { animation-delay: 0.8s; }
+.lab-bubble.b3 { animation-delay: 1.6s; }
+@keyframes lab-bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-24px); opacity: 0; }
+}
+.lab-twinkle { animation: lab-twinkle 3s ease-in-out infinite; }
+@keyframes lab-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (max-width: 640px) {
+  .hero-lab__copy { padding: 2.5rem 1rem 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-mascot, .lab-mascot__bob, .lab-guide__wave, .lab-guide__point,
+  .lab-guide__chevron, .lab-bubble, .lab-twinkle { animation: none !important; }
+  .lab-bubble { opacity: 0.7; }
+}
+
 /* Noise overlay, Nov 24 2026: Ginko's Webflow film grain, landing
    pages only since Nov 25 2026 (removed from all prototype pages).
    Same GIF and settings as Webflow (mindfullydesign.webflow.io):

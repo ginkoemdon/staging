@@ -1,7 +1,8 @@
 /* Gamified lab entrance — DRAFT, Dec 2 2026, preview only (experiment/lab-entrance).
-   Flow: visitor taps "Scan badge to enter" -> scan beep + scan line sweeps
-   the badge -> "Access granted" + chime -> doors slide open (whoosh) onto
-   a code-drawn lab interior -> overlay fades, landing page underneath.
+   Flow: visitor taps "Scan badge to enter" -> the badge taps the
+   wall-mounted card reader beside the double doors -> scan beep, reader
+   light turns green, "Access granted" + chime -> doors slide open (whoosh)
+   onto the persistent lab hero (the landing page's own lab scene).
    - Sounds are synthesised with the Web Audio API (no audio files) and
      only ever start from a user gesture, never autoplay.
    - "Skip entrance" and Escape go straight in. Once per browser session
@@ -17,6 +18,7 @@
   var scanBtn = document.getElementById('lab-scan');
   var skipBtn = document.getElementById('lab-skip');
   var statusEl = document.getElementById('lab-status');
+  var readerScreen = document.getElementById('lab-reader-screen');
   var soundBtn = document.getElementById('lab-sound-toggle');
   var main = document.getElementById('main');
 
@@ -132,10 +134,12 @@
     beep();
     root.classList.add('is-scanning');
     statusEl.textContent = 'Scanning badge…';
+    if (readerScreen) readerScreen.textContent = 'Scanning…';
     if (reduceMotion) {
       /* No door animation: grant access and go straight in. */
       statusEl.textContent = 'Access granted — welcome to the lab.';
       statusEl.classList.add('is-ok');
+      if (readerScreen) readerScreen.textContent = 'Access granted';
       chime();
       finish(true);
       return;
@@ -145,6 +149,7 @@
       root.classList.add('is-granted');
       statusEl.textContent = 'Access granted — welcome to the lab.';
       statusEl.classList.add('is-ok');
+      if (readerScreen) readerScreen.textContent = 'Access granted';
       chime();
       setTimeout(function () {
         root.classList.add('is-opening');
