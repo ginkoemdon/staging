@@ -386,6 +386,7 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
   width: 20px;
   height: 1px;
   flex-shrink: 0;
+  transition: width 0.3s;
 }
 .flower-button .button-line-right {
   background: var(--nav-text);
@@ -394,6 +395,13 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
   flex-shrink: 0;
   transition: width 0.3s;
 }
+/* Line sweep, Dec 2 2026 (Ginko): on Webflow the flower button's
+   line sweeps across on hover — it retracts from the left while
+   growing in on the right, and sweeps back when the hover ends.
+   The lab only grew the right line, so the left line sat fixed
+   and the text ended up flanked by two lines. Now both lines
+   animate over the same 0.3s: left 20px -> 0, right 0 -> 20px. */
+.flower-button:hover .button-line-left { width: 0; }
 .flower-button:hover .button-line-right { width: 20px; }
 
 /* Hero H1 — theme-dependent Webflow treatments, Dec 2 2026 (Ginko).
@@ -923,6 +931,13 @@ html[data-theme="graphite"] .theme-toggle .theme-icon-sun { display: block; }
    cards (7.77:1 brown, 8.97:1 graphite). */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .list-of-tags .tag-item { color: var(--text); border-color: #f7bf5e; }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover { background: var(--lizard); color: var(--brown); }
+/* The sweep lines on hover in dark themes: they use var(--nav-text)
+   (egg), which washes out at 1.35:1 on the lizard hover fill. On
+   hover they follow the brown hover text instead (7.83:1), so the
+   sweep stays visible in both dark themes. At rest the lines stay
+   egg on the dark nav (11.98:1 brown, 13.56:1 graphite). */
+:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover .button-line-left,
+:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover .button-line-right { background: var(--brown); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy:hover { background: var(--sun); color: var(--brown); }
 /* Footer email button copy icon, Dec 2 2026 (Ginko): its SVG
    strokes are hardcoded near-black #0F0602, which disappears

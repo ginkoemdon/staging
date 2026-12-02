@@ -60,7 +60,7 @@
       "name": "dark-mode",
       "branch": "experiment/dark-mode",
       "description": "Nav blur + three themes: Light, Dark brown, Dark graphite",
-      "upstream_sha": "ccd039c7b2ffc8eb604ecefa632c64d32d5ffeb4",
+      "upstream_sha": "3793d5f2552974a1507b09e79b1ef6ffd1ff6224",
       "staged": "2026-11-28"
     }
   ],
