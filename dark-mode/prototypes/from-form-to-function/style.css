@@ -271,15 +271,38 @@ footer.footer-component { margin-top: 0; padding: 6rem 5% 0; color: #475569; fon
 footer.footer-component .footer-inner { max-width: none; margin: 0; padding: 0; }
 footer.footer-component a { color: #1e293b; }
 .footer-top { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; place-content: center space-between; align-items: start; padding-bottom: 6rem; }
+.footer-logo { transition: transform 100ms ease-in-out; }
+.footer-logo:hover { transform: skewX(12deg); }
 .footer-logo img { width: 144px; max-height: 3.5rem; display: block; }
 .footer-email { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; justify-self: end; }
 .footer-email-label { font-size: 0.75rem; font-weight: 600; line-height: 1.5; color: #1e293b; }
 .footer-block { display: flex; gap: 2rem; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
-.email-copy { color: #1e293b; background: transparent; border: 2px solid #1e293b; border-radius: 4px; height: 2.5rem; padding: 0.5rem 1rem; display: inline-flex; align-items: center; gap: 0.75rem; font-family: "Atkinson Hyperlegible", sans-serif; font-size: 1rem; cursor: pointer; }
-.email-copy:hover { background: #e6efec; }
+.email-copy { color: #1e293b; background: transparent; border: 2px solid #1e293b; border-radius: 4px; height: 2.5rem; padding: 0.5rem 1rem; display: inline-flex; align-items: center; gap: 0.75rem; font-family: "Atkinson Hyperlegible", sans-serif; font-size: 1rem; cursor: pointer; transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform 500ms ease; }
+/* Email hover, Dec 2 2026 (Ginko) — copied from Webflow (IX2 "Move
+   Button Around" a-372): no fill or text-colour change on hover;
+   the button drifts with the mouse up to ±5px on X and Y (smoothing
+   50, 500ms). The old pale-teal fill is removed. Drift is driven
+   by the inline script in index.html via --mx/--my. */
 .email-copy .copy-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; }
-.footer-social { width: 4em; height: 4em; padding: 1em; display: flex; flex-direction: column; justify-content: center; align-items: center; text-decoration: none; }
-.footer-social img { width: 2em; height: auto; filter: invert(1); display: block; }
+.footer-social { width: 4em; height: 4em; padding: 1em; display: flex; flex-direction: column; justify-content: center; align-items: center; text-decoration: none; position: relative; }
+/* LinkedIn hover, Dec 2 2026 (Ginko) — copied from Webflow (IX2 "SC
+   Social Button IN" a-375 / "OUT" a-376 + "Social Button Hover"
+   a-374): icon scales to 1.3 (500ms in, 800ms out, outCirc) and a
+   130% bordered ring pops in, scaling 0 -> 1; while hovering the
+   ring follows the mouse ±20% and the icon ±40% (driven by the
+   inline script via --cmx/--cmy/--imx/--imy). Ring border is
+   currentColor (Webflow's #ececec is inverted by its block filter;
+   this page inverts only the icon, so currentColor keeps the ring
+   visible: #1e293b on light, #f1f5f9 in dark). */
+.footer-social .social-link-circle { position: absolute; z-index: 1; width: 130%; height: 130%; border: .1em solid currentColor; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(var(--cmx, 0%), var(--cmy, 0%)) scale(0); transition: transform 800ms cubic-bezier(.075, .82, .165, 1), opacity 800ms ease; }
+.footer-social img { width: 2em; height: auto; filter: invert(1); display: block; position: relative; z-index: 5; transform: translate(var(--imx, 0%), var(--imy, 0%)) scale(1); transition: transform 800ms cubic-bezier(.075, .82, .165, 1); }
+.footer-social:hover .social-link-circle, .footer-social:focus-visible .social-link-circle { opacity: 1; transform: translate(var(--cmx, 0%), var(--cmy, 0%)) scale(1); transition-duration: 500ms; }
+.footer-social:hover img, .footer-social:focus-visible img { transform: translate(var(--imx, 0%), var(--imy, 0%)) scale(1.3); transition-duration: 500ms; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo, .email-copy, .footer-social img, .footer-social .social-link-circle { transition: none; }
+  .footer-logo:hover, .footer-social:hover img, .footer-social:focus-visible img { transform: none; }
+  .footer-social:hover .social-link-circle, .footer-social:focus-visible .social-link-circle { transform: none; opacity: 1; }
+}
 .footer-divider { background: #1e293b; width: 100%; height: 1px; border: 0; margin: 0; }
 .footer-copyright { display: flex; gap: 1.5rem; text-align: center; justify-content: space-between; align-items: center; color: #475569; padding: 2rem 0; font-size: 0.75rem; line-height: 1.5; flex-wrap: wrap; }
 .footer-copyright p { margin: 0; }
@@ -299,7 +322,10 @@ html[data-theme="dark"] footer.footer-component { background: #0f172a; color: #c
 html[data-theme="dark"] footer.footer-component a { color: #f1f5f9; }
 html[data-theme="dark"] .footer-email-label { color: #f1f5f9; }
 html[data-theme="dark"] .email-copy { color: #f1f5f9; border-color: #cbd5e1; }
-html[data-theme="dark"] .email-copy:hover { background: #134e4a; }
+/* Copy icon strokes, Dec 2 2026: hardcoded near-black #0F0602, invisible
+   against the dark footer — they follow the footer text (#f1f5f9) in
+   dark, like the shared footer. The lizard fill is left alone. */
+html[data-theme="dark"] .email-copy .copy-icon rect { stroke: #f1f5f9; }
 html[data-theme="dark"] .footer-social img { filter: none; }
 html[data-theme="dark"] .footer-divider { background: #cbd5e1; }
 html[data-theme="dark"] .footer-copyright, html[data-theme="dark"] .footer-thankyou { color: #cbd5e1; }

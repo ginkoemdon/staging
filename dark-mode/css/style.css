@@ -208,6 +208,20 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 }
 .nav .logo img.logo-img { max-height: 3.5rem; width: 144px; height: auto; display: block; }
 .nav .logo img.logo-g { width: 2rem; display: none; overflow: visible; }
+/* Logo hover skew, Dec 2 2026 (Ginko) — copied exactly from Webflow
+   (mindfullydesign.webflow.io, IX2 "Skew" a-257 / "Skew out" a-258,
+   on the nav logo link and on the footer logo link e-1116/e-1117):
+   on hover the whole logo link skews 12deg on the X axis over
+   100ms ease-in-out; on hover out it returns to 0 over 100ms.
+   Transform-origin is the default centre, as in Webflow. Applied
+   to the nav logo here and to .footer-logo below. Disabled under
+   prefers-reduced-motion. */
+.nav .logo { transition: transform 100ms ease-in-out; }
+.nav .logo:hover { transform: skewX(12deg); }
+@media (prefers-reduced-motion: reduce) {
+  .nav .logo, .footer-logo { transition: none; }
+  .nav .logo:hover, .footer-logo:hover { transform: none; }
+}
 .nav-links {
   display: flex; gap: 28px; align-items: center;
   font-family: "Krona One", sans-serif;
@@ -401,6 +415,21 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
   z-index: 0;
 }
 .flower-button:hover::before { transform: scaleX(1); }
+/* Orange hover fix, Dec 2 2026 (Ginko): the global `a:hover` rule
+   (line 115) sets every link's text to --tangerine-text on hover —
+   #9a4a00 in light mode, sun #f8c05e in the dark themes — and it beat
+   the plain .flower-button colour rule on specificity (0,1,1 vs
+   0,1,0), so "Ginko's Portfolio" still turned orange on hover on
+   the live preview even though the Dec 2 fill-sweep fix said the
+   text never changes — it never set a hover colour. This rule
+   (0,2,0) wins over a:hover in every theme, so the text NEVER
+   changes on hover; only the fill sweeps in. Covers the desktop
+   nav and the hamburger menu — it is the same element. Text
+   contrast is unchanged by this fix (earth on lizard 7.03:1
+   light; egg on forest 7.65:1 dark). */
+.flower-button:hover,
+.flower-button:focus-visible { color: var(--nav-text); }
+.flower-button:hover .button-inner-text { color: var(--nav-text); }
 .flower-button > * { position: relative; z-index: 1; }
 .flower-button .button-inner-text {
   text-transform: capitalize;
@@ -645,6 +674,8 @@ footer a { color: var(--text); }
   align-items: start;
   padding-bottom: 6rem;
 }
+.footer-logo { transition: transform 100ms ease-in-out; }
+.footer-logo:hover { transform: skewX(12deg); }
 .footer-logo img { width: 144px; max-height: 3.5rem; display: block; }
 /* Footer "Hit my line" block pinned RIGHT (Dec 2 2026, Ginko — match
    Webflow: logo hits the left margin, the Hit-my-line block hits the
@@ -663,8 +694,19 @@ footer a { color: var(--text); }
   display: inline-flex; align-items: center; gap: 0.75rem;
   font-family: "Poppins", sans-serif; font-size: 1rem; font-weight: 400;
   text-decoration: none; cursor: pointer;
+  /* Email hover, Dec 2 2026 (Ginko) — copied from Webflow
+     (.text-up-button.pad-right + IX2 "Move Button Around" a-372):
+     Webflow has NO fill or text-colour change on hover; the button
+     drifts with the mouse, translating up to ±5px on X and Y
+     (smoothing 50, 500ms), returning to centre on mouse out. The
+     old sun fill is removed. The drift is driven by
+     assets/js/theme.js, which sets --mx/--my on the button; the
+     500ms transition below is the smoothing. No colour changes, so
+     contrast is unchanged (earth on egg 9.27:1 light; egg on dark
+     11.98:1 brown / 13.56:1 graphite). */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 500ms ease;
 }
-.email-copy:hover { background: var(--sun); }
 .email-copy .copy-icon { width: 24px; height: 24px; flex-shrink: 0; display: block; }
 .email-copy .copy-note { font-size: 0.8rem; color: var(--muted); }
 .footer-social {
@@ -672,7 +714,50 @@ footer a { color: var(--text); }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   position: relative; text-decoration: none;
 }
-.footer-social img { width: 2em; height: auto; filter: invert(1); display: block; }
+/* LinkedIn hover, Dec 2 2026 (Ginko) — copied from Webflow
+   (.social-1-link-block + IX2 "SC Social Button IN" a-375 /
+   "OUT" a-376 + continuous "Social Button Hover" a-374):
+   on hover the icon scales to 1.3 (500ms in, 800ms out, outCirc
+   easing) and a 130% bordered ring pops in around it, scaling
+   0 -> 1 (500ms in, 800ms out, outCirc). While hovering, the ring
+   follows the mouse ±20% and the icon ±40% (magnetic, smoothing
+   50, 500ms), driven by assets/js/theme.js via --cmx/--cmy and
+   --imx/--imy. One deviation from Webflow: Webflow's ring border
+   is #ececec but only reads because the whole block is inverted
+   (filter: invert()); the lab inverts only the icon, so #ececec
+   on egg would be 1.08:1, invisible — the ring uses var(--text)
+   instead (earth on egg 9.27:1 light; egg on dark ~12-13.5:1).
+   The ring is decorative (aria-hidden in the markup). */
+.footer-social .social-link-circle {
+  position: absolute; z-index: 1;
+  width: 130%; height: 130%;
+  border: .1em solid var(--text); border-radius: 50%;
+  opacity: 0; pointer-events: none;
+  transform: translate(var(--cmx, 0%), var(--cmy, 0%)) scale(0);
+  transition: transform 800ms cubic-bezier(.075, .82, .165, 1), opacity 800ms ease;
+}
+.footer-social img {
+  width: 2em; height: auto; filter: invert(1); display: block;
+  position: relative; z-index: 5;
+  transform: translate(var(--imx, 0%), var(--imy, 0%)) scale(1);
+  transition: transform 800ms cubic-bezier(.075, .82, .165, 1);
+}
+.footer-social:hover .social-link-circle,
+.footer-social:focus-visible .social-link-circle {
+  opacity: 1;
+  transform: translate(var(--cmx, 0%), var(--cmy, 0%)) scale(1);
+  transition-duration: 500ms;
+}
+.footer-social:hover img,
+.footer-social:focus-visible img {
+  transform: translate(var(--imx, 0%), var(--imy, 0%)) scale(1.3);
+  transition-duration: 500ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .email-copy, .footer-social img, .footer-social .social-link-circle { transition: none; }
+  .footer-social:hover img, .footer-social:focus-visible img { transform: none; }
+  .footer-social:hover .social-link-circle, .footer-social:focus-visible .social-link-circle { transform: none; opacity: 1; }
+}
 .footer-divider { background: var(--muted); width: 100%; height: 1px; border: 0; margin: 0; }
 .footer-copyright {
   display: flex; gap: 1.5rem; text-align: center; justify-content: space-between;
@@ -974,18 +1059,17 @@ html[data-theme="graphite"] .theme-toggle .theme-icon-sun { display: block; }
    deleted — and the sweep lines stay egg, which reads on the
    forest fill (7.65:1). */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button::before { background: var(--forest); }
-:is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy:hover { background: var(--sun); color: var(--brown); }
 /* Footer email button copy icon, Dec 2 2026 (Ginko): its SVG
    strokes are hardcoded near-black #0F0602, which disappears
    against a dark footer. In dark themes the strokes follow the
-   footer text colour (egg #e9e2d3 on brown, #e8e6e1 on graphite);
-   on hover, when the button goes sun yellow, they follow the
-   brown hover text instead. The lizard #c9c972 fill on the front
-   rect is left alone — it reads on dark and the stroke carries
-   the shape on hover. Light mode is unchanged. A CSS stroke
-   property overrides the SVG presentation attribute. */
+   footer text colour (egg #e9e2d3 on brown, #e8e6e1 on graphite).
+   The hover variant that turned them brown is deleted along with
+   the sun hover fill (Dec 2 2026, Webflow copy: the button has no
+   fill change on hover, only the magnetic drift). The lizard
+   #c9c972 fill on the front rect is left alone — it reads on dark
+   and the stroke carries the shape. Light mode is unchanged. A CSS
+   stroke property overrides the SVG presentation attribute. */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy .copy-icon rect { stroke: var(--text); }
-:is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy:hover .copy-icon rect { stroke: var(--brown); }
 /* LinkedIn mark is a white SVG inverted to black on light; in dark
    themes it stays white. */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .footer-social img { filter: none; }

@@ -73,7 +73,8 @@
        Small and normal: 4.5rem bar, 144px logo, 0.875rem menu links. */
     .pg-nav { background:rgba(227,224,216,.92); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); display:flex; align-items:center; width:100%; height:4.5rem; min-height:4.5rem; padding-left:4%; padding-right:4%; position:static; }
     .pg-nav-inner { display:flex; justify-content:space-between; align-items:center; width:100%; height:100%; gap:1rem; }
-    .pg-nav .logo { display:flex; align-items:center; text-decoration:none; }
+    .pg-nav .logo { display:flex; align-items:center; text-decoration:none; transition:transform 100ms ease-in-out; }
+    .pg-nav .logo:hover { transform:skewX(12deg); }
     .pg-nav .logo img.logo-img { max-height:3.5rem; width:144px; height:auto; display:block; }
     .pg-nav .logo img.logo-g { width:2rem; display:none; }
     .pg-nav-links { display:flex; gap:28px; align-items:center; font-family:"Krona One", sans-serif; }
@@ -179,14 +180,25 @@
     .pg-footer { max-width:none; margin:0; padding:6rem 5% 0; box-sizing:border-box; color:#49433d; font-size:.9rem; font-family:"Poppins", system-ui, sans-serif; min-width:0; } /* Webflow footer, Nov 24 2026: full width, NO max-width, 5% side padding, so the logo hits the left page margin and Hit my line / LinkedIn hit the right, like the shared footer on the landing page. Was max-width 1080px, centred, which left it inset from the margins. Same rhythm as the shared footer: 6rem top, 6rem under the top row, copyright row space-between with 2rem padding, made mindfully left, thank-you right. */
     .pg-footer a { color:#3b342f; }
     .pg-footer-top { display:grid; grid-template-columns:1fr 1fr; column-gap:4vw; place-content:center space-between; align-items:start; padding-bottom:6rem; }
+    .pg-footer-logo { transition:transform 100ms ease-in-out; }
+    .pg-footer-logo:hover { transform:skewX(12deg); }
     .pg-footer-logo img { width:144px; max-height:3.5rem; display:block; }
     .pg-footer-email { display:flex; flex-direction:column; gap:1rem; align-items:flex-start; justify-self:end; }
     .pg-footer-email-label { font-size:.75rem; font-weight:600; color:#3b342f; }
     .pg-footer-block { display:flex; gap:2rem; align-items:center; flex-wrap:wrap; }
-    .pg-email-copy { color:#000; background:transparent; border:2px solid #3b342f; border-radius:4px; min-height:2.5rem; height:auto; padding:.5rem 1rem; display:inline-flex; align-items:center; gap:.75rem; font-family:"Poppins", sans-serif; font-size:1rem; cursor:pointer; overflow-wrap:anywhere; max-width:100%; }
-    .pg-email-copy:hover { background:#f2c14e; }
-    .pg-footer-social { width:4em; height:4em; padding:1em; display:flex; justify-content:center; align-items:center; text-decoration:none; }
-    .pg-footer-social img { width:2em; height:auto; filter:invert(1); display:block; }
+    .pg-email-copy { color:#000; background:transparent; border:2px solid #3b342f; border-radius:4px; min-height:2.5rem; height:auto; padding:.5rem 1rem; display:inline-flex; align-items:center; gap:.75rem; font-family:"Poppins", sans-serif; font-size:1rem; cursor:pointer; overflow-wrap:anywhere; max-width:100%; transform:translate(var(--mx, 0px), var(--my, 0px)); transition:transform 500ms ease; }
+    /* Email hover, Dec 2 2026 (Ginko) — copied from Webflow (IX2 "Move Button Around" a-372): no fill or text-colour change on hover; the button drifts with the mouse up to ±5px on X and Y (smoothing 50, 500ms). The old honey fill is removed. Drift is driven by the inline script via --mx/--my. */
+    .pg-footer-social { width:4em; height:4em; padding:1em; display:flex; justify-content:center; align-items:center; text-decoration:none; position:relative; }
+    /* LinkedIn hover, Dec 2 2026 (Ginko) — copied from Webflow (IX2 "SC Social Button IN" a-375 / "OUT" a-376 + "Social Button Hover" a-374): icon scales to 1.3 (500ms in, 800ms out, outCirc) and a 130% bordered ring pops in, scaling 0 -> 1; while hovering the ring follows the mouse ±20% and the icon ±40% (inline script via --cmx/--cmy/--imx/--imy). Ring border is currentColor (Webflow's #ececec is inverted by its block filter; this page inverts only the icon, so currentColor #3b342f keeps the ring visible). */
+    .pg-footer-social .social-link-circle { position:absolute; z-index:1; width:130%; height:130%; border:.1em solid currentColor; border-radius:50%; opacity:0; pointer-events:none; transform:translate(var(--cmx, 0%), var(--cmy, 0%)) scale(0); transition:transform 800ms cubic-bezier(.075, .82, .165, 1), opacity 800ms ease; }
+    .pg-footer-social img { width:2em; height:auto; filter:invert(1); display:block; position:relative; z-index:5; transform:translate(var(--imx, 0%), var(--imy, 0%)) scale(1); transition:transform 800ms cubic-bezier(.075, .82, .165, 1); }
+    .pg-footer-social:hover .social-link-circle, .pg-footer-social:focus-visible .social-link-circle { opacity:1; transform:translate(var(--cmx, 0%), var(--cmy, 0%)) scale(1); transition-duration:500ms; }
+    .pg-footer-social:hover img, .pg-footer-social:focus-visible img { transform:translate(var(--imx, 0%), var(--imy, 0%)) scale(1.3); transition-duration:500ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .pg-nav .logo, .pg-footer-logo, .pg-email-copy, .pg-footer-social img, .pg-footer-social .social-link-circle { transition:none; }
+      .pg-nav .logo:hover, .pg-footer-logo:hover, .pg-footer-social:hover img, .pg-footer-social:focus-visible img { transform:none; }
+      .pg-footer-social:hover .social-link-circle, .pg-footer-social:focus-visible .social-link-circle { transform:none; opacity:1; }
+    }
     .pg-footer-divider { background:#3b342f; width:100%; height:1px; border:0; margin:0; }
     .pg-footer-copyright { display:flex; gap:1.5rem; text-align:center; justify-content:space-between; align-items:center; padding:2rem 0; font-size:.75rem; flex-wrap:wrap; }
     .pg-footer-copyright p { margin:0; }
@@ -1735,7 +1747,7 @@
           <div class="pg-footer-email-label">Hit my line</div>
           <div class="pg-footer-block">
             <button class="pg-email-copy" type="button" data-email="mindfullydesign@gmail.com" aria-label="Copy email to clipboard"><span class="email-text">mindfullydesign@gmail.com</span></button>
-            <a class="pg-footer-social" href="https://www.linkedin.com/in/ginkoemdon/" target="_blank" rel="noopener" aria-label="Visit my LinkedIn profile"><img loading="lazy" src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/673c129627b8d3c81d9be887_6491a87dcdb57d5bee063ee7_linkedin-logo-white.svg" alt="Ginko Emdon's LinkedIn profile" /></a>
+            <a class="pg-footer-social" href="https://www.linkedin.com/in/ginkoemdon/" target="_blank" rel="noopener" aria-label="Visit my LinkedIn profile"><span class="social-link-circle" aria-hidden="true"></span><img loading="lazy" src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/673c129627b8d3c81d9be887_6491a87dcdb57d5bee063ee7_linkedin-logo-white.svg" alt="Ginko Emdon's LinkedIn profile" /></a>
           </div>
         </div>
       </div>
@@ -4385,6 +4397,25 @@
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done);
       else { var ta = document.createElement("textarea"); ta.value = email; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); done(); }
     }); });
+    /* Footer button magnetic hovers, Dec 2 2026 (Ginko) — copied from
+       Webflow IX2: email "Move Button Around" (a-372, ±5px) and
+       LinkedIn "Social Button Hover" (a-374, ring ±20%, icon ±40%).
+       Sets --mx/--my / --cmx/--cmy / --imx/--imy; the 500ms CSS
+       transitions are the smoothing. Hover pointers only, skipped
+       under prefers-reduced-motion. */
+    (function(){
+      if(!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function rel(e, rect){ return { x:(e.clientX-rect.left)/rect.width*2-1, y:(e.clientY-rect.top)/rect.height*2-1 }; }
+      document.querySelectorAll(".pg-email-copy").forEach(function(btn){
+        btn.addEventListener("mousemove", function(e){ var r=rel(e, btn.getBoundingClientRect()); btn.style.setProperty("--mx",(r.x*5).toFixed(1)+"px"); btn.style.setProperty("--my",(r.y*5).toFixed(1)+"px"); });
+        btn.addEventListener("mouseleave", function(){ btn.style.setProperty("--mx","0px"); btn.style.setProperty("--my","0px"); });
+      });
+      document.querySelectorAll(".pg-footer-social").forEach(function(link){
+        link.addEventListener("mousemove", function(e){ var r=rel(e, link.getBoundingClientRect()); link.style.setProperty("--cmx",(r.x*20).toFixed(1)+"%"); link.style.setProperty("--cmy",(r.y*20).toFixed(1)+"%"); link.style.setProperty("--imx",(r.x*40).toFixed(1)+"%"); link.style.setProperty("--imy",(r.y*40).toFixed(1)+"%"); });
+        link.addEventListener("mouseleave", function(){ link.style.setProperty("--cmx","0%"); link.style.setProperty("--cmy","0%"); link.style.setProperty("--imx","0%"); link.style.setProperty("--imy","0%"); });
+      });
+    })();
     /* Interaction pass, Nov 24 2026: every dropdown in the app
        reports its open state, so the chevron is never the only
        cue. Native details elements do not set aria-expanded on
