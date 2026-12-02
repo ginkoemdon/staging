@@ -1,8 +1,12 @@
 /* Gamified lab entrance — DRAFT, Dec 2 2026, preview only (experiment/lab-entrance).
-   Flow: visitor taps "Scan badge to enter" -> the badge taps the
-   wall-mounted card reader beside the double doors -> scan beep, reader
+   Redesign: the overlay is the front of a retro space-age lab building.
+   Two ways in: drag the lab ID badge onto the wall-mounted card reader
+   (pointer events, mouse and touch), or tap "Scan badge to enter". Either
+   path plays the same ceremony: badge taps the reader -> scan beep, reader
    light turns green, "Access granted" + chime -> doors slide open (whoosh)
    onto the persistent lab hero (the landing page's own lab scene).
+   - Drag is an enhancement only: the badge is not focusable, the Scan
+     button stays the accessible path (keyboard, screen reader).
    - Sounds are synthesised with the Web Audio API (no audio files) and
      only ever start from a user gesture, never autoplay.
    - "Skip entrance" and Escape go straight in. Once per browser session
@@ -157,6 +161,73 @@
         setTimeout(function () { finish(false); }, 900);
       }, 450);
     }, 600);
+  }
+
+  /* --- Drag to scan: drag the badge onto the reader (mouse + touch).
+       Enhancement only — the Scan button stays the accessible path.
+       The badge is not focusable; the drag never starts a text
+       selection or a native image drag. On drop over the reader the
+       same scan() ceremony plays; dropped anywhere else, the badge
+       springs back to its spot. --- */
+  var badgeEl = document.getElementById('lab-badge');
+  var readerEl = document.getElementById('lab-reader');
+  var dragging = false;
+  var dragStart = null; /* {x, y} pointer position at drag start */
+  var dragOver = false;
+
+  function overReader() {
+    if (!badgeEl || !readerEl) return false;
+    var b = badgeEl.getBoundingClientRect();
+    var r = readerEl.getBoundingClientRect();
+    var bcx = b.left + b.width / 2, bcy = b.top + b.height / 2;
+    var rcx = r.left + r.width / 2, rcy = r.top + r.height / 2;
+    return Math.abs(bcx - rcx) < 170 && Math.abs(bcy - rcy) < 170;
+  }
+  if (badgeEl && readerEl && window.PointerEvent) {
+    badgeEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    badgeEl.addEventListener('pointerdown', function (e) {
+      if (finished) return;
+      dragging = true;
+      dragStart = { x: e.clientX, y: e.clientY };
+      try { badgeEl.setPointerCapture(e.pointerId); } catch (err) {}
+      badgeEl.style.transition = 'none';
+      root.classList.add('is-dragging');
+      statusEl.textContent = 'Drop the badge on the reader to enter.';
+      e.preventDefault();
+    });
+    badgeEl.addEventListener('pointermove', function (e) {
+      if (!dragging || !dragStart) return;
+      var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+      var tilt = Math.max(-6, Math.min(6, dx * 0.02));
+      badgeEl.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + tilt + 'deg)';
+      var over = overReader();
+      if (over !== dragOver) {
+        dragOver = over;
+        readerEl.classList.toggle('is-targeted', over);
+        if (readerScreen) readerScreen.textContent = over ? 'Release to scan' : 'Ready';
+      }
+    });
+    var endDrag = function () {
+      if (!dragging) return;
+      dragging = false;
+      dragStart = null;
+      var wasOver = dragOver;
+      dragOver = false;
+      readerEl.classList.remove('is-targeted');
+      if (readerScreen) readerScreen.textContent = 'Ready';
+      root.classList.remove('is-dragging');
+      /* Clear the inline drag transform so the CSS scan lean (or the
+         spring-back transition) takes over. */
+      badgeEl.style.transition = '';
+      badgeEl.style.transform = '';
+      if (wasOver) {
+        scan();
+      } else {
+        statusEl.textContent = 'Badge ready. Drag it to the reader, or press Scan.';
+      }
+    };
+    badgeEl.addEventListener('pointerup', endDrag);
+    badgeEl.addEventListener('pointercancel', endDrag);
   }
 
   if (scanBtn) scanBtn.addEventListener('click', scan);

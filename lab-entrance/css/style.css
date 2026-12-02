@@ -75,6 +75,13 @@ body {
 
 /* WCAG 2.2 AA site rule — see ACCESSIBILITY.md. Branding intact, text colours darkened to pass. */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+/* Yellow frame fix, Dec 2 2026: after the entrance closes, entrance.js
+   moves focus to <main> for screen-reader context. <main> is not
+   interactive, so the global :focus-visible rule drew a 3px sun-gold
+   outline around the whole page content — the "weird yellow border
+   around the whole page" Ginko reported. Suppress it on main only;
+   every interactive element keeps its visible focus outline. */
+main[tabindex="-1"]:focus { outline: none; }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 1rem; }
 /* Skip-link hover, Dec 2 2026 (Ginko): the global a:hover rule
@@ -973,14 +980,154 @@ html[data-theme="graphite"] .hero-lab__copy {
 .lab-twinkle { animation: lab-twinkle 3s ease-in-out infinite; }
 @keyframes lab-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
+/* Creature animations, Dec 2 2026: each AI-agent creature does its own
+   experiment. Pip stirs, Dot types, Orbit floats, Bloom's watering can
+   drips, Zig's magnifier sweeps. All ambient; all still under
+   prefers-reduced-motion (see the block below). */
+.lab-stir, .lab-magnify { transform-box: fill-box; }
+.lab-stir { transform-origin: 85% 15%; animation: lab-stir 1.1s ease-in-out infinite alternate; }
+@keyframes lab-stir { from { transform: rotate(-20deg); } to { transform: rotate(16deg); } }
+.lab-type { animation: lab-type 0.5s ease-in-out infinite alternate; }
+@keyframes lab-type { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.lab-float { animation: lab-float 3.2s ease-in-out infinite alternate; }
+@keyframes lab-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.lab-drop { animation: lab-drop 1.5s ease-in infinite; opacity: 0; }
+@keyframes lab-drop { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: translateY(26px); opacity: 0; } }
+.lab-magnify { transform-origin: center; animation: lab-magnify 2.4s ease-in-out infinite alternate; }
+@keyframes lab-magnify { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* Cartoon Ginko guide: a real button over her spot in the scene
+   (she stands at about 58% across, near the floor), opening her tour
+   dialogue. The hit area is generous because the scene crops
+   differently at different widths; the visible pill is the "Say hi"
+   cue. The button is transparent — the character art shows through. */
+.hero-lab__guide-btn {
+  position: absolute;
+  left: 58%;
+  bottom: 3%;
+  z-index: 3;
+  width: 120px;
+  height: 120px;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+}
+.hero-lab__guide-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 50%; }
+.hero-lab__guide-hint {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #f8c05e;
+  color: #241f1c;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: lab-hint-bob 2.2s ease-in-out infinite alternate;
+}
+.hero-lab__guide-hint::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #241f1c;
+  box-shadow: 0 0 0 3px rgba(36, 31, 28, 0.25);
+}
+@keyframes lab-hint-bob { from { transform: translateX(-50%) translateY(0); } to { transform: translateX(-50%) translateY(-5px); } }
+.hero-lab__guide-btn:hover .hero-lab__guide-hint,
+.hero-lab__guide-btn:focus-visible .hero-lab__guide-hint { background: #f5efe4; }
+
+/* Guide tour dialogue: a retro speech bubble near the guide. Not modal:
+   focus moves in on open, Escape closes, Tab can leave freely. */
+.hero-lab__dialog {
+  position: absolute;
+  left: 58%;
+  bottom: 132px;
+  z-index: 4;
+  width: min(26rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  background: #f5efe4;
+  color: #241f1c;
+  border: 2px solid #372c1f;
+  border-radius: 16px;
+  padding: 1rem 1.25rem 1.1rem;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  text-align: left;
+}
+.hero-lab__dialog::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: #f5efe4;
+  border-right: 2px solid #372c1f;
+  border-bottom: 2px solid #372c1f;
+  transform: translateX(-50%) rotate(45deg);
+}
+.hero-lab__dialog[hidden] { display: none; }
+.hero-lab__dialog:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hero-lab__dialog-title {
+  margin: 0 0 0.4rem;
+  font-family: "Krona One", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8c4a24;
+}
+.hero-lab__dialog-line { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.55; }
+.hero-lab__dialog-actions { display: flex; gap: 0.6rem; align-items: center; }
+.hero-lab__dialog-next {
+  background: #f8c05e;
+  border: 2px solid #372c1f;
+  color: #241f1c;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hero-lab__dialog-next:hover,
+.hero-lab__dialog-next:focus-visible { background: #eab543; }
+.hero-lab__dialog-next:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hero-lab__dialog-close {
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  color: #372c1f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hero-lab__dialog-close:hover,
+.hero-lab__dialog-close:focus-visible { color: #8c4a24; }
+.hero-lab__dialog-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 @media (max-width: 640px) {
   .hero-lab__copy { padding: 2.5rem 1rem 11rem; }
+  .hero-lab__guide-btn { left: 67%; bottom: 2%; }
+  .hero-lab__dialog { left: 50%; bottom: 118px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lab-mascot, .lab-mascot__bob, .lab-guide__wave, .lab-guide__point,
-  .lab-guide__chevron, .lab-bubble, .lab-twinkle { animation: none !important; }
-  .lab-bubble { opacity: 0.7; }
+  .lab-guide__chevron, .lab-bubble, .lab-twinkle,
+  .lab-stir, .lab-type, .lab-float, .lab-drop, .lab-magnify,
+  .hero-lab__guide-hint { animation: none !important; }
+  .lab-bubble, .lab-drop { opacity: 0.7; }
 }
 
 /* Noise overlay, Nov 24 2026: Ginko's Webflow film grain, landing

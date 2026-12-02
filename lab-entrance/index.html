@@ -29,14 +29,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css?v=20261202f" />
-  <link rel="stylesheet" href="./assets/entrance/entrance.css?v=20261202b" />
+  <link rel="stylesheet" href="./assets/entrance/entrance.css?v=20261202c" />
 </head>
 <body id="top">
   <!-- Gamified lab entrance, Dec 2 2026 — DRAFT, preview only.
-       The visitor scans Ginko's lab ID badge (one click, no friction),
-       doors slide open onto a code-drawn lab interior, then this overlay
-       fades and the landing page underneath is revealed. Wired up by
-       assets/js/entrance.js. The landing page below is untouched. -->
+       Redesign: a retro space-age building front (Googie sign, starburst
+       walls, porthole doors, doormat). The visitor enters two ways: drag
+       the lab ID badge onto the wall-mounted card reader, or tap "Scan
+       badge to enter" (the button stays the accessible path). The reader
+       light turns green, doors slide open onto the persistent lab hero,
+       then this overlay fades and the landing page underneath is revealed.
+       Wired up by assets/js/entrance.js. The landing page below is untouched. -->
   <div class="lab-entrance" id="lab-entrance" role="dialog" aria-modal="true" aria-labelledby="lab-entrance-title" hidden>
     <svg class="lab-entrance__interior" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
@@ -49,56 +52,175 @@
           <stop offset="0.55" stop-color="#241f1c" stop-opacity="0" />
           <stop offset="1" stop-color="#241f1c" stop-opacity="0.55" />
         </radialGradient>
+        <path id="lobby-star" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" />
       </defs>
       <rect width="1200" height="800" fill="#241f1c" />
-      <!-- ceiling, floor, walls: a corridor converging on the doorway -->
-      <polygon points="0,0 1200,0 680,300 520,300" fill="#2a2320" />
-      <polygon points="0,800 1200,800 680,500 520,500" fill="#4a3b30" />
-      <polygon points="0,0 520,300 520,500 0,800" fill="#372c1f" />
-      <polygon points="1200,0 680,300 680,500 1200,800" fill="#372c1f" />
-      <!-- ceiling light strips -->
-      <polygon points="70,0 190,0 545,300 520,300" fill="#f8c05e" opacity="0.32" />
-      <polygon points="1010,0 1130,0 680,300 655,300" fill="#f8c05e" opacity="0.32" />
-      <!-- floor perspective lines -->
-      <g stroke="#e3e0d8" stroke-opacity="0.16" stroke-width="3">
-        <line x1="150" y1="800" x2="560" y2="500" />
-        <line x1="380" y1="800" x2="580" y2="500" />
-        <line x1="600" y1="800" x2="600" y2="500" />
-        <line x1="820" y1="800" x2="620" y2="500" />
-        <line x1="1050" y1="800" x2="640" y2="500" />
+      <!-- sunburst behind the doorway -->
+      <g transform="translate(600,400)" stroke="#f8c05e" stroke-opacity="0.16" stroke-width="10" stroke-linecap="round">
+        <line x1="0" y1="-200" x2="0" y2="-330" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(30)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(60)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(90)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(120)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(150)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(180)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(210)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(240)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(270)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(300)" />
+        <line x1="0" y1="-200" x2="0" y2="-330" transform="rotate(330)" />
       </g>
-      <g stroke="#e3e0d8" stroke-opacity="0.10" stroke-width="3">
-        <line x1="180" y1="640" x2="1020" y2="640" />
-        <line x1="330" y1="720" x2="870" y2="720" />
+      <circle cx="600" cy="400" r="190" fill="url(#lab-glow)" />
+      <!-- atomic starbursts on the lobby walls -->
+      <g fill="#f8c05e" opacity="0.3">
+        <use href="#lobby-star" transform="translate(180,160) scale(1.3)" />
+        <use href="#lobby-star" transform="translate(1020,180) scale(1.1)" />
+        <use href="#lobby-star" transform="translate(150,620) scale(0.9)" />
+        <use href="#lobby-star" transform="translate(1050,620) scale(1.2)" />
       </g>
-      <!-- the glowing doorway at the end, with the lab's mountains -->
-      <rect x="520" y="300" width="160" height="200" fill="url(#lab-glow)" />
-      <polygon points="520,500 560,400 600,460 640,390 680,500" fill="#184b44" />
-      <polygon points="520,500 580,430 620,470 680,500" fill="#2c8a4c" />
-      <circle cx="600" cy="360" r="22" fill="#f8c05e" />
-      <rect x="520" y="300" width="160" height="200" fill="none" stroke="#f8c05e" stroke-width="4" />
+      <g fill="#e26c00" opacity="0.35">
+        <use href="#lobby-star" transform="translate(330,260) scale(0.8)" />
+        <use href="#lobby-star" transform="translate(880,260) scale(0.9)" />
+      </g>
+      <!-- rocket, centre of the lobby -->
+      <g transform="translate(600,400)">
+        <path d="M0 -110 C22 -80 30 -40 30 0 L30 40 L-30 40 L-30 0 C-30 -40 -22 -80 0 -110 Z" fill="#f8c05e" />
+        <circle cy="-30" r="16" fill="#241f1c" stroke="#f8c05e" stroke-width="4" />
+        <circle cy="-30" r="7" fill="#2c8a4c" />
+        <path d="M-30 20 L-58 84 L-28 62 Z" fill="#e26c00" />
+        <path d="M30 20 L58 84 L28 62 Z" fill="#e26c00" />
+        <path d="M-12 40 L0 92 L12 40 Z" fill="#e26c00" />
+        <path d="M-6 40 L0 66 L6 40 Z" fill="#f8c05e" />
+      </g>
+      <!-- boomerang floor lines -->
+      <g stroke="#e3e0d8" stroke-opacity="0.14" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M120 800 Q600 640 1080 800" />
+        <path d="M280 800 Q600 700 920 800" />
+        <path d="M0 700 Q600 600 1200 700" />
+      </g>
       <rect width="1200" height="800" fill="url(#lab-vignette)" />
     </svg>
-    <div class="lab-entrance__door lab-entrance__door--left" aria-hidden="true"></div>
-    <div class="lab-entrance__door lab-entrance__door--right" aria-hidden="true"></div>
+    <div class="lab-entrance__door lab-entrance__door--left" aria-hidden="true">
+      <svg viewBox="0 0 120 220" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="52" r="36" fill="#123f38" stroke="#f8c05e" stroke-width="4" />
+        <circle cx="50" cy="42" r="9" fill="#e26c00" />
+        <ellipse cx="50" cy="42" rx="17" ry="4.5" fill="none" stroke="#f8c05e" stroke-width="2" transform="rotate(-18 50 42)" />
+        <circle cx="74" cy="62" r="3" fill="#f5efe4" opacity="0.8" />
+        <circle cx="44" cy="66" r="2.5" fill="#f5efe4" opacity="0.6" />
+        <path d="M60 108 L64 120 L76 124 L64 128 L60 140 L56 128 L44 124 L56 120 Z" fill="#f8c05e" opacity="0.85" />
+        <rect x="22" y="168" width="76" height="24" rx="5" fill="#171310" stroke="#4a3b30" stroke-width="2" />
+        <text x="60" y="184" text-anchor="middle" font-family="Krona One, sans-serif" font-size="11" fill="#f8c05e">LAB 004</text>
+      </svg>
+    </div>
+    <div class="lab-entrance__door lab-entrance__door--right" aria-hidden="true">
+      <svg viewBox="0 0 120 220" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="52" r="36" fill="#123f38" stroke="#f8c05e" stroke-width="4" />
+        <circle cx="50" cy="42" r="9" fill="#e26c00" />
+        <ellipse cx="50" cy="42" rx="17" ry="4.5" fill="none" stroke="#f8c05e" stroke-width="2" transform="rotate(-18 50 42)" />
+        <circle cx="74" cy="62" r="3" fill="#f5efe4" opacity="0.8" />
+        <circle cx="44" cy="66" r="2.5" fill="#f5efe4" opacity="0.6" />
+        <path d="M60 108 L64 120 L76 124 L64 128 L60 140 L56 128 L44 124 L56 120 Z" fill="#f8c05e" opacity="0.85" />
+        <rect x="22" y="168" width="76" height="24" rx="5" fill="#171310" stroke="#4a3b30" stroke-width="2" />
+        <text x="60" y="184" text-anchor="middle" font-family="Krona One, sans-serif" font-size="11" fill="#f8c05e">LAB 004</text>
+      </svg>
+    </div>
+<svg class="lab-entrance__facade" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="facade-dots" width="46" height="46" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="2.5" fill="#f8c05e" opacity="0.28" />
+        </pattern>
+        <path id="facade-star" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" />
+      </defs>
+      <!-- side walls of the building front -->
+      <rect x="0" y="0" width="250" height="800" fill="#372c1f" />
+      <rect x="950" y="0" width="250" height="800" fill="#372c1f" />
+      <rect x="0" y="0" width="250" height="800" fill="url(#facade-dots)" />
+      <rect x="950" y="0" width="250" height="800" fill="url(#facade-dots)" />
+      <!-- teal stripes where the walls meet the doors -->
+      <rect x="238" y="0" width="12" height="800" fill="#14665a" />
+      <rect x="950" y="0" width="12" height="800" fill="#14665a" />
+      <!-- starbursts on the walls -->
+      <g fill="#f8c05e" opacity="0.55">
+        <use href="#facade-star" transform="translate(90,180) scale(1.2)" />
+        <use href="#facade-star" transform="translate(1110,180) scale(1.2)" />
+        <use href="#facade-star" transform="translate(170,470) scale(0.9)" />
+        <use href="#facade-star" transform="translate(1030,470) scale(0.9)" />
+      </g>
+      <g fill="#e26c00" opacity="0.6">
+        <use href="#facade-star" transform="translate(60,620) scale(0.8)" />
+        <use href="#facade-star" transform="translate(1140,620) scale(0.8)" />
+      </g>
+      <!-- striped awning along the top -->
+      <g>
+        <rect x="0" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="100" y="0" width="100" height="18" fill="#f5efe4" />
+        <rect x="200" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="300" y="0" width="100" height="18" fill="#f5efe4" />
+        <rect x="400" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="500" y="0" width="100" height="18" fill="#f5efe4" />
+        <rect x="600" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="700" y="0" width="100" height="18" fill="#f5efe4" />
+        <rect x="800" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="900" y="0" width="100" height="18" fill="#f5efe4" />
+        <rect x="1000" y="0" width="100" height="18" fill="#e26c00" />
+        <rect x="1100" y="0" width="100" height="18" fill="#f5efe4" />
+      </g>
+      <!-- Googie sign over the doors -->
+      <g>
+        <rect x="360" y="28" width="480" height="66" rx="33" fill="#e26c00" stroke="#f8c05e" stroke-width="4" />
+        <text x="600" y="71" text-anchor="middle" font-family="Krona One, sans-serif" font-size="29" letter-spacing="2" fill="#f5efe4">AI PLAYGROUND</text>
+        <use href="#facade-star" transform="translate(328,61) scale(1.1)" fill="#f8c05e" />
+        <use href="#facade-star" transform="translate(872,61) scale(1.1)" fill="#f8c05e" />
+      </g>
+      <!-- LAB 004 plaque on the left wall -->
+      <g>
+        <rect x="52" y="300" width="150" height="54" rx="10" fill="#171310" stroke="#4a3b30" stroke-width="2" />
+        <text x="127" y="335" text-anchor="middle" font-family="Krona One, sans-serif" font-size="20" fill="#f8c05e">LAB 004</text>
+      </g>
+      <!-- potted plant, bottom left -->
+      <g transform="translate(96,700)">
+        <path d="M-28 0 L-22 46 L22 46 L28 0 Z" fill="#a35f3c" />
+        <rect x="-30" y="-8" width="60" height="12" rx="4" fill="#e26c00" />
+        <ellipse cx="-16" cy="-34" rx="9" ry="26" fill="#2c8a4c" transform="rotate(-22 -16 -34)" />
+        <ellipse cx="0" cy="-44" rx="9" ry="30" fill="#2c8a4c" />
+        <ellipse cx="16" cy="-34" rx="9" ry="26" fill="#2c8a4c" transform="rotate(22 16 -34)" />
+      </g>
+      <!-- sputnik floor lamp, bottom right -->
+      <g transform="translate(1104,700)" stroke="#f8c05e" stroke-width="4" stroke-linecap="round">
+        <line x1="0" y1="46" x2="0" y2="-52" />
+        <line x1="0" y1="-52" x2="-34" y2="-78" />
+        <line x1="0" y1="-52" x2="34" y2="-78" />
+        <line x1="0" y1="-52" x2="0" y2="-92" />
+        <g fill="#f8c05e" stroke="none">
+          <circle cx="0" cy="-52" r="9" />
+          <circle cx="-34" cy="-78" r="7" />
+          <circle cx="34" cy="-78" r="7" />
+          <circle cx="0" cy="-92" r="7" />
+        </g>
+        <path d="M-14 46 L14 46 L10 34 L-10 34 Z" fill="#4a3b30" stroke="none" />
+      </g>
+      <!-- doormat -->
+      <rect x="480" y="748" width="240" height="36" rx="8" fill="#a35f3c" />
+      <text x="600" y="772" text-anchor="middle" font-family="Krona One, sans-serif" font-size="15" letter-spacing="3" fill="#f5efe4">WELCOME</text>
+    </svg>
     <button class="lab-entrance__sound" id="lab-sound-toggle" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off.">
       <svg class="lab-sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
       <svg class="lab-sound-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" /><line x1="16" y1="9" x2="22" y2="15" /><line x1="22" y1="9" x2="16" y2="15" /></svg>
     </button>
     <div class="lab-entrance__stage">
-      <p class="lab-entrance__eyebrow">Ginko's AI Playground</p>
+      <p class="lab-entrance__eyebrow">Lab 004 · Step inside</p>
       <h2 class="lab-entrance__title" id="lab-entrance-title">Welcome to the lab</h2>
-      <p class="lab-entrance__lede">Tap your badge on the door reader to step inside.</p>
+      <p class="lab-entrance__lede">Drag your badge onto the door reader, or tap Scan badge to enter.</p>
       <!-- Physical entry, Dec 2 2026: the badge is held up to a
-           wall-mounted card reader beside the double doors. On scan the
-           badge taps the reader, the reader light turns green, and the
-           doors slide open. -->
+           wall-mounted card reader beside the double doors — drag it
+           there, or press the button. On scan the badge taps the
+           reader, the reader light turns green, and the doors slide open. -->
       <div class="lab-entrance__entry">
-        <div class="lab-entrance__badge">
-          <img src="assets/entrance/lab-id-badge.svg" alt="Ginko's lab access ID badge" width="480" height="950" />
+        <div class="lab-entrance__badge" id="lab-badge">
+          <img src="assets/entrance/lab-id-badge.svg" alt="Ginko's lab access ID badge" width="480" height="950" draggable="false" />
           <span class="lab-entrance__scanline" aria-hidden="true"></span>
         </div>
-        <div class="lab-entrance__reader" aria-hidden="true">
+        <div class="lab-entrance__reader" id="lab-reader" aria-hidden="true">
           <span class="lab-entrance__reader-led" id="lab-reader-led"></span>
           <span class="lab-entrance__reader-screen" id="lab-reader-screen">Ready</span>
           <svg class="lab-entrance__reader-waves" width="54" height="40" viewBox="0 0 54 40" fill="none" stroke="#f8c05e" stroke-width="3" stroke-linecap="round" aria-hidden="true">
@@ -110,7 +232,7 @@
           <span class="lab-entrance__reader-label">Lab access · tap badge here</span>
         </div>
       </div>
-      <p class="lab-entrance__status" id="lab-status" aria-live="polite">Badge ready. One tap to enter.</p>
+      <p class="lab-entrance__status" id="lab-status" aria-live="polite">Badge ready. Drag it to the reader, or press Scan.</p>
       <button class="btn btn-primary lab-entrance__scan" id="lab-scan" type="button">Scan badge to enter</button>
       <button class="lab-entrance__skip" id="lab-skip" type="button">Skip entrance</button>
     </div>
@@ -172,59 +294,116 @@
 
     <main id="main" tabindex="-1">
       <!-- Persistent innovation lab, Dec 2 2026 — the hero IS the lab you
-           step into after the entrance doors open. Code-drawn SVG scene
-           (palette only): tech experiments, product design and assistive
-           tech on the benches, AI-agent mascots in lab coats trotting
-           around, and a cartoon Ginko welcoming you and gesturing to
-           scroll down. Decorative (aria-hidden); the hero copy beside it
-           is the text equivalent. Mascots and the guide go still under
-           prefers-reduced-motion (css/style.css). -->
+           step into after the entrance doors open. A cinematic wide shot
+           of a retro space-age lab (mid-century modern throughout: boomerang
+           benches, mod credenza, CRT monitor, starburst clock, kidney rug,
+           sputnik chandelier, checker floor), code-drawn SVG. Eight distinct
+           AI-agent creatures do different experiments; the cartoon Ginko
+           guide (STAND-IN until her emoji arrives) welcomes you and is
+           clickable for a short tour (assets/js/guide.js). Decorative
+           (aria-hidden); the hero copy beside it is the text equivalent.
+           Mascots and the guide go still under prefers-reduced-motion
+           (css/style.css). -->
       <section class="hero hero-lab">
         <div class="hero-lab__scene" aria-hidden="true">
-          <svg class="hero-lab__art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <svg class="hero-lab__art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
               <linearGradient id="lab-wall" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#2e2620" /><stop offset="1" stop-color="#241f1c" />
               </linearGradient>
-              <linearGradient id="lab-floor" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#4a3b30" /><stop offset="1" stop-color="#33291f" />
+              <linearGradient id="lab-bench-teal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1d7a68" /><stop offset="1" stop-color="#14665a" />
               </linearGradient>
-              <linearGradient id="lab-bench" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#5a4636" /><stop offset="1" stop-color="#4a3b30" />
+              <linearGradient id="lab-bench-orange" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f08a1d" /><stop offset="1" stop-color="#e26c00" />
               </linearGradient>
               <linearGradient id="lab-sky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#f8c05e" /><stop offset="1" stop-color="#f3ddab" />
               </linearGradient>
+              <radialGradient id="lab-vignette" cx="0.5" cy="0.5" r="0.72">
+                <stop offset="0.62" stop-color="#241f1c" stop-opacity="0" />
+                <stop offset="1" stop-color="#171310" stop-opacity="0.5" />
+              </radialGradient>
+              <pattern id="lab-checker" width="76" height="47" patternUnits="userSpaceOnUse">
+                <rect width="76" height="47" fill="#3d2f24" />
+                <rect width="38" height="23.5" fill="#4a3b30" />
+                <rect x="38" y="23.5" width="38" height="23.5" fill="#4a3b30" />
+              </pattern>
+              <path id="star4" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" />
+              <path id="lab-coat" d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" />
             </defs>
             <rect width="1200" height="620" fill="url(#lab-wall)" />
-            <!-- string lights -->
-            <path d="M0 46 Q300 86 600 52 Q900 18 1200 58" fill="none" stroke="#171310" stroke-width="2" />
-            <g fill="#f8c05e">
-              <circle class="lab-twinkle" cx="60" cy="55" r="4" />
-              <circle cx="180" cy="66" r="4" />
-              <circle class="lab-twinkle" cx="300" cy="72" r="4" style="animation-delay:.9s" />
-              <circle cx="420" cy="64" r="4" />
-              <circle class="lab-twinkle" cx="540" cy="56" r="4" style="animation-delay:1.8s" />
-              <circle cx="660" cy="50" r="4" />
-              <circle cx="780" cy="42" r="4" />
-              <circle class="lab-twinkle" cx="900" cy="38" r="4" style="animation-delay:.5s" />
-              <circle cx="1020" cy="44" r="4" />
-              <circle cx="1130" cy="52" r="4" />
+            <!-- atomic starbursts on the wall -->
+            <g fill="#f8c05e" opacity="0.16">
+              <use href="#star4" transform="translate(60,120) scale(1.2)" />
+              <use href="#star4" transform="translate(560,90) scale(0.9)" />
+              <use href="#star4" transform="translate(760,180) scale(0.7)" />
+              <use href="#star4" transform="translate(430,240) scale(0.8)" />
             </g>
-            <!-- window: the terrain she maps, seen from the lab -->
-            <g transform="translate(90,108)">
-              <rect x="-8" y="220" width="316" height="12" rx="4" fill="#4a3b30" />
-              <rect width="300" height="220" rx="14" fill="url(#lab-sky)" stroke="#f8c05e" stroke-width="6" />
-              <circle cx="225" cy="52" r="26" fill="#f8c05e" />
-              <polygon points="0,220 60,140 120,180 180,120 240,170 300,140 300,220" fill="#2c8a4c" />
-              <polygon points="0,220 90,160 170,200 240,150 300,190 300,220" fill="#a35f3c" opacity="0.9" />
-              <polygon points="0,220 140,170 220,200 300,165 300,220" fill="#3b342f" />
-              <line x1="150" y1="0" x2="150" y2="220" stroke="#f8c05e" stroke-width="5" />
-              <line x1="0" y1="110" x2="300" y2="110" stroke="#f8c05e" stroke-width="5" />
+            <g fill="#e26c00" opacity="0.2">
+              <use href="#star4" transform="translate(340,150) scale(0.8)" />
+              <use href="#star4" transform="translate(660,230) scale(0.9)" />
             </g>
-            <!-- monitor: live prompt + waveform -->
+            <!-- boomerang shapes on the wall -->
+            <g fill="none" stroke="#afa477" stroke-width="5" stroke-linecap="round" opacity="0.35">
+              <path d="M500 200 Q560 170 620 200" />
+              <path d="M700 300 Q750 275 800 300" />
+            </g>
+            <!-- porthole window: a ringed planet and a rocket -->
+            <g transform="translate(190,200)">
+              <circle r="112" fill="url(#lab-sky)" stroke="#f8c05e" stroke-width="8" />
+              <circle cx="-38" cy="-30" r="30" fill="#e26c00" />
+              <ellipse cx="-38" cy="-30" rx="52" ry="12" fill="none" stroke="#f8c05e" stroke-width="5" transform="rotate(-18 -38 -30)" />
+              <circle cx="40" cy="42" r="7" fill="#241f1c" opacity="0.7" />
+              <circle cx="58" cy="-48" r="4" fill="#241f1c" opacity="0.7" />
+              <g transform="translate(30,-60) rotate(35)">
+                <path d="M0 -26 C8 -14 10 4 10 14 L-10 14 C-10 4 -8 -14 0 -26 Z" fill="#f5efe4" />
+                <circle cy="-6" r="4" fill="#14665a" />
+                <path d="M-10 10 L-18 26 L-8 20 Z M10 10 L18 26 L8 20 Z" fill="#e26c00" />
+              </g>
+              <circle r="104" fill="none" stroke="#241f1c" stroke-width="3" opacity="0.25" />
+            </g>
+            <!-- starburst wall clock -->
+            <g transform="translate(1060,140)">
+              <circle r="34" fill="#f5efe4" stroke="#f8c05e" stroke-width="5" />
+              <g stroke="#241f1c" stroke-width="3" stroke-linecap="round">
+                <line x1="0" y1="-26" x2="0" y2="-20" />
+                <line x1="0" y1="26" x2="0" y2="20" />
+                <line x1="-26" y1="0" x2="-20" y2="0" />
+                <line x1="26" y1="0" x2="20" y2="0" />
+              </g>
+              <line x1="0" y1="0" x2="-14" y2="-12" stroke="#241f1c" stroke-width="4" stroke-linecap="round" />
+              <line x1="0" y1="0" x2="12" y2="-6" stroke="#e26c00" stroke-width="4" stroke-linecap="round" />
+              <circle r="4" fill="#241f1c" />
+              <use href="#star4" transform="translate(0,-44) scale(0.5)" fill="#f8c05e" />
+            </g>
+            <!-- sputnik chandelier -->
+            <g transform="translate(600,26)" stroke="#f8c05e" stroke-width="3" stroke-linecap="round">
+              <line x1="0" y1="0" x2="0" y2="14" />
+              <line x1="0" y1="14" x2="-52" y2="-6" /><line x1="0" y1="14" x2="52" y2="-6" />
+              <line x1="0" y1="14" x2="-40" y2="34" /><line x1="0" y1="14" x2="40" y2="34" />
+              <line x1="0" y1="14" x2="0" y2="44" />
+              <g fill="#f8c05e" stroke="none">
+                <circle cx="0" cy="14" r="9" />
+                <circle cx="-52" cy="-6" r="6" /><circle cx="52" cy="-6" r="6" />
+                <circle cx="-40" cy="34" r="6" /><circle cx="40" cy="34" r="6" />
+                <circle cx="0" cy="44" r="6" />
+              </g>
+            </g>
+            <!-- cone floor lamp, left -->
+            <g transform="translate(58,300)">
+              <line x1="0" y1="0" x2="0" y2="168" stroke="#4a3b30" stroke-width="6" stroke-linecap="round" />
+              <path d="M-34 -6 L34 -6 L20 -44 L-20 -44 Z" fill="#f8c05e" />
+              <circle cx="0" cy="6" r="10" fill="#f8c05e" opacity="0.9" />
+              <ellipse cx="0" cy="172" rx="20" ry="5" fill="#4a3b30" />
+            </g>
+            <!-- CRT monitor with rabbit-ear antenna, left bench -->
             <g transform="translate(80,340)">
-              <rect width="250" height="140" rx="10" fill="#171310" stroke="#4a3b30" stroke-width="3" />
+              <line x1="120" y1="0" x2="95" y2="-28" stroke="#4a3b30" stroke-width="4" stroke-linecap="round" />
+              <line x1="130" y1="0" x2="155" y2="-28" stroke="#4a3b30" stroke-width="4" stroke-linecap="round" />
+              <circle cx="95" cy="-30" r="5" fill="#f8c05e" />
+              <circle cx="155" cy="-30" r="5" fill="#f8c05e" />
+              <rect width="250" height="140" rx="16" fill="#171310" stroke="#4a3b30" stroke-width="3" />
               <rect x="12" y="14" width="120" height="8" rx="4" fill="#e3e0d8" opacity="0.85" />
               <rect x="12" y="30" width="170" height="8" rx="4" fill="#2c8a4c" opacity="0.9" />
               <rect x="12" y="46" width="90" height="8" rx="4" fill="#e3e0d8" opacity="0.5" />
@@ -232,110 +411,225 @@
               <polyline points="12,100 40,100 55,70 70,115 85,80 100,105 115,60 130,110 145,85 160,100 200,100 215,75 238,100" fill="none" stroke="#f8c05e" stroke-width="3" stroke-linejoin="round" />
               <rect x="105" y="140" width="40" height="20" fill="#4a3b30" />
             </g>
-            <!-- shelves: flasks, books, a plant -->
-            <rect x="830" y="150" width="310" height="10" rx="3" fill="#4a3b30" />
-            <rect x="830" y="252" width="310" height="10" rx="3" fill="#4a3b30" />
+            <!-- mod credenza, right: long low cabinet, tapered legs, sliding doors -->
             <g>
-              <path d="M856 150 L848 122 L872 122 L864 150 Z" fill="#2c8a4c" opacity="0.9" />
-              <rect x="852" y="106" width="16" height="18" fill="#e3e0d8" opacity="0.85" />
-              <circle cx="910" cy="136" r="14" fill="#f8c05e" />
-              <rect x="905" y="108" width="10" height="16" fill="#e3e0d8" opacity="0.85" />
-              <rect x="950" y="118" width="9" height="32" rx="4" fill="#a35f3c" />
-              <rect x="963" y="124" width="9" height="26" rx="4" fill="#afa477" />
-              <rect x="976" y="112" width="9" height="38" rx="4" fill="#2c8a4c" />
-              <path d="M1075 150 L1083 118 L1105 118 L1113 150 Z" fill="#a35f3c" />
-              <ellipse cx="1080" cy="108" rx="8" ry="16" fill="#2c8a4c" transform="rotate(-24 1080 108)" />
-              <ellipse cx="1094" cy="100" rx="8" ry="18" fill="#2c8a4c" />
-              <ellipse cx="1108" cy="108" rx="8" ry="16" fill="#2c8a4c" transform="rotate(24 1108 108)" />
-              <rect x="850" y="216" width="14" height="36" fill="#a35f3c" />
-              <rect x="866" y="222" width="14" height="30" fill="#2c8a4c" />
-              <rect x="882" y="212" width="14" height="40" fill="#f8c05e" />
-              <path d="M1000 252 L992 224 L1016 224 L1008 252 Z" fill="#afa477" opacity="0.9" />
-              <rect x="996" y="210" width="16" height="16" fill="#e3e0d8" opacity="0.85" />
+              <line x1="852" y1="430" x2="844" y2="470" stroke="#4a3b30" stroke-width="6" stroke-linecap="round" />
+              <line x1="1118" y1="430" x2="1126" y2="470" stroke="#4a3b30" stroke-width="6" stroke-linecap="round" />
+              <rect x="830" y="320" width="310" height="112" rx="10" fill="#5a4636" />
+              <rect x="830" y="320" width="310" height="8" fill="#6b5744" />
+              <line x1="985" y1="328" x2="985" y2="432" stroke="#4a3b30" stroke-width="3" />
+              <rect x="880" y="368" width="34" height="6" rx="3" fill="#f8c05e" />
+              <rect x="1020" y="368" width="34" height="6" rx="3" fill="#f8c05e" />
+              <!-- flasks, books and a plant on top of the credenza -->
+              <path d="M856 320 L848 292 L872 292 L864 320 Z" fill="#2c8a4c" opacity="0.9" />
+              <rect x="852" y="276" width="16" height="18" fill="#e3e0d8" opacity="0.85" />
+              <circle cx="910" cy="306" r="14" fill="#f8c05e" />
+              <rect x="905" y="278" width="10" height="16" fill="#e3e0d8" opacity="0.85" />
+              <rect x="950" y="288" width="9" height="32" rx="4" fill="#a35f3c" />
+              <rect x="963" y="294" width="9" height="26" rx="4" fill="#afa477" />
+              <rect x="976" y="282" width="9" height="38" rx="4" fill="#2c8a4c" />
+              <path d="M1075 320 L1083 288 L1105 288 L1113 320 Z" fill="#a35f3c" />
+              <ellipse cx="1080" cy="278" rx="8" ry="16" fill="#2c8a4c" transform="rotate(-24 1080 278)" />
+              <ellipse cx="1094" cy="270" rx="8" ry="18" fill="#2c8a4c" />
+              <ellipse cx="1108" cy="278" rx="8" ry="16" fill="#2c8a4c" transform="rotate(24 1108 278)" />
             </g>
-            <!-- bench -->
-            <rect x="0" y="470" width="1200" height="56" fill="url(#lab-bench)" />
-            <rect x="0" y="470" width="1200" height="5" fill="#6b5744" />
-            <!-- laptop with a prompt on screen -->
+            <!-- boomerang benches: curved tops, teal / walnut / orange -->
+            <path d="M0 476 Q215 456 430 476 L430 526 L0 526 Z" fill="url(#lab-bench-teal)" />
+            <path d="M430 476 Q600 458 770 476 L770 526 L430 526 Z" fill="#4a3b30" />
+            <path d="M770 476 Q985 456 1200 476 L1200 526 L770 526 Z" fill="url(#lab-bench-orange)" />
+            <path d="M0 476 Q215 456 430 476" fill="none" stroke="#8fd0c0" stroke-width="3" opacity="0.5" />
+            <path d="M770 476 Q985 456 1200 476" fill="none" stroke="#f8c05e" stroke-width="3" opacity="0.6" />
+            <!-- retro terminal on the middle bench -->
             <g transform="translate(430,428)">
-              <rect width="92" height="42" rx="5" fill="#171310" stroke="#4a3b30" stroke-width="2" />
-              <rect x="7" y="7" width="56" height="5" rx="2.5" fill="#e3e0d8" opacity="0.85" />
-              <rect x="7" y="17" width="78" height="5" rx="2.5" fill="#2c8a4c" />
-              <rect x="7" y="27" width="40" height="5" rx="2.5" fill="#e3e0d8" opacity="0.5" />
+              <rect width="92" height="42" rx="5" fill="#e3e0d8" stroke="#4a3b30" stroke-width="2" />
+              <rect x="7" y="7" width="78" height="28" rx="3" fill="#171310" />
+              <rect x="12" y="12" width="40" height="4" rx="2" fill="#e3e0d8" opacity="0.85" />
+              <rect x="12" y="20" width="56" height="4" rx="2" fill="#2c8a4c" />
+              <rect x="12" y="28" width="28" height="4" rx="2" fill="#e3e0d8" opacity="0.5" />
               <rect x="-10" y="42" width="112" height="7" rx="3" fill="#4a3b30" />
             </g>
             <!-- papers -->
             <rect x="560" y="440" width="56" height="30" rx="2" fill="#e3e0d8" opacity="0.9" transform="rotate(-4 560 440)" />
             <rect x="622" y="446" width="48" height="26" rx="2" fill="#f3ddab" opacity="0.9" transform="rotate(3 622 446)" />
-            <!-- bubbling flask on the bench -->
-            <g transform="translate(1110,470)">
-              <path d="M-14 0 L-20 -34 L-8 -34 L-8 -44 L8 -44 L8 -34 L20 -34 L14 0 Z" fill="#e3e0d8" opacity="0.9" />
-              <path d="M-12 -4 L-16 -26 L16 -26 L12 -4 Z" fill="#2c8a4c" opacity="0.85" />
-              <circle class="lab-bubble" cx="-5" cy="-10" r="3" fill="#e3e0d8" />
-              <circle class="lab-bubble b2" cx="4" cy="-8" r="2.5" fill="#e3e0d8" />
-              <circle class="lab-bubble b3" cx="0" cy="-14" r="2" fill="#e3e0d8" />
-            </g>
-            <!-- floor -->
-            <rect x="0" y="526" width="1200" height="94" fill="url(#lab-floor)" />
-            <g stroke="#e3e0d8" stroke-opacity="0.12" stroke-width="3">
-              <line x1="150" y1="620" x2="560" y2="526" />
-              <line x1="600" y1="620" x2="600" y2="526" />
-              <line x1="1050" y1="620" x2="640" y2="526" />
-            </g>
-            <!-- AI-agent mascots in lab coats, trotting around (ambient) -->
-            <g class="lab-mascot" transform="translate(430,592)" style="--trot:13s; --trot-range:240px">
-              <g class="lab-mascot__bob">
-                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
-                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <circle cx="0" cy="-28" r="26" fill="#2c8a4c" />
-                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
-                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
-                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
-                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
-              </g>
-            </g>
-            <g class="lab-mascot" transform="translate(560,592)" style="--trot:17s; --trot-range:150px; animation-direction:reverse">
-              <g class="lab-mascot__bob">
-                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
-                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <circle cx="0" cy="-28" r="26" fill="#f8c05e" />
-                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
-                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
-                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
-                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
-                <g transform="translate(26,-22)">
-                  <rect x="-4" y="-12" width="8" height="10" fill="#e3e0d8" />
-                  <path d="M-7 -2 L-10 10 L10 10 L7 -2 Z" fill="#2c8a4c" />
-                </g>
-              </g>
-            </g>
-            <g class="lab-mascot" transform="translate(1010,592)" style="--trot:15s; --trot-range:150px">
-              <g class="lab-mascot__bob">
-                <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
-                <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-                <circle cx="0" cy="-28" r="26" fill="#a35f3c" />
-                <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
-                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
-                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
-                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
-              </g>
-            </g>
-            <!-- bench mascot, running a bubbling experiment -->
-            <g transform="translate(1050,468) scale(.8)">
+            <!-- checker floor -->
+            <rect x="0" y="526" width="1200" height="94" fill="url(#lab-checker)" />
+            <!-- kidney rug, centre floor -->
+            <path d="M480 600 C480 562 560 548 650 552 C730 556 820 548 830 572 C838 592 790 610 700 612 C610 614 480 614 480 600 Z" fill="#a35f3c" opacity="0.85" />
+            <path d="M520 592 C520 570 580 562 650 565 C710 568 780 562 788 576 C794 588 750 600 690 601 C620 602 520 602 520 592 Z" fill="#e26c00" opacity="0.55" />
+            <!-- Pip: round teal blob, one eye, stirring a flask on the left bench -->
+            <g transform="translate(300,468)">
               <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
               <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
               <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
-              <circle cx="0" cy="-28" r="26" fill="#afa477" />
-              <path d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" fill="#fafafa" />
-              <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
-              <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
-              <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+              <circle cx="0" cy="-28" r="26" fill="#2c8a4c" />
+              <use href="#lab-coat" fill="#fafafa" />
+              <circle cx="0" cy="-36" r="11" fill="#fafafa" /><circle cx="0" cy="-36" r="5" fill="#241f1c" />
+              <path d="M-8 -20 Q0 -15 8 -20" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+              <g class="lab-stir" transform="translate(24,-22)">
+                <path d="M0 0 L14 10" stroke="#fafafa" stroke-width="7" stroke-linecap="round" />
+                <line x1="14" y1="10" x2="14" y2="26" stroke="#c9c972" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <g transform="translate(46,2)">
+                <path d="M-10 0 L-14 -22 L-6 -22 L-6 -30 L6 -30 L6 -22 L14 -22 L10 0 Z" fill="#e3e0d8" opacity="0.92" />
+                <path d="M-8 -3 L-11 -16 L11 -16 L8 -3 Z" fill="#e26c00" opacity="0.85" />
+              </g>
             </g>
-            <!-- Cartoon Ginko, welcoming you in and gesturing to scroll down -->
-            <g transform="translate(700,592)">
+            <!-- Dot: gold triangle bot, typing at the monitor -->
+            <g transform="translate(205,470)">
+              <ellipse cx="0" cy="3" rx="16" ry="5" fill="rgba(0,0,0,.35)" />
+              <g class="lab-type">
+                <path d="M0 -52 L24 -6 L-24 -6 Z" fill="#f8c05e" stroke="#241f1c" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="-7" cy="-22" r="4.5" fill="#241f1c" />
+                <circle cx="7" cy="-22" r="4.5" fill="#241f1c" />
+                <path d="M-5 -12 Q0 -8 5 -12" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <line x1="0" y1="-52" x2="0" y2="-64" stroke="#241f1c" stroke-width="3" />
+                <circle cx="0" cy="-67" r="5" fill="#e26c00" />
+                <path d="M-22 -8 L-16 6 L-8 6 L-12 -6 Z" fill="#fafafa" />
+                <path d="M22 -8 L16 6 L8 6 L12 -6 Z" fill="#fafafa" />
+              </g>
+            </g>
+            <!-- Momo: rust capsule, carrying a flask, trotting across the floor -->
+            <g transform="translate(420,592)">
+              <g class="lab-mascot" style="--trot:14s; --trot-range:150px">
+                <g class="lab-mascot__bob">
+                  <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+                  <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                  <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+                  <rect x="-24" y="-56" width="48" height="60" rx="24" fill="#a35f3c" />
+                  <use href="#lab-coat" fill="#fafafa" />
+                  <circle cx="-9" cy="-36" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-36" r="2.5" fill="#241f1c" />
+                  <circle cx="9" cy="-36" r="5.5" fill="#fafafa" /><circle cx="9" cy="-36" r="2.5" fill="#241f1c" />
+                  <path d="M-6 -24 Q0 -20 6 -24" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                  <g transform="translate(28,-24)">
+                    <rect x="-4" y="-12" width="8" height="10" fill="#e3e0d8" />
+                    <path d="M-7 -2 L-10 10 L10 10 L7 -2 Z" fill="#2c8a4c" />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <!-- Luna: lizard diamond, sparkles, rocket model on its pad -->
+            <g transform="translate(170,592)">
+              <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+              <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <g class="lab-mascot__bob">
+                <rect x="-22" y="-50" width="44" height="44" rx="10" fill="#c9c972" stroke="#241f1c" stroke-width="2" transform="rotate(45 0 -28)" />
+                <circle cx="-8" cy="-30" r="4" fill="#241f1c" />
+                <circle cx="8" cy="-30" r="4" fill="#241f1c" />
+                <path d="M-6 -20 Q0 -16 6 -20" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <g fill="#f8c05e">
+                  <use href="#star4" class="lab-twinkle" transform="translate(-34,-52) scale(.55)" />
+                  <use href="#star4" class="lab-twinkle" transform="translate(34,-48) scale(.45)" style="animation-delay:1.2s" />
+                </g>
+              </g>
+              <g transform="translate(52,0)">
+                <rect x="-16" y="-2" width="32" height="5" rx="2" fill="#4a3b30" />
+                <path d="M0 -46 C7 -34 9 -18 9 -8 L-9 -8 C-9 -18 -7 -34 0 -46 Z" fill="#f5efe4" />
+                <circle cy="-24" r="4" fill="#e26c00" />
+                <path d="M-9 -12 L-17 2 L-7 -2 Z M9 -12 L17 2 L7 -2 Z" fill="#e26c00" />
+              </g>
+            </g>
+            <!-- Orbit: orange ring creature, floating by the porthole with a clipboard -->
+            <g transform="translate(480,400)">
+              <g class="lab-float">
+                <circle r="30" fill="#e26c00" />
+                <circle r="14" fill="#241f1c" />
+                <circle r="14" fill="none" stroke="#f8c05e" stroke-width="3" />
+                <ellipse rx="48" ry="12" fill="none" stroke="#f8c05e" stroke-width="4" transform="rotate(-18)" />
+                <circle cx="-11" cy="-16" r="3.5" fill="#241f1c" />
+                <circle cx="11" cy="-16" r="3.5" fill="#241f1c" />
+                <path d="M-6 -8 Q0 -4 6 -8" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <g transform="translate(26,18)">
+                  <rect x="-10" y="-14" width="20" height="26" rx="3" fill="#f5efe4" />
+                  <rect x="-6" y="-8" width="12" height="3" fill="#241f1c" />
+                  <rect x="-6" y="-2" width="12" height="3" fill="#14665a" />
+                  <rect x="-6" y="4" width="8" height="3" fill="#241f1c" />
+                </g>
+              </g>
+            </g>
+            <!-- Bloom: sage round creature, watering a plant -->
+            <g transform="translate(850,592)">
+              <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+              <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <g class="lab-mascot__bob">
+                <circle cx="0" cy="-28" r="26" fill="#afa477" />
+                <use href="#lab-coat" fill="#fafafa" />
+                <circle cx="-9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="-9" cy="-34" r="2.5" fill="#241f1c" />
+                <circle cx="9" cy="-34" r="5.5" fill="#fafafa" /><circle cx="9" cy="-34" r="2.5" fill="#241f1c" />
+                <path d="M-6 -22 Q0 -18 6 -22" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <line x1="0" y1="-52" x2="0" y2="-64" stroke="#241f1c" stroke-width="2.5" />
+                <g transform="translate(0,-70)" fill="#f8c05e">
+                  <circle cx="0" cy="-6" r="5" /><circle cx="6" cy="0" r="5" /><circle cx="0" cy="6" r="5" /><circle cx="-6" cy="0" r="5" />
+                  <circle r="4" fill="#e26c00" />
+                </g>
+                <g transform="translate(28,-18)">
+                  <path d="M-12 -6 L12 -6 L10 8 L-10 8 Z" fill="#2c8a4c" />
+                  <path d="M12 -4 L22 -12" stroke="#2c8a4c" stroke-width="4" stroke-linecap="round" />
+                  <circle class="lab-drop" cx="24" cy="-8" r="3" fill="#e3e0d8" />
+                  <circle class="lab-drop" cx="24" cy="-8" r="3" fill="#e3e0d8" style="animation-delay:.7s" />
+                </g>
+              </g>
+            </g>
+            <!-- Bloom's plant -->
+            <g transform="translate(905,592)">
+              <path d="M-14 0 L-11 22 L11 22 L14 0 Z" fill="#a35f3c" />
+              <ellipse cx="-8" cy="-14" rx="6" ry="18" fill="#2c8a4c" transform="rotate(-20 -8 -14)" />
+              <ellipse cx="0" cy="-20" rx="6" ry="22" fill="#2c8a4c" />
+              <ellipse cx="8" cy="-14" rx="6" ry="18" fill="#2c8a4c" transform="rotate(20 8 -14)" />
+              <circle cx="0" cy="-30" r="6" fill="#f8c05e" />
+            </g>
+            <!-- Zig: lime square bot, magnifier over a plant -->
+            <g transform="translate(970,592)">
+              <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+              <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <g class="lab-mascot__bob">
+                <rect x="-24" y="-54" width="48" height="54" rx="10" fill="#c9c972" stroke="#241f1c" stroke-width="2" />
+                <use href="#lab-coat" fill="#fafafa" />
+                <circle cx="0" cy="-32" r="10" fill="#fafafa" /><circle cx="0" cy="-32" r="4.5" fill="#241f1c" />
+                <path d="M-6 -16 Q0 -12 6 -16" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+                <g class="lab-magnify" transform="translate(30,-30)">
+                  <circle r="13" fill="rgba(227,224,216,0.25)" stroke="#f8c05e" stroke-width="3" />
+                  <line x1="9" y1="9" x2="20" y2="20" stroke="#f8c05e" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+            <!-- Zig's plant -->
+            <g transform="translate(1015,592)">
+              <path d="M-14 0 L-11 22 L11 22 L14 0 Z" fill="#a35f3c" />
+              <ellipse cx="-8" cy="-16" rx="6" ry="20" fill="#2c8a4c" transform="rotate(-20 -8 -16)" />
+              <ellipse cx="0" cy="-22" rx="6" ry="24" fill="#2c8a4c" />
+              <ellipse cx="8" cy="-16" rx="6" ry="20" fill="#2c8a4c" transform="rotate(20 8 -16)" />
+            </g>
+            <!-- Beep: cream robot, dish antenna, tending a bubbling flask on the right bench -->
+            <g transform="translate(1080,468) scale(.85)">
+              <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
+              <ellipse cx="-11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <ellipse cx="11" cy="-1" rx="6" ry="4" fill="#241f1c" />
+              <circle cx="0" cy="-34" r="24" fill="#f5efe4" stroke="#241f1c" stroke-width="2" />
+              <rect x="-20" y="-16" width="40" height="18" rx="6" fill="#f5efe4" stroke="#241f1c" stroke-width="2" />
+              <circle cx="-8" cy="-36" r="4" fill="#241f1c" />
+              <circle cx="8" cy="-36" r="4" fill="#241f1c" />
+              <path d="M-6 -26 Q0 -22 6 -26" fill="none" stroke="#241f1c" stroke-width="2" stroke-linecap="round" />
+              <line x1="0" y1="-58" x2="0" y2="-70" stroke="#241f1c" stroke-width="3" />
+              <path d="M-10 -70 Q0 -84 10 -70 Q0 -64 -10 -70 Z" fill="#c9c972" stroke="#241f1c" stroke-width="2" />
+              <g transform="translate(52,2)">
+                <path d="M-14 0 L-20 -34 L-8 -34 L-8 -44 L8 -44 L8 -34 L20 -34 L14 0 Z" fill="#e3e0d8" opacity="0.9" />
+                <path d="M-12 -4 L-16 -26 L16 -26 L12 -4 Z" fill="#2c8a4c" opacity="0.85" />
+                <circle class="lab-bubble" cx="-5" cy="-10" r="3" fill="#e3e0d8" />
+                <circle class="lab-bubble b2" cx="4" cy="-8" r="2.5" fill="#e3e0d8" />
+                <circle class="lab-bubble b3" cx="0" cy="-14" r="2" fill="#e3e0d8" />
+              </g>
+            </g>
+            <!-- Cartoon Ginko, welcoming you in and gesturing to scroll down.
+                 STAND-IN: Ginko is sending her emoji (Memoji) as the likeness
+                 reference. Rebuild this group from that emoji when it arrives;
+                 do not guess a new face. The group has id="lab-guide" so the
+                 swap is one group. The guide is clickable in the page (an
+                 HTML button sits over her, assets/js/guide.js) — the SVG
+                 itself stays decorative/aria-hidden. -->
+            <g id="lab-guide" transform="translate(700,592)">
               <ellipse cx="0" cy="4" rx="46" ry="8" fill="rgba(0,0,0,.35)" />
               <rect x="-17" y="-72" width="12" height="72" fill="#2a2320" />
               <rect x="5" y="-72" width="12" height="72" fill="#2a2320" />
@@ -368,6 +662,18 @@
               <path d="M-7 -168 Q0 -162 7 -168" fill="none" stroke="#241f1c" stroke-width="2.5" stroke-linecap="round" />
             </g>
             <g transform="translate(744,518)"><path class="lab-guide__chevron" d="M-11 -7 L0 5 L11 -7" fill="none" stroke="#f8c05e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+            <!-- foreground depth: monstera leaves bottom-left, chair back bottom-right -->
+            <g fill="#171310" opacity="0.88">
+              <ellipse cx="18" cy="560" rx="16" ry="62" transform="rotate(-28 18 560)" />
+              <ellipse cx="52" cy="540" rx="15" ry="72" transform="rotate(-8 52 540)" />
+              <ellipse cx="88" cy="562" rx="14" ry="58" transform="rotate(14 88 562)" />
+              <ellipse cx="112" cy="590" rx="12" ry="40" transform="rotate(28 112 590)" />
+            </g>
+            <g fill="#171310" opacity="0.9">
+              <path d="M1108 620 L1108 560 Q1108 512 1152 512 Q1196 512 1196 560 L1196 620 Z" />
+              <rect x="1140" y="560" width="10" height="60" fill="#2a2320" />
+            </g>
+            <rect width="1200" height="620" fill="url(#lab-vignette)" />
           </svg>
         </div>
         <div class="hero-lab__copy">
@@ -376,6 +682,22 @@
           <p class="h1-subline">Directing AI with critical judgment into working prototypes you can test.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#featured-work">See the experiments ↓</a>
+          </div>
+        </div>
+        <!-- Cartoon Ginko guide, clickable: the button sits over her spot
+             in the scene (she stands at about 58% across, near the floor).
+             Clicking opens her tour. The dialogue is a real dialog, not a
+             trap: focus moves in on open, Escape closes, Tab can leave.
+             The character is a STAND-IN until Ginko sends her emoji. -->
+        <button class="hero-lab__guide-btn" id="lab-guide-btn" type="button" aria-expanded="false" aria-controls="lab-guide-dialog" aria-label="Say hello to Ginko">
+          <span class="hero-lab__guide-hint" aria-hidden="true">Say hi</span>
+        </button>
+        <div class="hero-lab__dialog" id="lab-guide-dialog" role="dialog" aria-labelledby="lab-guide-dialog-title" tabindex="-1" hidden>
+          <p class="hero-lab__dialog-title" id="lab-guide-dialog-title">Ginko, in the lab</p>
+          <p class="hero-lab__dialog-line" id="lab-guide-line" aria-live="polite"></p>
+          <div class="hero-lab__dialog-actions">
+            <button class="hero-lab__dialog-next" id="lab-guide-next" type="button">Next</button>
+            <button class="hero-lab__dialog-close" id="lab-guide-close" type="button">Close</button>
           </div>
         </div>
       </section>
@@ -463,6 +785,7 @@
   })();
   </script>
   <script src="assets/js/theme.js?v=20261202e"></script>
-  <script src="assets/js/entrance.js?v=20261202b"></script>
+  <script src="assets/js/entrance.js?v=20261202c"></script>
+  <script src="assets/js/guide.js?v=20261202a"></script>
 </body>
 </html>

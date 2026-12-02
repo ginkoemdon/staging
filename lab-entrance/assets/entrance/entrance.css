@@ -1,9 +1,13 @@
 /* Gamified lab entrance — DRAFT, Dec 2 2026, preview only (experiment/lab-entrance).
-   An entrance overlay on the landing page: the visitor taps their lab ID
-   badge on a wall-mounted card reader beside the double doors, the reader
-   light turns green, doors slide open onto the persistent lab hero, then
-   the overlay fades and the normal landing page is underneath, untouched.
-   - One click/tap to enter; a visible "Skip entrance" goes straight in.
+   Redesign: the overlay is the front of a retro space-age lab building —
+   Googie sign, starburst walls, striped awning, porthole double doors,
+   doormat. Two ways in: drag the lab ID badge onto the wall-mounted card
+   reader, or tap "Scan badge to enter" (the button stays the accessible
+   path). The reader light turns green, doors slide open onto the persistent
+   lab hero, then the overlay fades and the normal landing page is
+   underneath, untouched.
+   - One click/tap to enter; drag is an enhancement (pointer events, mouse
+     and touch); a visible "Skip entrance" goes straight in.
    - Sounds are Web Audio synth (assets/js/entrance.js), only after a click.
    - prefers-reduced-motion: the door/zoom animation is skipped in JS
      (the site-wide reduced-motion rule below also kills these transitions).
@@ -11,7 +15,11 @@
      lab interior (#241f1c) with cream text, so every line passes WCAG AA
      in every theme. Checked by calculation, Dec 2 2026:
      cream #f5efe4 14.25:1, egg #e3e0d8 12.36:1, sun gold #f8c05e 9.86:1,
-     light green #a9e5b0 11.28:1, dark #241f1c on gold 9.86:1. */
+     light green #a9e5b0 11.28:1, dark #241f1c on gold 9.86:1.
+   - No yellow frame around the page: the old gold door seams and the
+     gold doorway outline are gone; the global focus-visible gold outline
+     is also suppressed on <main> (css/style.css) so entering the lab
+     never draws a gold frame around the page. */
 
 html.lab-entrance-open body { overflow: hidden; }
 
@@ -39,7 +47,9 @@ html.lab-entrance-open body { overflow: hidden; }
 }
 .lab-entrance.is-opening .lab-entrance__interior { transform: scale(1.07); }
 
-/* The two doors: earth panels with a gold seam down the middle. */
+/* The two doors: walnut panels with a porthole window and a starburst
+   each (inline SVG inside the door divs). No gold seam: the old seam
+   borders are gone with the yellow frame. */
 .lab-entrance__door {
   position: absolute;
   top: 0;
@@ -51,10 +61,31 @@ html.lab-entrance-open body { overflow: hidden; }
     linear-gradient(180deg, #3b342f, #2a2320);
   transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.lab-entrance__door--left { left: 0; border-right: 3px solid #f8c05e; }
-.lab-entrance__door--right { right: 0; border-left: 3px solid #f8c05e; }
+.lab-entrance__door--left { left: 0; }
+.lab-entrance__door--right { right: 0; }
+.lab-entrance__door svg {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 220px;
+}
 .lab-entrance.is-opening .lab-entrance__door--left { transform: translateX(-103%); }
 .lab-entrance.is-opening .lab-entrance__door--right { transform: translateX(103%); }
+
+/* Building front: Googie sign, starburst walls, awning, doormat.
+   A frame around the doors, transparent in the middle; it fades out
+   with the stage once the doors open. Never intercepts pointer input. */
+.lab-entrance__facade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
 
 /* The greeting stage: badge, reader, one clear action, one way out. */
 .lab-entrance__stage {
@@ -66,7 +97,11 @@ html.lab-entrance-open body { overflow: hidden; }
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .lab-entrance.is-granted .lab-entrance__stage,
-.lab-entrance.is-opening .lab-entrance__stage { opacity: 0; transform: translateY(-14px); }
+.lab-entrance.is-opening .lab-entrance__stage,
+.lab-entrance.is-granted .lab-entrance__facade,
+.lab-entrance.is-opening .lab-entrance__facade { opacity: 0; transform: translateY(-14px); }
+.lab-entrance.is-granted .lab-entrance__facade,
+.lab-entrance.is-opening .lab-entrance__facade { transform: none; }
 
 .lab-entrance__eyebrow {
   font-family: "Krona One", sans-serif;
@@ -94,7 +129,21 @@ html.lab-entrance-open body { overflow: hidden; }
   margin: 0.25rem 0 0.75rem;
 }
 
-.lab-entrance__badge { position: relative; display: inline-block; transition: transform 0.5s ease; }
+/* The badge is draggable onto the reader (pointer events, mouse and
+   touch) as well as tappable via the Scan button. Drag is an enhancement
+   only: the badge is not focusable and the button stays the path. */
+.lab-entrance__badge {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.5s ease;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lab-entrance__badge img { pointer-events: none; }
+.lab-entrance.is-dragging .lab-entrance__badge { cursor: grabbing; }
+.lab-entrance.is-dragging .lab-entrance__badge img { animation: none; }
 .lab-entrance__badge img {
   display: block;
   height: min(52vh, 520px);
@@ -128,7 +177,8 @@ html.lab-entrance-open body { overflow: hidden; }
   to { top: 88%; }
 }
 
-/* Wall-mounted card reader beside the doors. */
+/* Wall-mounted card reader beside the doors, retro mod: teal body,
+   gold trim, dark screen. Egg text on teal is about 5:1, AA. */
 .lab-entrance__reader {
   flex: 0 0 auto;
   width: 11rem;
@@ -137,10 +187,16 @@ html.lab-entrance-open body { overflow: hidden; }
   align-items: center;
   gap: 0.6rem;
   padding: 1rem 0.9rem 0.9rem;
-  background: #171310;
-  border: 2px solid #4a3b30;
+  background: #14665a;
+  border: 2px solid #f8c05e;
   border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(227, 224, 216, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(227, 224, 216, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* While a dragged badge hovers over the reader: glow, invite the drop. */
+.lab-entrance__reader.is-targeted {
+  border-color: #f8c05e;
+  box-shadow: 0 0 0 3px rgba(248, 192, 94, 0.45), 0 10px 24px rgba(0, 0, 0, 0.5);
 }
 .lab-entrance__reader-led {
   width: 14px;
@@ -260,5 +316,5 @@ html.lab-entrance-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .lab-entrance__badge img { animation: none; }
   .lab-entrance__badge { transition: none; }
-  .lab-entrance__door, .lab-entrance__interior, .lab-entrance__stage { transition: none; }
+  .lab-entrance__door, .lab-entrance__interior, .lab-entrance__stage, .lab-entrance__facade { transition: none; }
 }

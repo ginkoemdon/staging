@@ -67,7 +67,7 @@
       "name": "lab-entrance",
       "branch": "experiment/lab-entrance",
       "description": "Gamified lab entrance \u2014 scan the badge to enter",
-      "upstream_sha": "0da9220e695f00dbb3b0d4b274feb5393d5d0e04",
+      "upstream_sha": "c2611538a1a886da4e11b1949cbae3275af169fd",
       "staged": "2026-12-02"
     }
   ],
