@@ -782,6 +782,21 @@ footer a { color: var(--text); }
 
 @media (max-width: 991px) {
   .nav { min-height: 4rem; }
+  /* Nav blur off on tablet/mobile, Dec 2 2026 (Ginko) — exactly
+     like Webflow: below 991px its .navbar-component.nav-home and
+     .navbar11_container both get backdrop-filter: none, so the nav
+     is fully transparent with no blur. The lab had blur(20px) on
+     .nav and .nav-inner at every width, so on phones it
+     double-blurred while Webflow has no blur at all — that is why
+     the blur felt too strong. Desktop keeps blur(20px) on both,
+     exactly like Webflow. Nothing changes on scroll on either
+     site: Webflow's navbar SCROLLING_IN_VIEW action list (a-259,
+     "New Scroll Animation") is empty, its background stays
+     transparent #0000, and there is no opacity, shadow, height or
+     padding change at any scroll threshold — so the lab keeps no
+     scroll behaviour either. Positioning is left alone (lab sticky,
+     Webflow fixed); only the blur matches. */
+  .nav, .nav-inner { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav .logo img.logo-img { display: none; }
   .nav .logo img.logo-g { display: block; margin-right: auto; }
   .menu-button { display: block; order: 3; }
@@ -1009,7 +1024,24 @@ html[data-theme="graphite"] {
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0; padding: 0;
 }
-.theme-toggle:hover { background: var(--cream); }
+.theme-toggle:hover { background: color-mix(in srgb, var(--nav-text) 12%, transparent); }
+/* Theme toggle hover, Dec 2 2026 (Ginko): the old rule used a solid
+   var(--cream) fill — #fafafa in light mode, so hovering showed a
+   near-white box, while in the dark themes the fill was #3a2f29 /
+   #23272e, dark-on-dark and effectively invisible: inconsistent
+   across themes. Now the hover is the same treatment everywhere:
+   a soft 12% translucent tint of the theme's own nav-text colour
+   over the transparent nav, like the other header buttons, which
+   change no background at all (nav links only fade in an
+   underline). The icon stays clearly visible on hover: earth on
+   the tinted egg 7.56:1 light, egg on tinted brown 8.66:1, egg on
+   tinted graphite 9.86:1 (all vs the 3:1 icon minimum; the old
+   cream fills were 11.71/10.06/12.02:1). If color-mix is
+   unsupported the rule drops and the hover is simply transparent
+   with the icon unchanged. 44px target and 3px focus outline
+   unchanged. The pressed state is perceivable without colour
+   alone: the tint deepens to 20% and the button scales to 0.96. */
+.theme-toggle:active { background: color-mix(in srgb, var(--nav-text) 20%, transparent); transform: scale(0.96); }
 .theme-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .theme-toggle svg { width: 22px; height: 22px; display: block; }
 .theme-toggle .theme-icon { display: none; }
