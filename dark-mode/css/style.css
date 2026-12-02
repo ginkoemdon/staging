@@ -77,6 +77,15 @@ body {
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 1rem; }
+/* Skip-link hover, Dec 2 2026 (Ginko): the global a:hover rule
+   turned this link tangerine on hover — 1.95:1 on light, and 1.0:1
+   (invisible, sun on sun) in both dark themes. Hover now keeps
+   the button's own high-contrast text colour and adds an
+   underline, so the change is visible without colour alone:
+   light egg #e3e0d8 on earth #3b342f (9.27:1); dark brown #372c1f
+   on sun #f8c05e in both dark themes (8.23:1). The link still
+   only appears on keyboard focus (top: -100px until :focus). */
+.skip-link:hover { color: var(--btn-primary-text); text-decoration: underline; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 main a { text-underline-offset: 3px; }
 main a:hover { text-decoration: underline; }
@@ -501,7 +510,18 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .button.is-link.is-icon:hover { text-decoration: underline; }
 .card-content .padding-top.padding-small.top-line { padding-top: 2.5rem; border-top: 1px solid var(--border); }
 .list-of-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
-.list-of-tags .tag-item { background: var(--tag-bg); border: 1px solid var(--tag-border); border-radius: 999px; padding: .3rem .85rem; font-size: .875rem; font-weight: 600; color: var(--tag-text); }
+/* Landing card descriptor tags — preview variant, Dec 2 2026
+   (Ginko, try it and see): transparent/empty fill with a yellow
+   outline instead of the solid amber fill. Border is 2px amber
+   #f7bf5e so the ring stays clearly visible on white (1.66:1 at
+   1px would be a faint hairline). The text stays dark
+   (#3e3327 on the white card, 12.19:1) in light mode — the yellow
+   is the border only, never the text colour. In the dark themes
+   the text follows the theme text colour (egg) instead: dark text
+   on the transparent fill over a dark card would be 1.05:1,
+   invisible, so the dark override below is required for the tags
+   to read in all three themes. */
+.list-of-tags .tag-item { background: transparent; border: 2px solid #f7bf5e; border-radius: 999px; padding: .3rem .85rem; font-size: .875rem; font-weight: 600; color: var(--tag-text); }
 @media (max-width: 991px) {
   .case-study-block { grid-template-columns: 1fr; gap: 1.25rem; }
   .cs-thumnbail-card { margin-left: 0; }
@@ -894,6 +914,14 @@ html[data-theme="graphite"] .theme-toggle .theme-icon-sun { display: block; }
 /* Hovers that land on a light fill need dark text in dark themes. */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .btn-secondary:hover { background: var(--sun); border-color: var(--sun); color: var(--brown); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .tags li.sun { color: var(--brown); }
+/* Landing card tags in dark themes (Dec 2 2026 preview): the fill
+   is transparent, so the dark tag text would sit straight on the
+   dark card (1.05:1, invisible). The text follows the theme text
+   colour here instead — egg #e9e2d3 on #3a2f29 (10.06:1) in brown,
+   #e8e6e1 on #23272e (12.02:1) in graphite. The amber #f7bf5e
+   outline stays the same in all themes: clearly visible on dark
+   cards (7.77:1 brown, 8.97:1 graphite). */
+:is(html[data-theme="brown"], html[data-theme="graphite"]) .list-of-tags .tag-item { color: var(--text); border-color: #f7bf5e; }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover { background: var(--lizard); color: var(--brown); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy:hover { background: var(--sun); color: var(--brown); }
 /* Footer email button copy icon, Dec 2 2026 (Ginko): its SVG
