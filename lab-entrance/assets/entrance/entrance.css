@@ -1,0 +1,163 @@
+/* Gamified lab entrance — DRAFT, Dec 2 2026, preview only (experiment/lab-entrance).
+   An entrance overlay on the landing page: the visitor scans Ginko's lab ID
+   badge, doors slide open onto a code-drawn lab interior, then the overlay
+   fades and the normal landing page is underneath, untouched.
+   - One click/tap to enter; a visible "Skip entrance" goes straight in.
+   - Sounds are Web Audio synth (assets/js/entrance.js), only after a click.
+   - prefers-reduced-motion: the door/zoom animation is skipped in JS
+     (the site-wide reduced-motion rule below also kills these transitions).
+   - Colours come from the theme vars, so the overlay follows Light /
+     Dark brown / Dark graphite like the rest of the page. */
+
+html.lab-entrance-open body { overflow: hidden; }
+
+.lab-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.lab-entrance[hidden] { display: none; }
+
+/* Lab interior, revealed when the doors open. Code-drawn SVG, palette only. */
+.lab-entrance__interior {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s ease;
+}
+.lab-entrance.is-opening .lab-entrance__interior { transform: scale(1.07); }
+
+/* The two doors: earth panels with a gold seam down the middle. */
+.lab-entrance__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(227, 224, 216, 0.05) 0 2px, transparent 2px 56px),
+    linear-gradient(180deg, #3b342f, #2a2320);
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.lab-entrance__door--left { left: 0; border-right: 3px solid var(--sun, #f8c05e); }
+.lab-entrance__door--right { right: 0; border-left: 3px solid var(--sun, #f8c05e); }
+.lab-entrance.is-opening .lab-entrance__door--left { transform: translateX(-103%); }
+.lab-entrance.is-opening .lab-entrance__door--right { transform: translateX(103%); }
+
+/* The greeting stage: badge, one clear action, one way out. */
+.lab-entrance__stage {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 34rem;
+  padding: 1rem 1.25rem 2rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.lab-entrance.is-granted .lab-entrance__stage,
+.lab-entrance.is-opening .lab-entrance__stage { opacity: 0; transform: translateY(-14px); }
+
+.lab-entrance__eyebrow {
+  font-family: "Krona One", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust-text, #a35f3c);
+  margin: 0 0 0.5rem;
+}
+.lab-entrance__title {
+  font-family: "Krona One", sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+.lab-entrance__lede { margin: 0 0 1rem; color: var(--text); }
+
+.lab-entrance__badge { position: relative; display: inline-block; margin: 0.25rem 0 0.75rem; }
+.lab-entrance__badge img {
+  display: block;
+  height: min(42vh, 340px);
+  width: auto;
+  filter: drop-shadow(0 14px 24px var(--shadow-strong, rgba(59, 52, 47, 0.18)));
+  animation: lab-badge-bob 4s ease-in-out infinite;
+}
+@keyframes lab-badge-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+.lab-entrance__scanline {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 12%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--forest, #184b44);
+  box-shadow: 0 0 12px 3px rgba(24, 75, 68, 0.55);
+  opacity: 0;
+}
+.lab-entrance.is-scanning .lab-entrance__scanline {
+  opacity: 1;
+  animation: lab-scan 0.55s linear forwards;
+}
+@keyframes lab-scan {
+  from { top: 12%; }
+  to { top: 88%; }
+}
+
+.lab-entrance__status {
+  min-height: 1.6em;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+.lab-entrance__status.is-ok { color: var(--forest, #184b44); }
+
+.lab-entrance__scan { margin-bottom: 0.75rem; }
+.lab-entrance__skip {
+  display: block;
+  margin: 0 auto;
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Sound toggle, top right of the overlay. */
+.lab-entrance__sound {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong, rgba(59, 52, 47, 0.25));
+  background: var(--surface-2, #ffffff);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.lab-entrance__sound .lab-sound-off { display: none; }
+.lab-entrance__sound[aria-pressed="false"] .lab-sound-on { display: none; }
+.lab-entrance__sound[aria-pressed="false"] .lab-sound-off { display: block; }
+
+/* Whole-overlay exit fade. */
+.lab-entrance.is-done { opacity: 0; transition: opacity 0.45s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-entrance__badge img { animation: none; }
+  .lab-entrance__door, .lab-entrance__interior, .lab-entrance__stage { transition: none; }
+}

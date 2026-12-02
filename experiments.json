@@ -62,6 +62,13 @@
       "description": "Nav blur + three themes: Light, Dark brown, Dark graphite",
       "upstream_sha": "85416e14390574736b33c2debca3956702335a1a",
       "staged": "2026-11-28"
+    },
+    {
+      "name": "lab-entrance",
+      "branch": "experiment/lab-entrance",
+      "description": "Gamified lab entrance \u2014 scan the badge to enter",
+      "upstream_sha": "c39811ffdb65a53277a4d42282695891c2b129e6",
+      "staged": "2026-12-02"
     }
   ],
   "upstream": "ginkoemdon/ginkoemdon.github.io",
