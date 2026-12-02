@@ -160,8 +160,12 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
      lines width 24px, height 2px, background #000, middle margin 6px 0.
    .flower-button ("reach out" on Webflow): 1px solid brown border,
    transparent background, padding 1rem 1.25rem, 12px, weight 500,
-   letter-spacing 1.5px, hover background lizard #c9c972,
-   with a 20px x 1px earth line to the left of the text. */
+   letter-spacing 1.5px, hover: green fill sweeps in left to right
+   (lizard #c9c972 on light, per Webflow's .flower-button:hover;
+   forest #184b44 in the lab's dark themes so the unchanged text
+   stays readable), text colour never changes on hover, with a
+   20px x 1px earth line to the left of the text that sweeps to the
+   right on hover. */
 /* Nav translucency, Dec 2 2026 (Ginko): match Webflow exactly —
    background transparent + blur(20px), z-index 10. The bar was
    0.70 egg + blur(20px) since Nov 28 2026; Ginko asked for the
@@ -374,8 +378,30 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
   text-decoration: none;
   transition: background-color 0.3s, border-color 0.3s;
   display: inline-flex;
+  position: relative;
 }
-.flower-button:hover { background: var(--lizard); }
+/* Fill sweep, Dec 2 2026 (Ginko, revised): on hover a green fill
+   sweeps in left to right behind the text, like Webflow's flower
+   button. The fill is a ::before scaled on X from the left edge
+   (0.3s, matching the line sweep); on hover end it sweeps back.
+   The text colour NEVER changes on hover — only the fill animates.
+   Fill colour: lizard #c9c972 on light, exactly Webflow's
+   .flower-button:hover fill (earth text reads 7.03:1 on it; on
+   forest it would be 1.24:1). Forest #184b44 in the dark themes,
+   because the unchanged egg text would be unreadable on lizard
+   there (1.35:1) while it reads on forest (7.65:1). */
+.flower-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lizard);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+  z-index: 0;
+}
+.flower-button:hover::before { transform: scaleX(1); }
+.flower-button > * { position: relative; z-index: 1; }
 .flower-button .button-inner-text {
   text-transform: capitalize;
   font-size: 0.875rem;
@@ -620,7 +646,15 @@ footer a { color: var(--text); }
   padding-bottom: 6rem;
 }
 .footer-logo img { width: 144px; max-height: 3.5rem; display: block; }
-.footer-email { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+/* Footer "Hit my line" block pinned RIGHT (Dec 2 2026, Ginko — match
+   Webflow: logo hits the left margin, the Hit-my-line block hits the
+   right, mirroring it). .footer-email is a grid item of .footer-top,
+   so justify-self: end shrinks it to its content width and pushes it
+   to the right edge of its cell. Children stay left-aligned
+   (align-items: flex-start), so "Hit my line" sits at the block's
+   left side with the email + LinkedIn row following below it.
+   Spacing unchanged: column gap 1rem, block gap 2rem, 4vw grid gap. */
+.footer-email { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; justify-self: end; }
 .footer-email-label { font-size: 0.75rem; font-weight: 600; line-height: 1.5; color: var(--text); }
 .footer-block { display: flex; gap: 2rem; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
 .email-copy {
@@ -655,6 +689,9 @@ footer a { color: var(--text); }
 @media (max-width: 767px) {
   footer { padding-top: 3.5rem; }
   .footer-top { grid-template-columns: 1fr; row-gap: 3rem; padding-bottom: 3.5rem; }
+  /* Stacked footer: the Hit-my-line block goes back to the left,
+     like Webflow mobile (place-items start, email wrapper flex-start). */
+  .footer-email { justify-self: start; }
   .footer-copyright { justify-content: center; flex-direction: column; gap: 1rem; }
 }
 
@@ -930,14 +967,13 @@ html[data-theme="graphite"] .theme-toggle .theme-icon-sun { display: block; }
    outline stays the same in all themes: clearly visible on dark
    cards (7.77:1 brown, 8.97:1 graphite). */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .list-of-tags .tag-item { color: var(--text); border-color: #f7bf5e; }
-:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover { background: var(--lizard); color: var(--brown); }
-/* The sweep lines on hover in dark themes: they use var(--nav-text)
-   (egg), which washes out at 1.35:1 on the lizard hover fill. On
-   hover they follow the brown hover text instead (7.83:1), so the
-   sweep stays visible in both dark themes. At rest the lines stay
-   egg on the dark nav (11.98:1 brown, 13.56:1 graphite). */
-:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover .button-line-left,
-:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button:hover .button-line-right { background: var(--brown); }
+/* Fill sweep in dark themes (Dec 2 2026, revised): forest #184b44,
+   so the unchanged egg text still reads on hover (7.65:1); on
+   lizard it would be 1.35:1. The text colour does not change on
+   hover in any theme — the old dark rule that turned it brown is
+   deleted — and the sweep lines stay egg, which reads on the
+   forest fill (7.65:1). */
+:is(html[data-theme="brown"], html[data-theme="graphite"]) .flower-button::before { background: var(--forest); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .email-copy:hover { background: var(--sun); color: var(--brown); }
 /* Footer email button copy icon, Dec 2 2026 (Ginko): its SVG
    strokes are hardcoded near-black #0F0602, which disappears
