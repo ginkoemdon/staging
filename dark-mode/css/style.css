@@ -47,7 +47,6 @@
   --card-year: #504945;
   --card-heading: #3e3327;
   --card-body: #52483d;
-  --h1-stroke: #372c1f;
   --h1-subline: #372c1f;
   --border: rgba(59, 52, 47, 0.14);
   --border-strong: rgba(59, 52, 47, 0.25);
@@ -370,26 +369,30 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 }
 .flower-button:hover .button-line-right { width: 20px; }
 
-/* Hero — stylized H1 rule, Nov 24-25 2026 (Ginko, "stylize"): Krona One,
-   48px desktop. Treatment INVERTED Nov 25 2026 to match the Webflow
-   "Multifaceted & Multidiscilpinary" title (an H2 on a light textured
-   background, measured from screenshots, exact Webflow CSS unverified):
-   gold fill #f8c05e + dark brown stroke #372c1f. The Multifaceted
-   title measured about 2px, but Nov 25 2026 Ginko said that looks
-   too thick, so the stroke is back to the original 1.2px from her
-   first rule. The earlier dark-fill + amber-stroke version did
-   not work on the egg background. Paint order: fill stroke,
-   so the stroke sits centred on the letter edge, half inside the fill
-   and half outside. Applies to all styled H1s on landing pages. */
+/* Hero H1 — theme-dependent Webflow treatments, Dec 2 2026 (Ginko).
+   LIGHT (this base rule): the Webflow "Featured Works" section-heading
+   treatment — Krona One, solid dark brown #372c1f, no stroke. Solid
+   brown on egg is 10.32:1 (AAA). The old gold-fill + dark-stroke
+   "Multifaceted" treatment (Nov 25 2026) is retired from the hero:
+   it was built for a light textured background and Ginko asked for
+   the Featured Works heading treatment on light instead.
+   DARK (brown + graphite): the Webflow "UX Researcher & Designer"
+   hero H1 treatment — hollow gold outline, transparent fill, gold
+   stroke; see the shared dark-theme overrides at the end of this
+   file. That H1 was measured in a real browser Nov 24 2026 as a
+   hollow outline, rendered stroke about 3px on straight stems,
+   stroke core #F7BF5E (exact Webflow CSS unverified; rendered 3px
+   includes antialiasing, so the CSS value here is 2px). The visible
+   glyph is the stroke, so contrast is measured on the stroke
+   colour: gold #f8c05e on dark brown #2a2320 is 9.33:1, on
+   graphite #1a1d21 is 10.22:1. Applies to all styled H1s on
+   landing pages. */
 .hero { padding: 6.5rem 0 3rem; }
 .hero h1 {
   font-family: "Krona One", sans-serif;
   font-size: clamp(2rem, 5vw, 3rem); /* 48px max desktop, smaller on mobile */
   line-height: 1.15;
-  color: var(--sun); /* gold fill #f8c05e */
-  -webkit-text-stroke: 1.2px var(--h1-stroke); /* in dark themes the stroke switches to egg — see the theme blocks below */
-  text-stroke: 1.2px var(--h1-stroke);
-  paint-order: fill stroke;
+  color: var(--brown); /* solid dark brown #372c1f — Featured Works treatment */
   max-width: 1100px;
 }
 .hero h1 .seen { color: var(--forest); }
@@ -764,7 +767,6 @@ html[data-theme="brown"] {
   --card-year: #c8bba7;
   --card-heading: #f2ead9;
   --card-body: #d8cfbf;
-  --h1-stroke: #e3e0d8;
   --h1-subline: #e3e0d8;
   --border: rgba(233, 226, 211, 0.16);
   --border-strong: rgba(233, 226, 211, 0.30);
@@ -803,7 +805,6 @@ html[data-theme="graphite"] {
   --card-year: #b9bec6;
   --card-heading: #f0ede6;
   --card-body: #d3d6da;
-  --h1-stroke: #e3e0d8;
   --h1-subline: #e3e0d8;
   --border: rgba(232, 230, 225, 0.16);
   --border-strong: rgba(232, 230, 225, 0.30);
@@ -847,6 +848,20 @@ html[data-theme="graphite"] .theme-toggle .theme-icon-sun { display: block; }
    without touching the light theme. */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .hero h1 .seen { color: var(--lizard); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .hero h1 .heard { color: var(--sun); }
+/* Hero H1 in dark themes: the Webflow "UX Researcher & Designer"
+   hollow gold outline — transparent fill, 2px gold stroke (renders
+   about 3px with antialiasing, matching the Nov 24 2026 measurement
+   of the Webflow hero H1). The @supports fallback keeps the heading
+   readable as solid gold if text-stroke is ever unsupported. */
+:is(html[data-theme="brown"], html[data-theme="graphite"]) .hero h1 {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--sun);
+  text-stroke: 2px var(--sun);
+  paint-order: stroke fill;
+}
+@supports not ((-webkit-text-stroke: 2px #000) or (text-stroke: 2px #000)) {
+  :is(html[data-theme="brown"], html[data-theme="graphite"]) .hero h1 { color: var(--sun); }
+}
 /* Hovers that land on a light fill need dark text in dark themes. */
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .btn-secondary:hover { background: var(--sun); border-color: var(--sun); color: var(--brown); }
 :is(html[data-theme="brown"], html[data-theme="graphite"]) .tags li.sun { color: var(--brown); }
