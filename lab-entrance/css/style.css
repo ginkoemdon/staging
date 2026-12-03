@@ -943,16 +943,19 @@ footer a { color: var(--text); }
   z-index: 2;
   text-align: center;
   padding: 8rem 1.5rem 16rem;
-  /* Dec 3 2026: the veil is kept tight around the text (64% x 48%,
-     centred low) so the chandelier, porthole and side walls stay
-     visible instead of sitting behind a near-opaque wash. */
-  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(227, 224, 216, 0.94), rgba(227, 224, 216, 0.70) 55%, rgba(227, 224, 216, 0) 82%);
+  /* Dec 3 2026: the veil is kept tight around the text (60% x 38%,
+     centred high) so the chandelier, porthole and side walls stay
+     visible instead of sitting behind a near-opaque wash — and so the
+     chandelier beam reads below the text instead of being washed out
+     by the veil. The headline, subline and button all still sit on
+     the backdrop. */
+  background: radial-gradient(ellipse 60% 38% at 50% 28%, rgba(227, 224, 216, 0.94), rgba(227, 224, 216, 0.70) 55%, rgba(227, 224, 216, 0) 82%);
 }
 html[data-theme="brown"] .hero-lab__copy {
-  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(42, 35, 32, 0.94), rgba(42, 35, 32, 0.70) 55%, rgba(42, 35, 32, 0) 82%);
+  background: radial-gradient(ellipse 60% 38% at 50% 28%, rgba(42, 35, 32, 0.94), rgba(42, 35, 32, 0.70) 55%, rgba(42, 35, 32, 0) 82%);
 }
 html[data-theme="graphite"] .hero-lab__copy {
-  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(26, 29, 33, 0.94), rgba(26, 29, 33, 0.70) 55%, rgba(26, 29, 33, 0) 82%);
+  background: radial-gradient(ellipse 60% 38% at 50% 28%, rgba(26, 29, 33, 0.94), rgba(26, 29, 33, 0.70) 55%, rgba(26, 29, 33, 0) 82%);
 }
 .hero-lab__copy h1 { margin-left: auto; margin-right: auto; }
 .hero-lab__copy .h1-subline { margin-left: auto; margin-right: auto; }
@@ -969,8 +972,18 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
    trotting step. Each mascot sets --trot (duration) and --trot-range. */
 /* Depth parallax, Dec 3 2026: layers carry data-depth and are moved
    by assets/js/lab-parallax.js via the CSS `translate` property, so
-   the creatures' own transform animations are untouched. */
+   the creatures' own transform animations are untouched. The JS
+   writes the shared offsets as --px / --py on the hero and each
+   layer's own --depth; the translate is computed here, with a
+   compositor transition so the shift glides smoothly. The transition
+   (not a frame loop) is what makes the movement visible even when
+   frames are throttled: a pointer move lands the new offset and the
+   compositor animates to it. --breathe is the slow ambient drift. */
 .lab-depth { will-change: translate; }
+.hero-lab__art .lab-depth {
+  translate: calc(var(--px, 0px) * var(--depth, 0.5)) calc((var(--py, 0px) + var(--breathe, 0px)) * var(--depth, 0.5));
+  transition: translate 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
 .lab-mascot {
   transform-box: fill-box;
   transform-origin: center;
@@ -993,13 +1006,24 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 }
 @keyframes lab-bob { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-7px) rotate(1.5deg); } }
 
-/* Cartoon Ginko: waving hello, pointing down to scroll. */
+/* Cartoon Ginko: waving hello, pointing down to scroll. The wave
+   swings wide (-24deg to 34deg) so the hand travels ~50px and the
+   wave reads at normal distance, not just on close inspection. */
 .lab-guide__wave {
   transform-box: fill-box;
   transform-origin: 80% 86%;
-  animation: lab-wave 1.5s ease-in-out infinite alternate;
+  animation: lab-wave 1.8s ease-in-out infinite alternate;
 }
-@keyframes lab-wave { from { transform: rotate(-16deg); } to { transform: rotate(26deg); } }
+@keyframes lab-wave { from { transform: rotate(-24deg); } to { transform: rotate(34deg); } }
+/* Slow breathe: the guide's chest rises and falls, a few pixels,
+   so she reads alive rather than posed. The scale pivots on her
+   feet, so she stays planted on the floor. */
+.lab-guide__breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lab-breathe 4.5s ease-in-out infinite alternate;
+}
+@keyframes lab-breathe { from { transform: scaleY(1) translateY(0); } to { transform: scaleY(1.03) translateY(-1.5px); } }
 .lab-guide__point {
   transform-box: fill-box;
   transform-origin: center;
@@ -1234,7 +1258,7 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lab-mascot, .lab-mascot__bob, .lab-guide__wave, .lab-guide__point,
+  .lab-mascot, .lab-mascot__bob, .lab-guide__wave, .lab-guide__breathe, .lab-guide__point,
   .lab-guide__chevron, .lab-bubble, .lab-twinkle,
   .lab-stir, .lab-type, .lab-float, .lab-drop, .lab-magnify,
   .lab-sway, .lab-spin, .lab-wobble,
