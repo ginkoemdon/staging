@@ -922,8 +922,11 @@ footer a { color: var(--text); }
    Full-bleed, Dec 2 2026 (Ginko): no border, frame or rounded corners —
    the scene stretches edge to edge across the whole hero. It breaks out
    of the centred .wrap with the 100vw trick; the overflow-x: clip on
-   html keeps the vw width from adding a horizontal scrollbar. */
-.hero-lab { position: relative; overflow: hidden; border: 0; border-radius: 0; padding: 0; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 6.5rem; margin-bottom: 3rem; }
+   html keeps the vw width from adding a horizontal scrollbar.
+   Full height, Dec 2 2026 (Ginko): min-height 100svh so the lab reads
+   as a room you are standing in, not a cropped strip — headline up
+   top, mascots and the guide down at the floor. */
+.hero-lab { position: relative; overflow: hidden; border: 0; border-radius: 0; padding: 0; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 6.5rem; margin-bottom: 3rem; min-height: 100vh; min-height: 100svh; }
 @media (min-width: 1200px) { .hero-lab { margin-top: 9rem; margin-bottom: 4rem; } }
 .hero-lab__scene { position: absolute; inset: 0; background: #241f1c; }
 .hero-lab__scene svg { display: block; width: 100%; height: 100%; }

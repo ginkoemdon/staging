@@ -69,3 +69,16 @@
     }
   });
 })();
+
+/* Floor variant switcher, Dec 2 2026 (Ginko, preview only): compare the
+   lab floor — ?floor=brown (warm brown + tangerine, default) or
+   ?floor=egg (egg + tangerine). Swaps the floor rect's pattern fill;
+   anything else leaves the default brown floor alone. */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var floor = params.get('floor');
+  if (floor !== 'egg' && floor !== 'brown') return;
+  var rect = document.getElementById('lab-floor');
+  if (!rect) return;
+  rect.setAttribute('fill', floor === 'egg' ? 'url(#lab-checker-egg)' : 'url(#lab-checker)');
+})();
