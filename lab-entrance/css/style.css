@@ -1015,15 +1015,18 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
   animation: lab-wave 1.8s ease-in-out infinite alternate;
 }
 @keyframes lab-wave { from { transform: rotate(-24deg); } to { transform: rotate(34deg); } }
-/* Slow breathe: the guide's chest rises and falls, a few pixels,
-   so she reads alive rather than posed. The scale pivots on her
-   feet, so she stays planted on the floor. */
+/* Slow breathe: the guide's chest rises and falls so she reads
+   alive rather than posed. The scale pivots on her feet, so she
+   stays planted on the floor. Amplitude Dec 3 2026: scaleY 1.03
+   measured only ~7px of height change and did not read at normal
+   viewing distance, so 1.06 with a -3px lift — about 13px at the
+   head, still slow and calm at 4.5s. */
 .lab-guide__breathe {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: lab-breathe 4.5s ease-in-out infinite alternate;
 }
-@keyframes lab-breathe { from { transform: scaleY(1) translateY(0); } to { transform: scaleY(1.03) translateY(-1.5px); } }
+@keyframes lab-breathe { from { transform: scaleY(1) translateY(0); } to { transform: scaleY(1.06) translateY(-3px); } }
 .lab-guide__point {
   transform-box: fill-box;
   transform-origin: center;
