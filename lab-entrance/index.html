@@ -324,6 +324,23 @@
                 <stop offset="0.62" stop-color="#241f1c" stop-opacity="0" />
                 <stop offset="1" stop-color="#171310" stop-opacity="0.5" />
               </radialGradient>
+              <!-- Depth and light, Dec 2 2026 (Ginko): warm glows and shadows
+                   so the room reads less flat — a top light from the
+                   chandelier, a halo behind the porthole, a light beam and
+                   a pool of light on the floor, and a shadow strip grounding
+                   the benches. All code-drawn, no photos. -->
+              <radialGradient id="lab-glow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f8c05e" stop-opacity="0.55" />
+                <stop offset="1" stop-color="#f8c05e" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="lab-beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8c05e" stop-opacity="0.20" />
+                <stop offset="1" stop-color="#f8c05e" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="lab-benchshade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#171310" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#171310" stop-opacity="0" />
+              </linearGradient>
               <!-- Checker floor, Dec 2 2026 (Ginko): two variants to compare,
                    switched by ?floor= in the URL (see assets/js/guide.js):
                    lab-checker is warm brown + tangerine, matching the
@@ -344,6 +361,9 @@
               <path id="lab-coat" d="M-24 -10 L-20 8 Q0 20 20 8 L24 -10 L14 -10 L10 2 L-10 2 L-14 -10 Z" />
             </defs>
             <rect width="1200" height="620" fill="url(#lab-wall)" />
+            <!-- warm light falling from the chandelier, and a halo behind the porthole -->
+            <ellipse cx="600" cy="0" rx="520" ry="230" fill="url(#lab-glow)" opacity="0.35" />
+            <ellipse cx="190" cy="200" rx="190" ry="170" fill="url(#lab-glow)" opacity="0.5" />
             <!-- atomic starbursts on the wall -->
             <g fill="#f8c05e" opacity="0.16">
               <use href="#star4" transform="translate(60,120) scale(1.2)" />
@@ -401,6 +421,8 @@
                 <circle cx="0" cy="44" r="6" />
               </g>
             </g>
+            <!-- light beam from the chandelier, falling to the floor -->
+            <path d="M570 44 L630 44 L740 620 L460 620 Z" fill="url(#lab-beam)" />
             <!-- cone floor lamp, left -->
             <g transform="translate(58,300)">
               <line x1="0" y1="0" x2="0" y2="168" stroke="#4a3b30" stroke-width="6" stroke-linecap="round" />
@@ -464,6 +486,9 @@
             <rect x="622" y="446" width="48" height="26" rx="2" fill="#f3ddab" opacity="0.9" transform="rotate(3 622 446)" />
             <!-- checker floor -->
             <rect id="lab-floor" x="0" y="526" width="1200" height="94" fill="url(#lab-checker)" />
+            <!-- shadow strip grounding the benches, and the chandelier's pool of light -->
+            <rect x="0" y="526" width="1200" height="30" fill="url(#lab-benchshade)" />
+            <ellipse cx="600" cy="578" rx="230" ry="26" fill="url(#lab-glow)" opacity="0.6" />
             <!-- kidney rug, centre floor -->
             <path d="M480 600 C480 562 560 548 650 552 C730 556 820 548 830 572 C838 592 790 610 700 612 C610 614 480 614 480 600 Z" fill="#a35f3c" opacity="0.85" />
             <path d="M520 592 C520 570 580 562 650 565 C710 568 780 562 788 576 C794 588 750 600 690 601 C620 602 520 602 520 592 Z" fill="#e26c00" opacity="0.55" />
@@ -558,6 +583,8 @@
                 </g>
               </g>
             </g>
+            <!-- soft shadow on the bench under floating Orbit -->
+            <ellipse cx="480" cy="472" rx="60" ry="8" fill="rgba(0,0,0,0.22)" />
             <!-- Bloom: sage round creature, watering a plant -->
             <g transform="translate(850,592)">
               <ellipse cx="0" cy="3" rx="18" ry="5" fill="rgba(0,0,0,.35)" />
@@ -636,10 +663,12 @@
             <!-- Cartoon Ginko, welcoming you in and gesturing to scroll down.
                  STAND-IN: Ginko is sending her emoji (Memoji) as the likeness
                  reference. Rebuild this group from that emoji when it arrives;
-                 do not guess a new face. The group has id="lab-guide" so the
-                 swap is one group. The guide is clickable in the page (an
-                 HTML button sits over her, assets/js/guide.js) — the SVG
-                 itself stays decorative/aria-hidden. -->
+                 do not guess a new face. Blonde hair added Dec 2 2026, still
+                 a stand-in — the face and pose are unchanged. The group has
+                 id="lab-guide" so the swap is one group. The guide is
+                 clickable in the page (an HTML button sits over her,
+                 assets/js/guide.js) — the SVG itself stays
+                 decorative/aria-hidden. -->
             <g id="lab-guide" transform="translate(700,592)">
               <ellipse cx="0" cy="4" rx="46" ry="8" fill="rgba(0,0,0,.35)" />
               <rect x="-17" y="-72" width="12" height="72" fill="#2a2320" />
@@ -661,7 +690,11 @@
                 <circle cx="-20" cy="-36" r="7" fill="#d9a06b" />
               </g></g>
               <circle cx="0" cy="-178" r="26" fill="#d9a06b" />
-              <g fill="#3b2a1e">
+              <!-- blonde hair: darker lowlights peeking out behind the golden curls -->
+              <g fill="#b98520">
+                <circle cx="-26" cy="-176" r="10" /><circle cx="26" cy="-176" r="10" /><circle cx="0" cy="-206" r="10" />
+              </g>
+              <g fill="#e0aa3e">
                 <circle cx="-24" cy="-182" r="13" /><circle cx="-16" cy="-196" r="14" />
                 <circle cx="0" cy="-200" r="15" /><circle cx="16" cy="-196" r="14" />
                 <circle cx="24" cy="-182" r="13" /><circle cx="-28" cy="-166" r="11" />
