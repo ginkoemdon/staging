@@ -223,7 +223,7 @@
       if (wasOver) {
         scan();
       } else {
-        statusEl.textContent = 'Badge ready. Drag it to the reader, or press Scan.';
+        statusEl.textContent = 'Badge ready.';
       }
     };
     badgeEl.addEventListener('pointerup', endDrag);
