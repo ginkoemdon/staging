@@ -6,11 +6,16 @@
    The button shows the icon of the NEXT theme, and its label names
    the current and next theme. Only pages that share css/style.css
    load this file. PEERSPECT and Form to Function have their own
-   themes and are left alone. */
+   themes and are left alone. Theme names come from the language
+   dictionary (assets/js/lang.js) when it is loaded, so the label
+   speaks French too; it re-applies when the language changes. */
 (function () {
   var KEY = 'playground-theme';
   var ORDER = ['light', 'brown', 'graphite'];
-  var NAMES = { light: 'Light', brown: 'Dark brown', graphite: 'Dark graphite' };
+  var L = window.PlaygroundLang;
+  function nameOf(theme) {
+    return L ? L.t('theme.' + theme) : { light: 'Light', brown: 'Dark brown', graphite: 'Dark graphite' }[theme];
+  }
   function current() { return document.documentElement.getAttribute('data-theme') || 'light'; }
   function apply(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -18,13 +23,20 @@
     var btn = document.querySelector('.theme-toggle');
     if (btn) {
       var next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
-      btn.setAttribute('aria-label', 'Theme: ' + NAMES[theme] + '. Switch to ' + NAMES[next] + ' theme.');
-      btn.setAttribute('title', 'Theme: ' + NAMES[theme] + ' — switch to ' + NAMES[next]);
+      var label = L
+        ? L.t('theme.label', { current: nameOf(theme), next: nameOf(next) })
+        : 'Theme: ' + nameOf(theme) + '. Switch to ' + nameOf(next) + ' theme.';
+      var title = L
+        ? L.t('theme.title', { current: nameOf(theme), next: nameOf(next) })
+        : 'Theme: ' + nameOf(theme) + ' — switch to ' + nameOf(next);
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', title);
     }
   }
   var btn = document.querySelector('.theme-toggle');
   if (!btn) return;
   apply(current());
+  if (L) L.onChange(function () { apply(current()); });
   btn.addEventListener('click', function () {
     var next = ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length];
     try { localStorage.setItem(KEY, next); } catch (e) {}

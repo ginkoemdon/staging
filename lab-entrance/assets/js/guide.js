@@ -20,20 +20,37 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Line 1 is Ginko's own words, verbatim. Lines 2-5 are a draft tour
-     in her voice (senior, warm, playful) for her to rewrite. */
-  var lines = [
-    'Hey, fancy seeing you here. I see you broke into the lab. Hehe. Well, I\u2019m glad you\u2019re here. Let me show you around. This is where we let\u2026',
-    '\u2026AI off the leash \u2014 but with a human holding the other end. Every prototype down below started as a \u201cwhat if\u201d and got built the same week.',
-    'Those little creatures? They\u2019re my AI agents. Each one runs a different experiment \u2014 one stirs the pot, one reads the prompts, one just carries flasks around looking busy.',
-    'Everything in here is made to be tested by real people, especially the people most products forget. That\u2019s the whole point of this lab.',
-    'Have a wander. The experiments are just below \u2014 and if something breaks, that\u2019s not a bug, that\u2019s data. Hehe.'
-  ];
+     in her voice (senior, warm, playful) for her to rewrite. The
+     lines live in the language dictionary (assets/js/lang.js) so the
+     tour speaks French too; this file just picks the current line. */
+  var L = window.PlaygroundLang;
+  function lines() {
+    if (L) return [L.t('guide.line1'), L.t('guide.line2'), L.t('guide.line3'), L.t('guide.line4'), L.t('guide.line5')];
+    return [
+      'Hey, fancy seeing you here. I see you broke into the lab. Hehe. Well, I\u2019m glad you\u2019re here. Let me show you around. This is where we let\u2026',
+      '\u2026AI off the leash \u2014 but with a human holding the other end. Every prototype down below started as a \u201cwhat if\u201d and got built the same week.',
+      'Those little creatures? They\u2019re my AI agents. Each one runs a different experiment \u2014 one stirs the pot, one reads the prompts, one just carries flasks around looking busy.',
+      'Everything in here is made to be tested by real people, especially the people most products forget. That\u2019s the whole point of this lab.',
+      'Have a wander. The experiments are just below \u2014 and if something breaks, that\u2019s not a bug, that\u2019s data. Hehe.'
+    ];
+  }
   var idx = 0;
+
+  function nextLabel() {
+    return (L ? L.t('guide.next') : 'Next');
+  }
+  function lastLabel() {
+    return (L ? L.t('guide.seeExperiments') : 'See the experiments');
+  }
+  function renderLine() {
+    var ls = lines();
+    lineEl.textContent = ls[idx];
+    nextBtn.textContent = (idx === ls.length - 1) ? lastLabel() : nextLabel();
+  }
 
   function open() {
     idx = 0;
-    lineEl.textContent = lines[0];
-    nextBtn.textContent = 'Next';
+    renderLine();
     dialog.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     dialog.focus();
@@ -45,7 +62,8 @@
   }
   function next() {
     idx += 1;
-    if (idx >= lines.length) {
+    var ls = lines();
+    if (idx >= ls.length) {
       close(true);
       var work = document.getElementById('featured-work');
       if (work) {
@@ -53,9 +71,12 @@
       }
       return;
     }
-    lineEl.textContent = lines[idx];
-    if (idx === lines.length - 1) nextBtn.textContent = 'See the experiments';
+    renderLine();
   }
+
+  /* If the language switches while the dialogue is open, re-render
+     the current line in the new language. */
+  if (L) L.onChange(function () { if (!dialog.hidden) renderLine(); });
 
   btn.addEventListener('click', function () {
     if (dialog.hidden) open(); else close(false);

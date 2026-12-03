@@ -1277,6 +1277,35 @@ html[data-theme="graphite"] {
   --shadow-strong: rgba(0, 0, 0, 0.55);
 }
 
+/* Language toggle — 44px round button in the nav bar, next to the
+   theme toggle (Dec 3 2026, Ginko). Same size, border, hover and
+   focus treatment as the theme toggle; the label is the language
+   you switch TO (FR in English mode, EN in French mode). Krona One
+   for the two-letter code, matching the nav's display type. */
+.lang-toggle {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border-radius: 50%; border: 1px solid var(--border-strong);
+  background: transparent; color: var(--nav-text);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; padding: 0;
+  font-family: "Krona One", sans-serif; font-size: 13px; letter-spacing: 0.5px;
+}
+.lang-toggle:hover { background: color-mix(in srgb, var(--nav-text) 12%, transparent); }
+.lang-toggle:active { background: color-mix(in srgb, var(--nav-text) 20%, transparent); transform: scale(0.96); }
+.lang-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Nav layout with the toggles: logo left, links + toggles right.
+   On mobile the language toggle sits with the theme toggle,
+   immediately LEFT of the hamburger (same grouping as the theme
+   toggle, Dec 2 2026). */
+@media (max-width: 991px) {
+  .lang-toggle { order: 1; margin-left: auto; }
+  .theme-toggle { order: 2; margin-left: 0; }
+}
+@media (min-width: 992px) {
+  .lang-toggle { margin-left: 0.5rem; }
+  .theme-toggle { margin-left: 0.5rem; }
+}
+
 /* Theme toggle — 44px round button in the nav bar. On desktop it
    sits after the nav links, at the far right. On mobile it sits
    immediately LEFT of the hamburger (Dec 2 2026, Ginko), ordered

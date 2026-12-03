@@ -8,6 +8,7 @@
      preference (dark -> warm brown, the default dark theme). Sets
      data-theme on <html> so the right colours paint first time. */
   (function(){try{var t=localStorage.getItem('playground-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'brown':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=(t==='light')?'light':'dark';}catch(e){}})();
+  (function(){try{var l=localStorage.getItem('playground-lang');if(l==='fr'||l==='en'){document.documentElement.setAttribute('lang',l);}}catch(e){}})();
   </script>
   <style>
   /* Lab entrance paint fix, Dec 2 2026: the page must never flash white
@@ -24,7 +25,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
   <link rel="icon" href="./assets/favicon/favicon.ico">
   <link rel="manifest" href="./assets/favicon/site.webmanifest">
-  <meta name="description" content="Ginko's Prototype Playground — AI is the terrain. I map it. Welcome in, the lab's messy, curious, and we're building things you can actually step inside and poke at." />
+  <meta name="description" content="Ginko's Prototype Playground — AI is the terrain. I map it. Welcome in, the lab’s messy, curious, and we’re building things you can actually step inside and poke at." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -167,31 +168,31 @@
         <text x="127" y="335" text-anchor="middle" font-family="Krona One, sans-serif" font-size="20" fill="#f8c05e">LAB 004</text>
       </g>
     </svg>
-    <button class="lab-entrance__sound" id="lab-sound-toggle" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off.">
+    <button class="lab-entrance__sound" id="lab-sound-toggle" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off." data-i18n-aria="sound.on">
       <svg class="lab-sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
       <svg class="lab-sound-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none" /><line x1="16" y1="9" x2="22" y2="15" /><line x1="22" y1="9" x2="16" y2="15" /></svg>
     </button>
     <div class="lab-entrance__stage">
-      <h2 class="lab-entrance__title" id="lab-entrance-title">Welcome to the lab</h2>
-      <p class="lab-entrance__lede">Drag your badge to the reader, or tap Scan.</p>
+      <h2 class="lab-entrance__title" id="lab-entrance-title" data-i18n="entrance.title">Welcome to the lab</h2>
+      <p class="lab-entrance__lede" data-i18n="entrance.lede">Drag your badge to the reader, or tap Scan.</p>
       <!-- Physical entry, Dec 2 2026: the badge is held up to a
            wall-mounted card reader beside the double doors — drag it
            there, or press the button. On scan the badge taps the
            reader, the reader light turns green, and the doors slide open. -->
       <div class="lab-entrance__entry">
         <div class="lab-entrance__badge" id="lab-badge">
-          <img src="assets/entrance/lab-id-badge.svg" alt="Ginko's lab access ID badge" width="480" height="950" draggable="false" />
+          <img src="assets/entrance/lab-id-badge.svg" alt="Ginko’s lab access ID badge" data-i18n-alt="entrance.badgeAlt" width="480" height="950" draggable="false" />
           <span class="lab-entrance__scanline" aria-hidden="true"></span>
         </div>
         <div class="lab-entrance__reader" id="lab-reader" aria-hidden="true">
           <span class="lab-entrance__reader-led" id="lab-reader-led"></span>
-          <span class="lab-entrance__reader-screen" id="lab-reader-screen">Ready</span>
-          <span class="lab-entrance__reader-label">Lab access · tap badge here</span>
+          <span class="lab-entrance__reader-screen" id="lab-reader-screen" data-i18n="entrance.readerReady">Ready</span>
+          <span class="lab-entrance__reader-label" data-i18n="entrance.readerLabel">Lab access · tap badge here</span>
         </div>
       </div>
       <p class="lab-entrance__status" id="lab-status" aria-live="polite"></p>
-      <button class="btn btn-primary lab-entrance__scan" id="lab-scan" type="button">Scan badge to enter</button>
-      <button class="lab-entrance__skip" id="lab-skip" type="button">Skip entrance</button>
+      <button class="btn btn-primary lab-entrance__scan" id="lab-scan" type="button" data-i18n="entrance.scan">Scan badge to enter</button>
+      <button class="lab-entrance__skip" id="lab-skip" type="button" data-i18n="entrance.skip">Skip entrance</button>
     </div>
   </div>
   <script>
@@ -211,33 +212,37 @@
   })();
   </script>
   <div class="noise c-noise" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to main content</a>
   <!-- Nav — style copied from Webflow (mindfullydesign.webflow.io), own simple JS, no Webflow JS.
        Logo, 4.5rem bar, blur, Krona One menu, 1px underline, flower button.
        Services / About / Resumé are placeholder buttons for now, mirroring the original Webflow menu. -->
   <header class="nav">
     <div class="nav-inner">
-      <a class="logo" href="./index.html" aria-label="Ginko's Prototype Playground — home">
+      <a class="logo" href="./index.html" aria-label="Ginko’s Prototype Playground — home" data-i18n-aria="nav.home">
         <img src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/67b6998f1db3d0b64a9c19e6_apple-touch-icon.png" loading="lazy" width="32" alt="" class="logo-g" />
         <img src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/66e242adc4078ba405c213a8_Ginko%20Logo-%20green%20with%20stroke.png" loading="lazy" width="144" alt="Ginko" class="logo-img" />
       </a>
-      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+      <button class="menu-button" type="button" aria-label="Menu" data-i18n-aria="nav.menu" aria-expanded="false">
         <span class="menu-icon1"><span class="menu-icon1_line-top"></span><span class="menu-icon1_line-middle"></span><span class="menu-icon1_line-bottom"></span></span>
       </button>
       <nav class="nav-links" aria-label="Main">
         <div class="nav-dropdown">
-          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-haspopup="true">Prototypes <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.55806 6.29544C2.46043 6.19781 2.46043 6.03952 2.55806 5.94189L3.44195 5.058C3.53958 4.96037 3.69787 4.96037 3.7955 5.058L8.00001 9.26251L12.2045 5.058C12.3021 4.96037 12.4604 4.96037 12.5581 5.058L13.4419 5.94189C13.5396 6.03952 13.5396 6.19781 13.4419 6.29544L8.17678 11.5606C8.07915 11.6582 7.92086 11.6582 7.82323 11.5606L2.55806 6.29544Z" fill="currentColor"/></svg></button>
+          <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.prototypes">Prototypes</span> <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.55806 6.29544C2.46043 6.19781 2.46043 6.03952 2.55806 5.94189L3.44195 5.058C3.53958 4.96037 3.69787 4.96037 3.7955 5.058L8.00001 9.26251L12.2045 5.058C12.3021 4.96037 12.4604 4.96037 12.5581 5.058L13.4419 5.94189C13.5396 6.03952 13.5396 6.19781 13.4419 6.29544L8.17678 11.5606C8.07915 11.6582 7.92086 11.6582 7.82323 11.5606L2.55806 6.29544Z" fill="currentColor"/></svg></button>
           <div class="nav-dropdown-list">
-            <span class="nav-dropdown-group">Featured</span>
-            <a class="nav-dropdown-link" href="./prototypes/peerspect/index.html?app"><span class="thumb thumb-img thumb-logo-peerspect"><img src="prototypes/peerspect/favicon/logo.svg" alt="" /></span><span><strong>PEERSPECT</strong><span>Your guide to how places actually feel.</span></span></a>
-            <a class="nav-dropdown-link" href="./prototypes/from-form-to-function/index.html"><span class="thumb thumb-img thumb-logo-form"><img src="prototypes/from-form-to-function/favicon/logo.svg" alt="" /></span><span><strong>Form to Function</strong><span>Turns complicated forms into plain language instructions.</span></span></a>
+            <span class="nav-dropdown-group" data-i18n="nav.featured">Featured</span>
+            <a class="nav-dropdown-link" href="./prototypes/peerspect/index.html?app"><span class="thumb thumb-img thumb-logo-peerspect"><img src="prototypes/peerspect/favicon/logo.svg" alt="" /></span><span><strong>PEERSPECT</strong><span data-i18n="nav.peerspectDesc">Your guide to how places actually feel.</span></span></a>
+            <a class="nav-dropdown-link" href="./prototypes/from-form-to-function/index.html"><span class="thumb thumb-img thumb-logo-form"><img src="prototypes/from-form-to-function/favicon/logo.svg" alt="" /></span><span><strong>Form to Function</strong><span data-i18n="nav.formDesc">Turns complicated forms into plain language instructions.</span></span></a>
             <hr class="nav-dropdown-divider" />
-            <span class="nav-dropdown-group">Rough concepts</span>
-            <a class="nav-dropdown-link" href="./prototypes/index.html#early-concepts"><span class="thumb thumb-img thumb-logo-rough"><img src="assets/illustrations/rough-concepts.svg" alt="" /></span><span><strong>Rough concepts</strong><span>Six early ideas to test and break, on the Rough concepts page.</span></span></a>
+            <span class="nav-dropdown-group" data-i18n="roughConcepts">Rough concepts</span>
+            <a class="nav-dropdown-link" href="./prototypes/index.html#early-concepts"><span class="thumb thumb-img thumb-logo-rough"><img src="assets/illustrations/rough-concepts.svg" alt="" /></span><span><strong data-i18n="roughConcepts">Rough concepts</strong><span data-i18n="roughConceptsDesc">Six early ideas to test and break, on the Rough concepts page.</span></span></a>
           </div>
         </div>
-        <a class="flower-button" href="https://mindfullydesign.webflow.io/" target="_blank" rel="noopener"><span class="button-line-left"></span><span class="button-inner-text">Ginko's Portfolio</span><span class="button-line-right"></span></a>
+        <a class="flower-button" href="https://mindfullydesign.webflow.io/" target="_blank" rel="noopener"><span class="button-line-left"></span><span class="button-inner-text" data-i18n="nav.portfolio">Ginko’s Portfolio</span><span class="button-line-right"></span></a>
       </nav>
+      <!-- Language toggle, Dec 3 2026: EN/FR switch next to the theme
+           toggle (assets/js/lang.js). Shows the language you switch
+           to; the label is set by lang.js. -->
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Language: English. Switch to French.">FR</button>
       <!-- Theme toggle, Nov 28 2026: cycles Light -> Dark brown -> Dark graphite.
            The icon shown is the NEXT theme; the label is set by assets/js/theme.js. -->
       <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to Dark brown theme." title="Theme: Light — switch to Dark brown">
@@ -814,11 +819,11 @@
           </svg>
         </div>
         <div class="hero-lab__copy">
-          <p class="eyebrow">AI design lab</p>
-          <h1 class="stylized">AI is the terrain. I map it.</h1>
-          <p class="h1-subline">Welcome in, the lab's messy, curious, and we're building things you can actually step inside and poke at.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">AI design lab</p>
+          <h1 class="stylized" data-i18n="hero.headline">AI is the terrain. I map it.</h1>
+          <p class="h1-subline" data-i18n="hero.subline">Welcome in, the lab’s messy, curious, and we’re building things you can actually step inside and poke at.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#featured-work">See the experiments ↓</a>
+            <a class="btn btn-primary" href="#featured-work" data-i18n="hero.cta">See the experiments ↓</a>
           </div>
         </div>
         <!-- Cartoon Ginko guide, clickable: the button sits over her spot
@@ -826,15 +831,15 @@
              Clicking opens her tour. The dialogue is a real dialog, not a
              trap: focus moves in on open, Escape closes, Tab can leave.
              The character is a STAND-IN until Ginko sends her emoji. -->
-        <button class="hero-lab__guide-btn" id="lab-guide-btn" type="button" aria-expanded="false" aria-controls="lab-guide-dialog" aria-label="Say hello to Ginko">
-          <span class="hero-lab__guide-hint" aria-hidden="true">Say hi</span>
+        <button class="hero-lab__guide-btn" id="lab-guide-btn" type="button" aria-expanded="false" aria-controls="lab-guide-dialog" aria-label="Say hello to Ginko" data-i18n-aria="guide.sayHello">
+          <span class="hero-lab__guide-hint" aria-hidden="true" data-i18n="guide.sayHi">Say hi</span>
         </button>
         <div class="hero-lab__dialog" id="lab-guide-dialog" role="dialog" aria-labelledby="lab-guide-dialog-title" tabindex="-1" hidden>
-          <p class="hero-lab__dialog-title" id="lab-guide-dialog-title">Ginko, in the lab</p>
+          <p class="hero-lab__dialog-title" id="lab-guide-dialog-title" data-i18n="guide.title">Ginko, in the lab</p>
           <p class="hero-lab__dialog-line" id="lab-guide-line" aria-live="polite"></p>
           <div class="hero-lab__dialog-actions">
-            <button class="hero-lab__dialog-next" id="lab-guide-next" type="button">Next</button>
-            <button class="hero-lab__dialog-close" id="lab-guide-close" type="button">Close</button>
+            <button class="hero-lab__dialog-next" id="lab-guide-next" type="button" data-i18n="guide.next">Next</button>
+            <button class="hero-lab__dialog-close" id="lab-guide-close" type="button" data-i18n="guide.close">Close</button>
           </div>
         </div>
       </section>
@@ -842,24 +847,24 @@
       <section id="featured-work">
         <div class="casestudy-rows">
           <article class="case-study-block">
-            <div class="img-wrapper"><a href="./prototypes/peerspect/index.html?app" aria-label="PEERSPECT — view prototype"><img src="assets/illustrations/peerspect.svg" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
+            <div class="img-wrapper"><a href="./prototypes/peerspect/index.html?app" aria-label="PEERSPECT — view prototype" data-i18n-aria="card.aria.peerspect"><img src="assets/illustrations/peerspect.svg" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
             <div class="cs-thumnbail-card"><div class="ch_card"><div class="card-content">
               <div class="tag-item is-trans"><span class="text-style-muted">2026</span></div>
-              <h3 class="portfolio-card_heading">Peerspect: discover places by how they feel</h3>
-              <p class="text-size-medium">For disabled and neurodiverse people, know if a place matches your needs before you go, from peer reports instead of reviews.</p>
-              <div class="margin-vertical margin-medium"><a href="./prototypes/peerspect/index.html?app" class="button is-link is-icon"><span>View prototype</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item">Accessibility</span><span class="tag-item">Inclusive Design</span><span class="tag-item">UX/UI</span><span class="tag-item">Community</span></div></div>
+              <h3 class="portfolio-card_heading" data-i18n="card.peerspectTitle">Peerspect: discover places by how they feel</h3>
+              <p class="text-size-medium" data-i18n="card.peerspectDesc">For disabled and neurodiverse people, know if a place matches your needs before you go, from peer reports instead of reviews.</p>
+              <div class="margin-vertical margin-medium"><a href="./prototypes/peerspect/index.html?app" class="button is-link is-icon"><span data-i18n="card.viewPrototype">View prototype</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item" data-i18n="card.tag.accessibility">Accessibility</span><span class="tag-item" data-i18n="card.tag.inclusive">Inclusive Design</span><span class="tag-item">UX/UI</span><span class="tag-item" data-i18n="card.tag.community">Community</span></div></div>
             </div></div></div>
           </article>
 
           <article class="case-study-block">
-            <div class="img-wrapper"><a href="./prototypes/from-form-to-function/index.html" aria-label="Form to Function — view prototype"><img src="assets/illustrations/from-form-to-function.svg?v=5" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
+            <div class="img-wrapper"><a href="./prototypes/from-form-to-function/index.html" aria-label="Form to Function — view prototype" data-i18n-aria="card.aria.form"><img src="assets/illustrations/from-form-to-function.svg?v=5" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
             <div class="cs-thumnbail-card"><div class="ch_card"><div class="card-content">
               <div class="tag-item is-trans"><span class="text-style-muted">2026</span></div>
               <h3 class="portfolio-card_heading">Form to Function</h3>
-              <p class="text-size-medium">Upload a form, or try a sample, and get plain-language steps to fill it in, one field at a time.</p>
-              <div class="margin-vertical margin-medium"><a href="./prototypes/from-form-to-function/index.html" class="button is-link is-icon"><span>View prototype</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item">Plain Language</span><span class="tag-item">Accessibility</span><span class="tag-item">Government Forms</span></div></div>
+              <p class="text-size-medium" data-i18n="card.formDesc">Upload a form, or try a sample, and get plain-language steps to fill it in, one field at a time.</p>
+              <div class="margin-vertical margin-medium"><a href="./prototypes/from-form-to-function/index.html" class="button is-link is-icon"><span data-i18n="card.viewPrototype">View prototype</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item" data-i18n="card.tag.plainLanguage">Plain Language</span><span class="tag-item" data-i18n="card.tag.accessibility">Accessibility</span><span class="tag-item" data-i18n="card.tag.govForms">Government Forms</span></div></div>
             </div></div></div>
           </article>
         </div>
@@ -868,13 +873,13 @@
       <section id="all-prototypes">
         <div class="casestudy-rows">
           <article class="case-study-block">
-            <div class="img-wrapper"><a href="./prototypes/index.html" aria-label="Rough concepts — view prototypes"><img src="assets/illustrations/all-prototypes.svg" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
+            <div class="img-wrapper"><a href="./prototypes/index.html" aria-label="Rough concepts — view prototypes" data-i18n-aria="card.aria.rough"><img src="assets/illustrations/all-prototypes.svg" alt="" loading="lazy" class="cs-thumbnail-img shadow-large" /></a></div>
             <div class="cs-thumnbail-card"><div class="ch_card"><div class="card-content">
-              <div class="tag-item is-trans"><span class="text-style-muted">In progress</span></div>
-              <h3 class="portfolio-card_heading">Rough concepts</h3>
-              <p class="text-size-medium">Starting points to build further. Early concepts, still in progress.</p>
-              <div class="margin-vertical margin-medium"><a href="./prototypes/index.html" class="button is-link is-icon"><span>See rough concepts</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item">Early concepts</span></div></div>
+              <div class="tag-item is-trans"><span class="text-style-muted" data-i18n="card.roughInProgress">In progress</span></div>
+              <h3 class="portfolio-card_heading" data-i18n="roughConcepts">Rough concepts</h3>
+              <p class="text-size-medium" data-i18n="card.roughDesc">Starting points to build further. Early concepts, still in progress.</p>
+              <div class="margin-vertical margin-medium"><a href="./prototypes/index.html" class="button is-link is-icon"><span data-i18n="card.seeRough">See rough concepts</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+              <div class="padding-top padding-small top-line"><div class="list-of-tags"><span class="tag-item" data-i18n="card.tag.earlyConcepts">Early concepts</span></div></div>
             </div></div></div>
           </article>
         </div>
@@ -885,26 +890,26 @@
   <footer id="footer" class="footer-component">
     <div class="footer-inner">
       <div class="footer-top">
-        <a href="#top" class="footer-logo" aria-label="Back to top"><img src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/66e242adc4078ba405c213a8_Ginko%20Logo-%20green%20with%20stroke.png" loading="lazy" width="144" alt="Ginko" /></a>
+        <a href="#top" class="footer-logo" aria-label="Back to top" data-i18n-aria="footer.backTop"><img src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/66e242adc4078ba405c213a8_Ginko%20Logo-%20green%20with%20stroke.png" loading="lazy" width="144" alt="Ginko" /></a>
         <div class="footer-email">
-          <div class="footer-email-label">Hit my line</div>
+          <div class="footer-email-label" data-i18n="footer.hitLine">Hit my line</div>
           <div class="footer-block">
-            <button class="email-copy" type="button" data-email="mindfullydesign@gmail.com" aria-label="Copy email to clipboard"><span class="email-text">mindfullydesign@gmail.com</span><svg class="copy-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6.20312" y="7.20386" width="16.7972" height="16.7972" fill="transparent" stroke="#0F0602" stroke-width="2"/><rect x="1" y="1.99878" width="16.7972" height="16.7972" fill="#c9c972" stroke="#0F0602" stroke-width="2"/></svg></button>
-            <a class="footer-social" href="https://www.linkedin.com/in/ginkoemdon/" target="_blank" rel="noopener" aria-label="Visit my LinkedIn profile"><span class="social-link-circle" aria-hidden="true"></span><img loading="lazy" src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/673c129627b8d3c81d9be887_6491a87dcdb57d5bee063ee7_linkedin-logo-white.svg" alt="Ginko Emdon's LinkedIn profile" /></a>
+            <button class="email-copy" type="button" data-email="mindfullydesign@gmail.com" aria-label="Copy email to clipboard" data-i18n-aria="footer.copyEmail"><span class="email-text">mindfullydesign@gmail.com</span><svg class="copy-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6.20312" y="7.20386" width="16.7972" height="16.7972" fill="transparent" stroke="#0F0602" stroke-width="2"/><rect x="1" y="1.99878" width="16.7972" height="16.7972" fill="#c9c972" stroke="#0F0602" stroke-width="2"/></svg></button>
+            <a class="footer-social" href="https://www.linkedin.com/in/ginkoemdon/" target="_blank" rel="noopener" aria-label="Visit my LinkedIn profile" data-i18n-aria="footer.linkedin"><span class="social-link-circle" aria-hidden="true"></span><img loading="lazy" src="https://cdn.prod.website-files.com/65aa0538768bf69053e3bb51/673c129627b8d3c81d9be887_6491a87dcdb57d5bee063ee7_linkedin-logo-white.svg" alt="Ginko Emdon's LinkedIn profile" /></a>
           </div>
         </div>
       </div>
       <hr class="footer-divider" />
       <div class="footer-copyright">
-        <p>made mindfully<br />© 2026 Ginko Emdon</p>
+        <p><span data-i18n="footer.made">made mindfully</span><br />© 2026 Ginko Emdon</p>
       <div class="footer-thankyou">
-        <p>✿ thank you for your cyber frolick ✿</p>
+        <p data-i18n="footer.thanks">✿ thank you for your cyber frolick ✿</p>
       </div>
       </div>
     </div>
   </footer>
   <script>
-  (function(){var h=document.querySelector('.nav');var b=document.querySelector('.menu-button');if(b&&h){b.addEventListener('click',function(){var o=h.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});}document.querySelectorAll('.nav-toggle').forEach(function(t){t.addEventListener('click',function(e){e.stopPropagation();var d=t.closest('.nav-dropdown');var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o);});});if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){document.querySelectorAll('.nav-dropdown').forEach(function(d){var t=d.querySelector('.nav-toggle');d.addEventListener('mouseenter',function(){t.setAttribute('aria-expanded','true');});d.addEventListener('mouseleave',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false');});});}if(window.matchMedia&&window.matchMedia('(min-width: 992px)').matches){document.querySelectorAll('.nav-dropdown').forEach(function(d){var t=d.querySelector('.nav-toggle');d.addEventListener('focusin',function(){t.setAttribute('aria-expanded','true');});d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget)){t.setAttribute('aria-expanded','false');}});});}document.addEventListener('click',function(e){document.querySelectorAll('.nav-dropdown.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.nav-toggle').setAttribute('aria-expanded','false');}});});document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-dropdown.open').forEach(function(d){d.classList.remove('open');d.querySelector('.nav-toggle').setAttribute('aria-expanded','false');});var a=document.activeElement;if(a&&a.closest&&a.closest('.nav-dropdown')){a.blur();}}});document.querySelectorAll('.email-copy').forEach(function(btn){btn.addEventListener('click',function(){var email=btn.getAttribute('data-email');var label=btn.querySelector('.email-text');function done(){if(label){label.textContent='Copied!';setTimeout(function(){label.textContent=email;},2000);}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done);}else{var ta=document.createElement('textarea');ta.value=email;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});});})();
+  (function(){var h=document.querySelector('.nav');var b=document.querySelector('.menu-button');if(b&&h){b.addEventListener('click',function(){var o=h.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});}document.querySelectorAll('.nav-toggle').forEach(function(t){t.addEventListener('click',function(e){e.stopPropagation();var d=t.closest('.nav-dropdown');var o=d.classList.toggle('open');t.setAttribute('aria-expanded',o);});});if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){document.querySelectorAll('.nav-dropdown').forEach(function(d){var t=d.querySelector('.nav-toggle');d.addEventListener('mouseenter',function(){t.setAttribute('aria-expanded','true');});d.addEventListener('mouseleave',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false');});});}if(window.matchMedia&&window.matchMedia('(min-width: 992px)').matches){document.querySelectorAll('.nav-dropdown').forEach(function(d){var t=d.querySelector('.nav-toggle');d.addEventListener('focusin',function(){t.setAttribute('aria-expanded','true');});d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget)){t.setAttribute('aria-expanded','false');}});});}document.addEventListener('click',function(e){document.querySelectorAll('.nav-dropdown.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.nav-toggle').setAttribute('aria-expanded','false');}});});document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-dropdown.open').forEach(function(d){d.classList.remove('open');d.querySelector('.nav-toggle').setAttribute('aria-expanded','false');});var a=document.activeElement;if(a&&a.closest&&a.closest('.nav-dropdown')){a.blur();}}});document.querySelectorAll('.email-copy').forEach(function(btn){btn.addEventListener('click',function(){var email=btn.getAttribute('data-email');var label=btn.querySelector('.email-text');function done(){if(label){label.textContent=(window.PlaygroundLang?window.PlaygroundLang.t('footer.copied'):'Copied!');setTimeout(function(){label.textContent=email;},2000);}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done);}else{var ta=document.createElement('textarea');ta.value=email;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});});})();
   </script>
   <script>
   /* Footer logo smooth scroll (Nov 24 2026): on the landing page the
@@ -921,6 +926,7 @@
     });
   })();
   </script>
+  <script src="assets/js/lang.js?v=20261203a"></script>
   <script src="assets/js/theme.js?v=20261202e"></script>
   <script src="assets/js/entrance.js?v=20261202c"></script>
   <script src="assets/js/guide.js?v=20261202b"></script>

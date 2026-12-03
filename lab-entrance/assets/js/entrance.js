@@ -26,6 +26,28 @@
   var soundBtn = document.getElementById('lab-sound-toggle');
   var main = document.getElementById('main');
 
+  /* Language: status and reader lines come from the dictionary
+     (assets/js/lang.js) so the entrance speaks French too. The
+     current keys are tracked so a language switch mid-entrance
+     re-renders them in the new language. */
+  var L = window.PlaygroundLang;
+  function t(key) { return L ? L.t(key) : key; }
+  var statusKey = null; /* key of the status line currently shown, if any */
+  var readerKey = 'entrance.readerReady';
+  function setStatus(key) {
+    statusKey = key;
+    if (statusEl) statusEl.textContent = key ? t(key) : '';
+  }
+  function setReader(key) {
+    readerKey = key;
+    if (readerScreen) readerScreen.textContent = t(key);
+  }
+  if (L) L.onChange(function () {
+    if (statusEl && statusKey) statusEl.textContent = t(statusKey);
+    if (readerScreen && readerKey) readerScreen.textContent = t(readerKey);
+    if (soundBtn) soundBtn.setAttribute('aria-label', t(soundOn ? 'sound.on' : 'sound.off'));
+  });
+
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,7 +55,10 @@
   var audioCtx = null;
   var soundOn = true;
   try { soundOn = localStorage.getItem('playground-sound') !== 'off'; } catch (e) {}
-  if (soundBtn) soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  if (soundBtn) {
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', t(soundOn ? 'sound.on' : 'sound.off'));
+  }
 
   function ac() {
     if (!audioCtx) {
@@ -137,13 +162,13 @@
     if (finished) return;
     beep();
     root.classList.add('is-scanning');
-    statusEl.textContent = 'Scanning badge…';
-    if (readerScreen) readerScreen.textContent = 'Scanning…';
+    setStatus('entrance.scanning');
+    setReader('entrance.scanningShort');
     if (reduceMotion) {
       /* No door animation: grant access and go straight in. */
-      statusEl.textContent = 'Access granted — welcome to the lab.';
+      setStatus('entrance.granted');
       statusEl.classList.add('is-ok');
-      if (readerScreen) readerScreen.textContent = 'Access granted';
+      setReader('entrance.grantedShort');
       chime();
       finish(true);
       return;
@@ -151,9 +176,9 @@
     setTimeout(function () {
       root.classList.remove('is-scanning');
       root.classList.add('is-granted');
-      statusEl.textContent = 'Access granted — welcome to the lab.';
+      setStatus('entrance.granted');
       statusEl.classList.add('is-ok');
-      if (readerScreen) readerScreen.textContent = 'Access granted';
+      setReader('entrance.grantedShort');
       chime();
       setTimeout(function () {
         root.classList.add('is-opening');
@@ -192,7 +217,7 @@
       try { badgeEl.setPointerCapture(e.pointerId); } catch (err) {}
       badgeEl.style.transition = 'none';
       root.classList.add('is-dragging');
-      statusEl.textContent = 'Drop the badge on the reader to enter.';
+      setStatus('entrance.dropBadge');
       e.preventDefault();
     });
     badgeEl.addEventListener('pointermove', function (e) {
@@ -204,7 +229,7 @@
       if (over !== dragOver) {
         dragOver = over;
         readerEl.classList.toggle('is-targeted', over);
-        if (readerScreen) readerScreen.textContent = over ? 'Release to scan' : 'Ready';
+        setReader(over ? 'entrance.release' : 'entrance.readerReady');
       }
     });
     var endDrag = function () {
@@ -214,7 +239,7 @@
       var wasOver = dragOver;
       dragOver = false;
       readerEl.classList.remove('is-targeted');
-      if (readerScreen) readerScreen.textContent = 'Ready';
+      setReader('entrance.readerReady');
       root.classList.remove('is-dragging');
       /* Clear the inline drag transform so the CSS scan lean (or the
          spring-back transition) takes over. */
@@ -223,7 +248,7 @@
       if (wasOver) {
         scan();
       } else {
-        statusEl.textContent = 'Badge ready.';
+        setStatus('entrance.badgeReady');
       }
     };
     badgeEl.addEventListener('pointerup', endDrag);
@@ -235,8 +260,7 @@
   if (soundBtn) soundBtn.addEventListener('click', function () {
     soundOn = !soundOn;
     soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-    soundBtn.setAttribute('aria-label',
-      soundOn ? 'Sound on. Turn sound off.' : 'Sound off. Turn sound on.');
+    soundBtn.setAttribute('aria-label', t(soundOn ? 'sound.on' : 'sound.off'));
     try { localStorage.setItem('playground-sound', soundOn ? 'on' : 'off'); } catch (e) {}
     if (soundOn) beep();
   });
