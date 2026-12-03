@@ -34,6 +34,7 @@
   --link: #184b44;
   --focus: #184b44;
   --nav-text: #3b342f;
+  --nav-bg: rgba(227, 224, 216, 0.85); /* translucent egg over the dark lab scene */
   --dropdown-bg: #ffffff;
   --dropdown-border: #000000;
   --btn-border: #372c1f;
@@ -180,7 +181,7 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
    the content scrolling underneath. Padding is unchanged — Ginko
    says the current padding is perfect. */
 .nav {
-  background: transparent;
+  background: var(--nav-bg);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   align-items: center;
@@ -926,15 +927,22 @@ footer a { color: var(--text); }
    Full height, Dec 2 2026 (Ginko): min-height 100svh so the lab reads
    as a room you are standing in, not a cropped strip — headline up
    top, mascots and the guide down at the floor. */
-.hero-lab { position: relative; overflow: hidden; border: 0; border-radius: 0; padding: 0; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 6.5rem; margin-bottom: 3rem; min-height: 100vh; min-height: 100svh; }
-@media (min-width: 1200px) { .hero-lab { margin-top: 9rem; margin-bottom: 4rem; } }
+.hero-lab { position: relative; overflow: hidden; border: 0; border-radius: 0; padding: 0; width: 100vw; margin-left: calc(50% - 50vw); margin-top: calc(-4.5rem); margin-bottom: 3rem; min-height: 100vh; min-height: 100svh; }
+/* Dec 3 2026 (Ginko): the lab scene runs all the way up to the top
+   edge, behind/under the sticky nav — the negative top margin pulls
+   the hero up under the 4.5rem nav. The scene's top strip is plain
+   ceiling (see the SVG), so nothing important sits behind the nav,
+   and the nav carries a translucent theme background (see --nav-bg)
+   so its text stays readable over the dark room. The copy's extra
+   top padding keeps the headline below the nav. */
+@media (min-width: 1200px) { .hero-lab { margin-top: calc(-4.5rem); margin-bottom: 4rem; } }
 .hero-lab__scene { position: absolute; inset: 0; background: #241f1c; }
 .hero-lab__scene svg { display: block; width: 100%; height: 100%; }
 .hero-lab__copy {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 3.5rem 1.5rem 16rem;
+  padding: 8rem 1.5rem 16rem;
   background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(227, 224, 216, 0.95), rgba(227, 224, 216, 0.78) 52%, rgba(227, 224, 216, 0) 78%);
 }
 html[data-theme="brown"] .hero-lab__copy {
@@ -945,6 +953,14 @@ html[data-theme="graphite"] .hero-lab__copy {
 }
 .hero-lab__copy h1 { margin-left: auto; margin-right: auto; }
 .hero-lab__copy .h1-subline { margin-left: auto; margin-right: auto; }
+
+/* Perspective checker floor, Dec 3 2026: the floor checks are real
+   polygons (see the SVG), not a flat pattern, so they converge to
+   the back wall. Brown is the default; ?floor=egg swaps the dark
+   checks to egg (see assets/js/guide.js). */
+#lab-floor .fl-dark { fill: #372c1f; }
+#lab-floor .fl-orange { fill: #e26c00; }
+html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 
 /* Mascots: trot there and back, flipping at each end; inner bob is the
    trotting step. Each mascot sets --trot (duration) and --trot-range. */
@@ -1003,6 +1019,17 @@ html[data-theme="graphite"] .hero-lab__copy {
 .lab-magnify { transform-origin: center; animation: lab-magnify 2.4s ease-in-out infinite alternate; }
 @keyframes lab-magnify { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
+/* Creature animations, Dec 3 2026: Luna sways with her tail, Dot's
+   wheel spins as she types, Beep's dish antenna wobbles. All
+   ambient; all still under prefers-reduced-motion (see below). */
+.lab-sway, .lab-spin, .lab-wobble { transform-box: fill-box; }
+.lab-sway { transform-origin: 50% 20%; animation: lab-sway 3.4s ease-in-out infinite alternate; }
+@keyframes lab-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.lab-spin { transform-origin: center; animation: lab-spin 2s linear infinite; }
+@keyframes lab-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.lab-wobble { transform-origin: 50% 100%; animation: lab-wobble 1.8s ease-in-out infinite alternate; }
+@keyframes lab-wobble { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
 /* Cartoon Ginko guide: a real button over her spot in the scene
    (she stands at about 58% across, near the floor), opening her tour
    dialogue. The hit area is generous because the scene crops
@@ -1055,19 +1082,22 @@ html[data-theme="graphite"] .hero-lab__copy {
 .hero-lab__guide-btn:hover .hero-lab__guide-hint,
 .hero-lab__guide-btn:focus-visible .hero-lab__guide-hint { background: #f5efe4; }
 
-/* Guide tour dialogue: a retro speech bubble near the guide. Not modal:
-   focus moves in on open, Escape closes, Tab can leave freely. */
+/* Guide tour dialogue: a comic speech bubble in the clear pocket of
+   the back wall above the guide (Dec 3 2026, Ginko) — up high so it
+   covers no creature, furniture or headline, with its tail pointing
+   down to her. Not modal: focus moves in on open, Escape closes,
+   Tab can leave freely. */
 .hero-lab__dialog {
   position: absolute;
   left: 58%;
-  bottom: 132px;
+  bottom: 300px;
   z-index: 4;
-  width: min(26rem, calc(100% - 2rem));
+  width: min(22rem, calc(100% - 2rem));
   transform: translateX(-50%);
   background: #f5efe4;
   color: #241f1c;
   border: 2px solid #372c1f;
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 1rem 1.25rem 1.1rem;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
   text-align: left;
@@ -1124,15 +1154,16 @@ html[data-theme="graphite"] .hero-lab__copy {
 .hero-lab__dialog-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 @media (max-width: 640px) {
-  .hero-lab__copy { padding: 2.5rem 1rem 11rem; }
+  .hero-lab__copy { padding: 7rem 1rem 11rem; }
   .hero-lab__guide-btn { left: 67%; bottom: 2%; }
-  .hero-lab__dialog { left: 50%; bottom: 118px; }
+  .hero-lab__dialog { left: 50%; bottom: 200px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lab-mascot, .lab-mascot__bob, .lab-guide__wave, .lab-guide__point,
   .lab-guide__chevron, .lab-bubble, .lab-twinkle,
   .lab-stir, .lab-type, .lab-float, .lab-drop, .lab-magnify,
+  .lab-sway, .lab-spin, .lab-wobble,
   .hero-lab__guide-hint { animation: none !important; }
   .lab-bubble, .lab-drop { opacity: 0.7; }
 }
@@ -1185,6 +1216,7 @@ html[data-theme="brown"] {
   --rust-text: #e8b07e;
   --tangerine-text: #f8c05e;
   --nav-text: #e9e2d3;
+  --nav-bg: rgba(42, 35, 32, 0.85);
   --dropdown-bg: #3a2f29;
   --dropdown-border: rgba(233, 226, 211, 0.35);
   --btn-border: #e9e2d3;
@@ -1222,6 +1254,7 @@ html[data-theme="graphite"] {
   --rust-text: #e0a370;
   --tangerine-text: #f8c05e;
   --nav-text: #e8e6e1;
+  --nav-bg: rgba(26, 29, 33, 0.85);
   --dropdown-bg: #23272e;
   --dropdown-border: rgba(232, 230, 225, 0.35);
   --btn-border: #e8e6e1;
