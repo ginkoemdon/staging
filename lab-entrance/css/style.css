@@ -1083,55 +1083,66 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 .hero-lab__guide-btn:focus-visible .hero-lab__guide-hint { background: #f5efe4; }
 
 /* Guide tour dialogue: a comic speech bubble in the clear pocket of
-   the back wall above the guide (Dec 3 2026, Ginko) — up high so it
-   covers no creature, furniture or headline, with its tail pointing
-   down to her. Not modal: focus moves in on open, Escape closes,
-   Tab can leave freely. */
+   the back wall, right of the porthole and the "See the experiments"
+   button, above the back bench and the guide's head (Dec 3 2026,
+   Ginko — the earlier pocket at left 58% / bottom 300px sat on her
+   head, so it was re-measured on the rendered page). Measured on the
+   live render at 1920 and 1440 wide: the pocket's left edge must stay
+   right of the CTA (right edge = 50% + ~106px), its bottom edge just
+   above her head top (~60% of the hero height), its top below the
+   subline (bottom 293px) and its right edge left of the right-wall
+   art. That is: left 58% (left edge, no centring translate), bottom
+   41% (bottom edge at 59% of hero height), width 25rem, compact
+   padding and line-height so the longest French line (273px before)
+   fits the ~230px the pocket allows. The tail sits 24px from the
+   dialog's left edge, pointing down at her head. Below 1400px wide
+   the pocket is too narrow for the CTA gap, so the bubble uses the
+   band treatment in the media query below instead. Not modal:
+   focus moves in on open, Escape closes, Tab can leave freely. */
 .hero-lab__dialog {
   position: absolute;
   left: 58%;
-  bottom: 300px;
+  bottom: 41%;
   z-index: 4;
-  width: min(22rem, calc(100% - 2rem));
-  transform: translateX(-50%);
+  width: min(25rem, calc(100% - 2rem));
   background: #f5efe4;
   color: #241f1c;
   border: 2px solid #372c1f;
   border-radius: 20px;
-  padding: 1rem 1.25rem 1.1rem;
+  padding: 0.8rem 1.1rem 0.85rem;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
   text-align: left;
 }
 .hero-lab__dialog::after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 16px;
   bottom: -9px;
   width: 16px;
   height: 16px;
   background: #f5efe4;
   border-right: 2px solid #372c1f;
   border-bottom: 2px solid #372c1f;
-  transform: translateX(-50%) rotate(45deg);
+  transform: rotate(45deg);
 }
 .hero-lab__dialog[hidden] { display: none; }
 .hero-lab__dialog:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .hero-lab__dialog-title {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.3rem;
   font-family: "Krona One", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8c4a24;
 }
-.hero-lab__dialog-line { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.55; }
+.hero-lab__dialog-line { margin: 0 0 0.7rem; font-size: 0.95rem; line-height: 1.5; }
 .hero-lab__dialog-actions { display: flex; gap: 0.6rem; align-items: center; }
 .hero-lab__dialog-next {
   background: #f8c05e;
   border: 2px solid #372c1f;
   color: #241f1c;
   border-radius: 999px;
-  padding: 0.5rem 1.1rem;
+  padding: 0.45rem 1rem;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -1153,10 +1164,33 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 .hero-lab__dialog-close:focus-visible { color: #8c4a24; }
 .hero-lab__dialog-close:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-@media (max-width: 640px) {
+@media (min-width: 1400px) and (min-aspect-ratio: 2/1) {
+  /* Ultrawide: the scene crops from the top, so her head top drops to
+     ~52% of the hero height and bottom 41% would sit on her head.
+     Lift the bubble so its bottom edge stays just above her head. */
+  .hero-lab__dialog { bottom: 49%; }
+}
+
+@media (max-width: 1399px) {
+  /* No fully clear pocket below 1400px: the scene is cropped tight
+     (the band between the CTA and the guide's head is ~150px, the
+     dialog needs ~220px), so the bubble sits in that band with its
+     bottom edge just above her head. It covers the CTA and the
+     bottom sliver of the porthole while open on narrow screens —
+     a transient overlay, both reachable again after Close — but
+     never the guide, the subline, the bench or the rug. */
   .hero-lab__copy { padding: 7rem 1rem 11rem; }
   .hero-lab__guide-btn { left: 67%; bottom: 2%; }
-  .hero-lab__dialog { left: 50%; bottom: 200px; }
+  .hero-lab__dialog {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: 40.5%;
+    transform: none;
+    padding: 0.7rem 1rem 0.75rem;
+  }
+  .hero-lab__dialog::after { left: 87%; }
+  .hero-lab__dialog-line { font-size: 0.9rem; line-height: 1.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
