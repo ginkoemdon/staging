@@ -943,13 +943,16 @@ footer a { color: var(--text); }
   z-index: 2;
   text-align: center;
   padding: 8rem 1.5rem 16rem;
-  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(227, 224, 216, 0.95), rgba(227, 224, 216, 0.78) 52%, rgba(227, 224, 216, 0) 78%);
+  /* Dec 3 2026: the veil is kept tight around the text (64% x 48%,
+     centred low) so the chandelier, porthole and side walls stay
+     visible instead of sitting behind a near-opaque wash. */
+  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(227, 224, 216, 0.94), rgba(227, 224, 216, 0.70) 55%, rgba(227, 224, 216, 0) 82%);
 }
 html[data-theme="brown"] .hero-lab__copy {
-  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(42, 35, 32, 0.95), rgba(42, 35, 32, 0.78) 52%, rgba(42, 35, 32, 0) 78%);
+  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(42, 35, 32, 0.94), rgba(42, 35, 32, 0.70) 55%, rgba(42, 35, 32, 0) 82%);
 }
 html[data-theme="graphite"] .hero-lab__copy {
-  background: radial-gradient(ellipse 80% 60% at 50% 28%, rgba(26, 29, 33, 0.95), rgba(26, 29, 33, 0.78) 52%, rgba(26, 29, 33, 0) 78%);
+  background: radial-gradient(ellipse 64% 48% at 50% 32%, rgba(26, 29, 33, 0.94), rgba(26, 29, 33, 0.70) 55%, rgba(26, 29, 33, 0) 82%);
 }
 .hero-lab__copy h1 { margin-left: auto; margin-right: auto; }
 .hero-lab__copy .h1-subline { margin-left: auto; margin-right: auto; }
@@ -980,8 +983,15 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
   95% { transform: translateX(calc(var(--trot-range, 240px) * -1)) scaleX(-1); }
   100% { transform: translateX(calc(var(--trot-range, 240px) * -1)) scaleX(1); }
 }
-.lab-mascot__bob { animation: lab-bob 0.45s ease-in-out infinite alternate; }
-@keyframes lab-bob { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
+.lab-mascot__bob {
+  /* transform-box: fill-box so the bob rotates about the creature,
+     not the whole SVG canvas (without it the ±1deg rotation swings
+     the body ~10px sideways and reads as sliding, not bobbing). */
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-bob 0.45s ease-in-out infinite alternate;
+}
+@keyframes lab-bob { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-7px) rotate(1.5deg); } }
 
 /* Cartoon Ginko: waving hello, pointing down to scroll. */
 .lab-guide__wave {
@@ -990,13 +1000,25 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
   animation: lab-wave 1.5s ease-in-out infinite alternate;
 }
 @keyframes lab-wave { from { transform: rotate(-16deg); } to { transform: rotate(26deg); } }
-.lab-guide__point { animation: lab-point 2.2s ease-in-out infinite alternate; }
+.lab-guide__point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-point 2.2s ease-in-out infinite alternate;
+}
 @keyframes lab-point { from { transform: translateY(0); } to { transform: translateY(3px); } }
-.lab-guide__chevron { animation: lab-chevron 1.6s ease-in-out infinite; }
+.lab-guide__chevron {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-chevron 1.6s ease-in-out infinite;
+}
 @keyframes lab-chevron { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(7px); opacity: 0.5; } }
 
 /* Flask bubbles and string-light twinkle. */
-.lab-bubble { animation: lab-bubble 2.6s ease-in infinite; opacity: 0; }
+.lab-bubble {
+  transform-box: fill-box;
+  animation: lab-bubble 2.6s ease-in infinite;
+  opacity: 0;
+}
 .lab-bubble.b2 { animation-delay: 0.8s; }
 .lab-bubble.b3 { animation-delay: 1.6s; }
 @keyframes lab-bubble {
@@ -1014,11 +1036,25 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
 .lab-stir, .lab-magnify { transform-box: fill-box; }
 .lab-stir { transform-origin: 85% 15%; animation: lab-stir 1.1s ease-in-out infinite alternate; }
 @keyframes lab-stir { from { transform: rotate(-20deg); } to { transform: rotate(16deg); } }
-.lab-type { animation: lab-type 0.5s ease-in-out infinite alternate; }
+.lab-type {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-type 0.5s ease-in-out infinite alternate;
+}
 @keyframes lab-type { from { transform: translateY(0); } to { transform: translateY(-2px); } }
-.lab-float { animation: lab-float 3.2s ease-in-out infinite alternate; }
-@keyframes lab-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-10px) rotate(2deg); } }
-.lab-drop { animation: lab-drop 1.5s ease-in infinite; opacity: 0; }
+.lab-float {
+  /* fill-box here too: the float's ±2deg rotation must pivot on
+     Orbit herself, not swing her in an arc around the canvas origin. */
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-float 3.2s ease-in-out infinite alternate;
+}
+@keyframes lab-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-12px) rotate(2deg); } }
+.lab-drop {
+  transform-box: fill-box;
+  animation: lab-drop 1.5s ease-in infinite;
+  opacity: 0;
+}
 @keyframes lab-drop { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: translateY(26px); opacity: 0; } }
 .lab-magnify { transform-origin: center; animation: lab-magnify 2.4s ease-in-out infinite alternate; }
 @keyframes lab-magnify { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
@@ -1028,7 +1064,7 @@ html[data-floor="egg"] #lab-floor .fl-dark { fill: #e3e0d8; }
    ambient; all still under prefers-reduced-motion (see below). */
 .lab-sway, .lab-spin, .lab-wobble { transform-box: fill-box; }
 .lab-sway { transform-origin: 50% 20%; animation: lab-sway 3.4s ease-in-out infinite alternate; }
-@keyframes lab-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes lab-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 .lab-spin { transform-origin: center; animation: lab-spin 2s linear infinite; }
 @keyframes lab-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .lab-wobble { transform-origin: 50% 100%; animation: lab-wobble 1.8s ease-in-out infinite alternate; }

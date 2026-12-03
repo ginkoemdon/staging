@@ -4,11 +4,16 @@
    scroll and as your pointer moves across it. It uses the CSS
    `translate` property (not `transform`), so it never fights the
    creatures' own transform animations or their transform attributes.
-   Subtle on purpose: a few pixels either way, gentle enough not to
-   distract from the headline. Fully still under
-   prefers-reduced-motion, and with no JS the scene is simply static. */
+   Listen on the whole hero section, not the scene div: the hero copy
+   overlay sits on top of the scene and swallows pointer events over
+   most of the hero, so a listener on the scene alone almost never
+   fires. Amplitudes are deliberately visible now (±22px pointer,
+   ±22px scroll, ±5px idle breathe) — the earlier ±10px / ±2px pass
+   was sub-pixel on the far layers and read as no movement at all.
+   Fully still under prefers-reduced-motion, and with no JS the
+   scene is simply static. */
 (function () {
-  var hero = document.querySelector('.hero-lab__scene');
+  var hero = document.querySelector('.hero-lab');
   if (!hero) return;
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +39,7 @@
     var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
     if (progress > 1) progress = 1;
     if (progress < -1) progress = -1;
-    target.y = progress * 14;
+    target.y = progress * 22;
   }
 
   hero.addEventListener('pointermove', function (e) {
@@ -50,10 +55,10 @@
 
   var raf = window.requestAnimationFrame || function (fn) { setTimeout(fn, 16); };
   function tick() {
-    target.x = pointer.x * 10;
-    /* A slow breathing drift, ±2px over ~8s, so the room feels alive
+    target.x = pointer.x * 22;
+    /* A slow breathing drift, ±5px over ~8s, so the room feels alive
        even when the pointer is still. */
-    var breathe = Math.sin((Date.now() - start) / 4000) * 2;
+    var breathe = Math.sin((Date.now() - start) / 1300) * 5;
     current.x += (target.x - current.x) * 0.06;
     current.y += (target.y - current.y) * 0.06;
     for (var i = 0; i < layers.length; i++) {
